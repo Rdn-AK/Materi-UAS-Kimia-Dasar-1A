@@ -250,7 +250,7 @@ details.q .ans b{color:var(--ok)}
 .soal{display:flex;gap:14px;padding:16px 18px;border-radius:16px;background:#fff;border:1.5px solid var(--line);margin:10px 0;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}
 .soal:hover{transform:translateX(4px);border-color:var(--cyan);box-shadow:var(--shadow)}
 .soal .no{flex:none;width:36px;height:36px;border-radius:11px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
-.soal .tx{font-size:.93rem}
+.soal .tx{font-size:.93rem;flex:1;min-width:0;overflow-wrap:anywhere}
 .soal .tx ol,.soal .tx ul{margin:6px 0 0 20px}
 .soal .hint{margin-top:8px;font-size:.84rem}
 .soal .hint button{color:var(--cyan-d);font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:8px;background:var(--sky)}
@@ -377,6 +377,92 @@ footer a:hover{color:var(--cyan-l)}
 .highlight-flash{animation:hl 2s var(--ease)}
 @keyframes hl{0%,40%{background:rgba(17,168,221,.18);box-shadow:0 0 0 8px rgba(17,168,221,.18);border-radius:10px}}
 
+/* ---------- Bank Soal UAS ---------- */
+.uas-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.uas-intro div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.uas-intro i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem;color:#fff}
+.uas-intro .k1 i{background:var(--cyan)}.uas-intro .k2 i{background:#2c6b79}.uas-intro .k3 i{background:var(--navy)}
+.uas-intro b{display:block;color:var(--navy);font-size:.92rem;line-height:1.3}
+.uas-intro small{color:var(--muted);font-size:.8rem;line-height:1.45;display:block;margin-top:2px}
+.uas-bar{position:sticky;top:calc(var(--nav-h) + 8px);z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid var(--line);border-radius:18px;padding:10px;margin-bottom:18px;box-shadow:0 10px 30px -22px rgba(24,52,58,.6)}
+.uas-years{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+.uas-years::-webkit-scrollbar{display:none}
+.uas-years button{flex:none;scroll-snap-align:start;padding:8px 14px;border-radius:12px;background:var(--sky);color:var(--navy);font-weight:800;font-size:.84rem;line-height:1.2;text-align:center;transition:background .25s,color .25s,transform .3s var(--ease),box-shadow .3s}
+.uas-years button small{display:block;font-weight:600;font-size:.68rem;opacity:.75}
+.uas-years button:hover{transform:translateY(-2px)}
+.uas-years button.on{background:var(--navy);color:#fff;box-shadow:0 10px 22px -12px rgba(24,52,58,.8)}
+.uas-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.uas-tools button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.8rem;color:var(--navy);transition:.25s}
+.uas-tools button:hover{border-color:var(--cyan);color:var(--cyan-d)}
+.uas-tools button.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.uas-tools .cnt{margin-left:auto;align-self:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+.uas-paper{animation:fadeUp .5s var(--ease)}
+.uas-head{position:relative;overflow:hidden;border-radius:20px;padding:20px 22px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#11A8DD,#0b6f94 55%,#18343A)}
+.uas-head::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(255,255,255,.08)}
+.uas-head small{font-size:.72rem;font-weight:800;letter-spacing:.14em;opacity:.85}
+.uas-head h3{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.2;margin:4px 0 6px;position:relative}
+.uas-head p{font-size:.88rem;color:#e3f2f9;position:relative}
+.uas-head .bd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative}
+.uas-head .bd span{font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+details.uq{background:#fff;border:1.5px solid var(--line);border-radius:18px;margin:12px 0;transition:border-color .3s,box-shadow .3s;animation:fadeUp .5s var(--ease) both}
+details.uq[open]{border-color:var(--cyan);box-shadow:var(--shadow)}
+details.uq>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+details.uq>summary::-webkit-details-marker{display:none}
+.uq-no{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--navy);color:#fff;font-weight:800;font-size:.95rem;line-height:1}
+.uq-no small{display:block;font-size:.55rem;font-weight:700;letter-spacing:.08em;opacity:.7}
+.uq-mid{flex:1;min-width:0}
+.uq-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.74rem;font-weight:800;color:var(--cyan-d);letter-spacing:.04em}
+.uq-meta .pt{padding:2px 9px;border-radius:999px;background:var(--sky)}
+.uq-meta .ns{color:var(--muted);font-weight:700}
+.uq-prev{margin-top:4px;font-size:.9rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+details.uq[open] .uq-prev{display:none}
+details.uq>summary .chev{flex:none;margin-top:10px;color:var(--muted);transition:transform .35s var(--ease)}
+details.uq[open]>summary .chev{transform:rotate(180deg);color:var(--cyan-d)}
+.uq-body{padding:0 16px 16px 70px;animation:fadeUp .45s var(--ease)}
+.uq-stem{font-size:.93rem;margin-bottom:12px;overflow-wrap:anywhere}
+.uq-stem pre,.blk pre{font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.35;background:var(--sky);border-radius:12px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre}
+.us{border-top:1px dashed var(--line);padding:12px 0 4px}
+.us-q{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.us-q .l{flex:none;width:26px;height:26px;border-radius:8px;background:var(--cyan);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
+.us-q .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.us-q .pp{flex:none;font-size:.7rem;font-weight:800;color:var(--muted);background:var(--sky);border-radius:999px;padding:2px 8px;margin-top:3px;white-space:nowrap}
+details.ua{margin:8px 0 6px 36px}
+details.ua>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:var(--sky);color:var(--cyan-d);font-weight:800;font-size:.8rem;transition:background .25s,color .25s}
+details.ua>summary::-webkit-details-marker{display:none}
+details.ua>summary:hover{background:var(--sky-2)}
+details.ua>summary svg{transition:transform .3s var(--ease)}
+details.ua[open]>summary{background:var(--navy);color:#fff}
+details.ua[open]>summary svg{transform:rotate(90deg)}
+details.ua[open]>summary .t1,details.ua:not([open])>summary .t2{display:none}
+.dd{display:grid;gap:8px;margin-top:10px;animation:fadeUp .45s var(--ease)}
+.blk{border-radius:14px;padding:10px 14px 12px;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.blk h6{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.blk h6 i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:.7rem;color:#fff}
+.blk.k{background:var(--sky);border-left:4px solid var(--cyan)}.blk.k h6{color:var(--cyan-d)}.blk.k h6 i{background:var(--cyan)}
+.blk.t{background:#fff;border:1.5px dashed var(--sky-2)}.blk.t h6{color:#2c6b79}.blk.t h6 i{background:#2c6b79}
+.blk.j{background:linear-gradient(180deg,#f7fcfe,#fff);border:1.5px solid var(--line);border-left:4px solid var(--navy)}.blk.j h6{color:var(--navy)}.blk.j h6 i{background:var(--navy)}
+mark.ans{background:var(--navy);color:#fff;font-weight:700;padding:2px 9px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:2}
+mark.ans sub,mark.ans sup{color:#bfe9f8}
+.uas-pn{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.uas-pn button{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:.86rem;color:var(--navy);transition:.3s var(--ease)}
+.uas-pn button:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.uas-pn button[disabled]{opacity:.35;pointer-events:none}
+.uas-flash{animation:hl 2s var(--ease)}
+details.uq{scroll-margin-top:calc(var(--nav-h) + 140px)}
+#uasBar{scroll-margin-top:calc(var(--nav-h) + 12px)}
+@media (max-width:760px){
+  .uas-intro{grid-template-columns:1fr}
+  .uq-body{padding:0 14px 14px 14px}
+  details.ua{margin-left:0}
+  details.uq>summary{padding:12px;gap:10px}
+  .uq-no{width:38px;height:38px;border-radius:11px}
+  .uas-bar{position:relative;top:auto;border-radius:14px;padding:8px}
+  .uas-tools .cnt{width:100%;margin-left:0}
+  .blk{padding:9px 11px 11px;font-size:.87rem}
+  .uas-head{padding:16px}
+  .uas-pn button{flex:1;justify-content:center}
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){
   .nav-links{display:none}
@@ -389,7 +475,7 @@ footer a:hover{color:var(--cyan-l)}
   .cta,.stats{justify-content:center}
   .atom-wrap{max-width:340px;order:-1}
   .fc1{left:0}.fc2{right:0}
-  .layout{grid-template-columns:1fr}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
   .menu-btn{display:grid}
   .search{margin-left:0}
   .search input{width:150px}
@@ -416,6 +502,30 @@ footer a:hover{color:var(--cyan-l)}
   .soal{padding:14px}
   .soal .no{width:30px;height:30px;font-size:.78rem}
   .stats{gap:18px}
+  .formula{padding:14px 16px 14px 18px;font-size:.88rem}
+  .formula .eq,.formula .lbl{white-space:normal;overflow-wrap:anywhere}
+  .ex{padding:14px}
+  .ex .sol div{white-space:normal;overflow-wrap:anywhere}
+  .lab{border-radius:18px;padding:16px 12px}
+  .panel{padding:12px}
+  .ch-head .hex{font-size:6rem;right:12px}
+  .ch-head::before{width:260px;height:260px;right:-110px;top:-120px}
+  .hero{padding-top:calc(var(--nav-h) + 18px)}
+  .atom-wrap{max-width:260px}
+  .fc1{left:-6px}.fc2{right:-6px}.fc3{left:0}
+  .btn{padding:12px 18px}
+  .qopt{padding:12px}
+  .el-big{flex-wrap:wrap}
+  th,td{padding:8px 10px}
+  table{font-size:.82rem}
+  #totop{right:14px;bottom:14px;width:46px;height:46px}
+  .nav{gap:8px}
+  .brand{min-width:0}
+}
+@media (max-width:380px){
+  .readout{grid-template-columns:1fr}
+  .stat b{font-size:1.5rem}
+  .search input:focus{width:min(52vw,220px)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -470,6 +580,7 @@ footer a:hover{color:var(--cyan-l)}
   <nav class="nav-links" aria-label="Navigasi utama">
     <a href="#peta">Peta Belajar</a>
     <a href="#bab1">Materi</a>
+    <a href="#uas">Bank Soal UAS</a>
     <a href="#kuis">Kuis</a>
     <a href="#rumus">Kartu Rumus</a>
   </nav>
@@ -497,6 +608,7 @@ footer a:hover{color:var(--cyan-l)}
         <div class="stat"><b data-count="6">0</b><span>Lab interaktif</span></div>
         <div class="stat"><b data-count="40">0</b><span>Soal kuis + kunci</span></div>
         <div class="stat"><b data-count="150">0</b><span>Soal latihan</span></div>
+        <div class="stat"><b data-count="14">0</b><span>Paket UAS + pembahasan</span></div>
       </div>
     </div>
     <div class="atom-wrap" aria-hidden="true">
@@ -531,6 +643,7 @@ footer a:hover{color:var(--cyan-l)}
       </div>
       <ul class="toc" id="toc"></ul>
       <div class="side-tools">
+        <a href="#uas" class="alt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Bank Soal UAS</a>
         <a href="#kuis"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Kuis Interaktif</a>
         <a href="#rumus" class="alt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h5M7 14h10"/></svg>Kartu Rumus</a>
       </div>
@@ -1438,6 +1551,31 @@ footer a:hover{color:var(--cyan-l)}
   <div class="soal-list reveal" id="soal9"></div>
 </section>
 
+<!-- ================= BANK SOAL UAS ================= -->
+<section class="chapter" id="uas" data-title="Bank Soal UAS KI1101">
+  <div class="ch-head soal-head reveal">
+    <span class="k">BANK SOAL · UAS KIMIA DASAR 1A</span>
+    <h2>Bank Soal UAS + Pembahasan</h2>
+    <p>Kumpulan soal Ujian Akhir / Ujian II KI1101 dari tahun 2010 sampai 2025, disusun per tahun dan per nomor. Setiap bagian soal dilengkapi pembahasan berformat <b>Diketahui · Ditanya · Jawab</b>.</p>
+    <div class="goals" id="uasGoals"></div>
+    <div class="hex">UAS</div>
+  </div>
+  <div class="uas-intro reveal">
+    <div class="k1"><i>1</i><span><b>Pilih tahun ujian</b><small>Geser deretan tahun, lalu ketuk salah satunya.</small></span></div>
+    <div class="k2"><i>2</i><span><b>Buka soal</b><small>Ketuk kartu soal untuk melihat soal lengkap beserta sub-soalnya.</small></span></div>
+    <div class="k3"><i>3</i><span><b>Coba dulu, lalu cek</b><small>Ketuk "Lihat pembahasan" untuk Diketahui, Ditanya, dan Jawab.</small></span></div>
+  </div>
+  <div class="uas-bar" id="uasBar">
+    <div class="uas-years" id="uasYears" role="tablist" aria-label="Pilih tahun UAS"></div>
+    <div class="uas-tools">
+      <button type="button" id="uasOpenQ">Buka semua soal</button>
+      <button type="button" id="uasOpenA">Tampilkan semua pembahasan</button>
+      <span class="cnt" id="uasCnt"></span>
+    </div>
+  </div>
+  <div id="uasPaper"></div>
+</section>
+
 <!-- ================= KUIS ================= -->
 <section id="kuis" class="chapter">
   <h2 class="section-title reveal">Kuis Interaktif</h2>
@@ -1465,7 +1603,7 @@ footer a:hover{color:var(--cyan-l)}
       <p style="margin-top:12px;font-size:.86rem;max-width:380px">Rangkuman interaktif Kimia Dasar 1A, disusun dari materi kuliah Dr. Rukman Hertadi (Prodi Kimia FMIPA ITB) dan lembar soal latihan.</p>
     </div>
     <div><h5>Materi</h5><a href="#bab1">Energi & Perubahannya</a><a href="#bab3">Struktur Atom</a><a href="#bab5">Ikatan Kimia</a><a href="#bab7">Struktur Molekul</a><a href="#bab8">Cairan & Padatan</a></div>
-    <div><h5>Latihan</h5><a href="#bab2">Soal Latihan III</a><a href="#bab4">Soal Latihan II</a><a href="#bab6">Soal Ikatan Kimia</a><a href="#bab9">Soal Latihan IV</a><a href="#kuis">Kuis Interaktif</a></div>
+    <div><h5>Latihan</h5><a href="#bab2">Soal Latihan III</a><a href="#bab4">Soal Latihan II</a><a href="#bab6">Soal Ikatan Kimia</a><a href="#bab9">Soal Latihan IV</a><a href="#uas">Bank Soal UAS</a><a href="#kuis">Kuis Interaktif</a></div>
   </div>
   <div class="copy"><span>© <span id="yr"></span> Rdn-Ak · KimLab. Seluruh hak dilindungi.</span><span>Dibuat untuk belajar 🧪</span></div>
 </footer>
@@ -1473,6 +1611,2697 @@ footer a:hover{color:var(--cyan-l)}
 <button id="totop" aria-label="Kembali ke atas"><svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" fill="none" stroke="rgba(17,168,221,.25)" stroke-width="3"/><circle id="totopRing" cx="29" cy="29" r="26" fill="none" stroke="#11A8DD" stroke-width="3" stroke-dasharray="163.4" stroke-dashoffset="163.4" stroke-linecap="round"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div id="toast"></div>
 
+<script>
+/* Bank Soal UAS KI1101 — data */
+var UAS=[];
+UAS.push({id:'u2010',th:'2010/2011',info:'UAS I KI1101 · 8 Desember 2010',src:'Soal',q:[
+{no:1,p:24,s:`Sejumlah 0,8 gram asam benzoat padat (C_6H_5COOH, M_r = 122) dibakar dengan O_2 berlebih dalam suatu kalorimeter bom sehingga reaksi berlangsung sempurna. Reaksi tersebut menyebabkan kenaikan suhu dari 25 °C menjadi 27,25 °C. Kapasitas kalor kalorimeter dan isinya adalah 9405 J °C^-1.`,sub:[
+['a',3,`Tuliskan reaksi setara pembakaran asam benzoat tersebut.`,
+`Asam benzoat C_6H_5COOH (= C_7H_6O_2) dibakar sempurna dengan O_2 berlebih.`,
+`Persamaan reaksi setara.`,
+`Pembakaran sempurna senyawa CHO menghasilkan CO_2 dan H_2O.
+Setarakan C: 7 CO_2 · H: 6 H → 3 H_2O · O: (14 + 3 − 2)/2 = 15/2 O_2
+[[C_6H_5COOH(s) + 15/2 O_2(g) -> 7 CO_2(g) + 3 H_2O(l)]]
+atau dikali 2: 2 C_6H_5COOH(s) + 15 O_2(g) -> 14 CO_2(g) + 6 H_2O(l)`],
+['b',3,`Hitung kalor yang dihasilkan pada proses pembakaran asam benzoat tersebut (dalam kJ).`,
+`C_kal = 9405 J °C^-1 · T_1 = 25 °C · T_2 = 27,25 °C`,
+`q yang dihasilkan reaksi (kJ)`,
+`ΔT = 27,25 − 25 = 2,25 °C
+q_kal = C · ΔT = 9405 × 2,25 = 21 161,25 J
+Kalor yang dilepas reaksi = kalor yang diserap kalorimeter:
+[[q = 21,16 kJ dilepaskan (q_reaksi = −21,16 kJ)]]`],
+['c',3,`Hitung perubahan energi dalam (ΔU) yang terjadi pada pembakaran sempurna 1 mol asam benzoat dalam keadaan standar.`,
+`m = 0,8 g · M_r = 122 · q_reaksi = −21,16 kJ (bom → volume tetap)`,
+`ΔU per mol asam benzoat`,
+`Kalorimeter bom bervolume tetap → q_V = ΔU.
+n = 0,8 / 122 = 6,557 × 10^-3 mol
+ΔU = q_V / n = −21,16 kJ / 6,557 × 10^-3 mol
+[[ΔU ≈ −3227 kJ mol^-1]]`],
+['d',3,`Hitung perubahan entalpi (ΔH) reaksi di atas per mol asam benzoat, bila semua gas dianggap bersifat ideal dan reaksi berlangsung pada 25 °C.`,
+`ΔU = −3227 kJ mol^-1 · T = 298 K · R = 8,314 J mol^-1 K^-1`,
+`ΔH per mol asam benzoat`,
+`ΔH = ΔU + Δn_gas·RT
+Δn_gas = 7 (CO_2) − 7,5 (O_2) = −0,5 mol
+Δn·RT = (−0,5)(8,314 × 10^-3)(298) = −1,24 kJ
+ΔH = −3227 + (−1,24)
+[[ΔH ≈ −3228 kJ mol^-1]]`],
+['e',3,`Tentukan entalpi pembentukan standar (ΔH_f°) asam benzoat bila diketahui ΔH_f° CO_2(g) = −393,5 kJ mol^-1 dan ΔH_f° H_2O(l) = −285,9 kJ mol^-1.`,
+`ΔH_c = −3228 kJ mol^-1 · ΔH_f° CO_2 = −393,5 · ΔH_f° H_2O = −285,9 kJ mol^-1`,
+`ΔH_f° C_6H_5COOH(s)`,
+`ΔH_c = [7 ΔH_f°(CO_2) + 3 ΔH_f°(H_2O)] − [ΔH_f°(asam benzoat) + 0]
+−3228 = [7(−393,5) + 3(−285,9)] − ΔH_f°
+−3228 = −2754,5 − 857,7 − ΔH_f° = −3612,2 − ΔH_f°
+[[ΔH_f° asam benzoat ≈ −384 kJ mol^-1]]`],
+['f',3,`Diketahui S° C_6H_5COOH(s) = 167,6; S° O_2(g) = 205,0; S° CO_2(g) = 213,6; dan S° H_2O(l) = 70,0 J mol^-1 K^-1. Hitung ΔS° reaksi pembakaran asam benzoat tersebut.`,
+`S° (J mol^-1 K^-1): C_6H_5COOH = 167,6 · O_2 = 205,0 · CO_2 = 213,6 · H_2O(l) = 70,0`,
+`ΔS° reaksi`,
+`ΔS° = ΣS°produk − ΣS°reaktan
+= [7(213,6) + 3(70,0)] − [167,6 + 7,5(205,0)]
+= [1495,2 + 210,0] − [167,6 + 1537,5]
+= 1705,2 − 1705,1
+[[ΔS° ≈ +0,1 J K^-1 (praktis ≈ 0)]]`],
+['g',3,`Hitung perubahan energi bebas Gibbs standar (ΔG°) reaksi pembakaran asam benzoat tersebut.`,
+`ΔH° = −3228 kJ · ΔS° = +0,1 J K^-1 · T = 298 K`,
+`ΔG°`,
+`ΔG° = ΔH° − TΔS°
+= −3228 kJ − (298 K)(0,1 × 10^-3 kJ K^-1)
+= −3228 − 0,03
+[[ΔG° ≈ −3228 kJ mol^-1 (sangat spontan)]]`],
+['h',3,`Sebutkan dua jenis gaya antarmolekul yang terdapat dalam asam benzoat cair pada 200 °C.`,
+`Asam benzoat: molekul polar dengan gugus –COOH dan cincin benzena.`,
+`Dua jenis gaya antarmolekul`,
+`1. <b>Ikatan hidrogen</b> — antara H pada –OH dengan O pada C=O molekul lain (membentuk dimer).
+2. <b>Gaya dispersi London</b> — terutama dari cincin aromatik yang besar dan mudah terpolarisasi.
+(Selain itu juga ada gaya dipol–dipol karena molekulnya polar.)`]
+]},
+{no:2,p:21,s:`Lapisan tipis SiO_2 sangat penting dalam pembuatan komponen elektronika (transistor, resistor, IC, dioda). Dalam reaktor <i>chemical vapor deposition</i> (CVD), lapisan SiO_2 dibentuk melalui reaksi antara gas SiH_4 dengan N_2O.`,sub:[
+['a',3,`Tentukan perbandingan laju efusi gas SiH_4 terhadap laju efusi gas N_2O dalam reaktor CVD.`,
+`M SiH_4 = 28,09 + 4(1,008) = 32,1 g/mol · M N_2O = 2(14,01) + 16,00 = 44,0 g/mol`,
+`r(SiH_4) : r(N_2O)`,
+`Hukum Graham: r_1/r_2 = √(M_2/M_1)
+r(SiH_4)/r(N_2O) = √(44,0/32,1) = √1,371
+[[r(SiH_4) : r(N_2O) ≈ 1,17 : 1]]
+SiH_4 lebih ringan sehingga berefusi lebih cepat.`],
+['b',3,`Jika dalam reaktor CVD bervolume 5 L terdapat 0,15 mol gas SiH_4, tentukan berapa mol gas N_2O yang harus dimasukkan agar tekanan total menjadi 2,5 atm pada 25 °C. Asumsikan gas ideal.`,
+`V = 5 L · n(SiH_4) = 0,15 mol · P_total = 2,5 atm · T = 298 K · R = 0,082 L atm mol^-1 K^-1`,
+`n(N_2O)`,
+`n_total = PV/RT = (2,5 × 5)/(0,082 × 298) = 12,5/24,44 = 0,512 mol
+n(N_2O) = n_total − n(SiH_4) = 0,512 − 0,15
+[[n(N_2O) ≈ 0,36 mol]]`],
+['c',4,`Reaksi pembentukan SiO_2 terjadi ketika suhu reaktor dinaikkan hingga 900 °C: SiH_4(g) + 2N_2O(g) -> SiO_2(s) + 2H_2(g) + 2N_2(g). Tentukan tekanan total gas dalam reaktor jika seluruh SiH_4 (soal b) habis bereaksi pada 900 °C.`,
+`n SiH_4 = 0,15 mol · n N_2O = 0,362 mol · V = 5 L · T = 900 + 273 = 1173 K`,
+`P_total setelah reaksi`,
+`Stoikiometri (mol):
+SiH_4: 0,15 → 0 · N_2O: 0,362 − 0,30 = 0,062 (sisa)
+H_2: +0,30 · N_2: +0,30 · SiO_2 padat (tidak dihitung)
+n gas total = 0,062 + 0,30 + 0,30 = 0,662 mol
+P = nRT/V = (0,662)(0,082)(1173)/5
+[[P_total ≈ 12,7 atm]]`],
+['d',4,`Hitung kerja yang terlibat pada reaksi 1 mol SiH_4 menurut soal c (suhu 900 °C) bila semua gas dianggap ideal.`,
+`Reaksi per 1 mol SiH_4: gas reaktan = 1 + 2 = 3 mol; gas produk = 2 + 2 = 4 mol · T = 1173 K`,
+`Kerja ekspansi w`,
+`Δn_gas = 4 − 3 = +1 mol
+w = −PΔV = −Δn·RT
+= −(1)(8,314)(1173) J
+[[w ≈ −9,75 kJ (sistem melakukan kerja pada lingkungan)]]
+Catatan: tanda negatif karena jumlah mol gas bertambah (ekspansi). Jika volume wadah benar-benar kaku, ΔV = 0 sehingga w = 0.`],
+['e',3,`Konstanta van der Waals H_2: a = 0,0244 L^2 atm mol^-2, b = 0,02661 L mol^-1; N_2: a = 1,390 L^2 atm mol^-2, b = 0,03913 L mol^-1. Jelaskan faktor yang menyebabkan konstanta b gas N_2 lebih besar daripada b gas H_2.`,
+`b(N_2) = 0,03913 > b(H_2) = 0,02661 L mol^-1`,
+`Faktor penyebab b(N_2) > b(H_2)`,
+`Konstanta <b>b</b> mengoreksi <b>volume molekul</b> itu sendiri (volume yang tidak dapat ditempati).
+Molekul N_2 tersusun dari atom yang lebih besar (lebih banyak elektron/kulit) sehingga <b>ukuran molekulnya lebih besar</b> daripada H_2 → volume terkoreksi (b) lebih besar.`],
+['f',3,`Jelaskan faktor yang menyebabkan konstanta a gas N_2 lebih besar daripada konstanta a gas H_2.`,
+`a(N_2) = 1,390 ≫ a(H_2) = 0,0244 L^2 atm mol^-2`,
+`Faktor penyebab a(N_2) > a(H_2)`,
+`Konstanta <b>a</b> mengoreksi <b>gaya tarik antarmolekul</b>.
+N_2 dan H_2 sama-sama nonpolar sehingga gaya tariknya hanya gaya dispersi London. N_2 memiliki 14 elektron (H_2 hanya 2), awan elektron lebih besar dan <b>lebih mudah terpolarisasi</b> → gaya London lebih kuat → nilai a lebih besar.`]
+]},
+{no:3,p:25,s:`Serbuk nikel bereaksi dengan gas karbon monoksida: Ni(s) + 4CO(g) <=> Ni(CO)_4(g). ΔH_f° Ni(CO)_4(g) dan CO(g) berturut-turut −603 dan −110 kJ mol^-1; S° Ni(s), CO(g), dan Ni(CO)_4(g) berturut-turut 30, 198, dan 411 J mol^-1 K^-1 (ΔH° dan ΔS° dianggap tidak bergantung T pada 20–300 °C).`,sub:[
+['a',2,`Perkirakan perubahan entropi lingkungan (ΔS_ling) pada saat reaksi berlangsung spontan pada suhu tertentu (bertanda positif atau negatif).`,
+`Reaksi eksoterm (ΔH° = −163 kJ, lihat b)`,
+`Tanda ΔS_ling`,
+`ΔS_ling = −ΔH_sistem / T
+Karena ΔH < 0 (kalor dilepas ke lingkungan), maka
+[[ΔS_ling bertanda positif (+)]]
+Ini yang membuat reaksi spontan walaupun ΔS_sistem negatif (pada suhu rendah).`],
+['b',3,`Hitung ΔH° reaksi tersebut.`,
+`ΔH_f° Ni(CO)_4 = −603 · CO = −110 · Ni(s) = 0 kJ mol^-1`,
+`ΔH°`,
+`ΔH° = ΔH_f°[Ni(CO)_4] − {ΔH_f°[Ni] + 4ΔH_f°[CO]}
+= −603 − [0 + 4(−110)] = −603 + 440
+[[ΔH° = −163 kJ]]`],
+['c',3,`Hitung ΔS° reaksi tersebut.`,
+`S°: Ni = 30 · CO = 198 · Ni(CO)_4 = 411 J mol^-1 K^-1`,
+`ΔS°`,
+`ΔS° = 411 − [30 + 4(198)] = 411 − 822
+[[ΔS° = −411 J K^-1]]`],
+['d',4,`Jika reaksi mencapai kesetimbangan pada 50 °C, hitung tetapan kesetimbangan K_p reaksi tersebut.`,
+`ΔH° = −163 kJ · ΔS° = −411 J K^-1 · T = 323 K`,
+`K_p pada 50 °C`,
+`ΔG° = ΔH° − TΔS° = −163 000 − (323)(−411) = −163 000 + 132 750 = −30 250 J
+ln K_p = −ΔG°/RT = 30 250 / (8,314 × 323) = 11,26
+[[K_p ≈ 7,7 × 10^4]]`],
+['e',4,`Hitung tekanan parsial gas CO (P_CO) yang berada dalam kesetimbangan dengan Ni(CO)_4 dan Ni(s) pada 50 °C dalam wadah tertutup, jika tekanan parsial Ni(CO)_4 sebesar 10 atm.`,
+`K_p (50 °C) ≈ 7,7 × 10^4 · P[Ni(CO)_4] = 10 atm · Ni padat tidak masuk K_p`,
+`P_CO`,
+`K_p = P[Ni(CO)_4] / (P_CO)^4
+(P_CO)^4 = 10 / 7,7 × 10^4 = 1,30 × 10^-4
+P_CO = (1,30 × 10^-4)^(1/4)
+[[P_CO ≈ 0,107 atm]]`],
+['f',4,`Hitung tetapan kesetimbangan K_p reaksi tersebut pada 230 °C.`,
+`ΔH° = −163 kJ · ΔS° = −411 J K^-1 · T = 503 K`,
+`K_p pada 230 °C`,
+`ΔG° = −163 000 − (503)(−411) = −163 000 + 206 733 = +43 733 J
+ln K_p = −43 733 / (8,314 × 503) = −10,46
+[[K_p ≈ 2,9 × 10^-5]]`],
+['g',2,`Jelaskan apa yang terjadi jika Ni(CO)_4(g) dimasukkan ke dalam wadah tertutup dan dipanaskan hingga 230 °C.`,
+`K_p(230 °C) ≈ 2,9 × 10^-5 ≪ 1`,
+`Perilaku Ni(CO)_4 pada 230 °C`,
+`Pada 230 °C, ΔG° > 0 dan K_p sangat kecil → kesetimbangan bergeser ke kiri.
+[[Ni(CO)_4 terurai kembali menjadi Ni(s) dan CO(g)]]
+Logam Ni murni akan mengendap (prinsip proses Mond untuk pemurnian nikel).`],
+['h',3,`Bila energi sublimasi Ni(s) adalah 430 kJ mol^-1, tentukan energi ikatan antara Ni dan CO dalam molekul Ni(CO)_4(g).`,
+`ΔH° reaksi = −163 kJ · ΔH_sub Ni = 430 kJ mol^-1 · ada 4 ikatan Ni–CO`,
+`Energi ikatan rata-rata Ni–CO`,
+`Siklus Hess:
+Ni(s) -> Ni(g) ΔH = +430 kJ
+Ni(g) + 4CO(g) -> Ni(CO)_4(g) ΔH = −4·E(Ni–CO)
+Jumlah = reaksi total: 430 − 4E = −163
+4E = 593 kJ
+[[E(Ni–CO) ≈ 148 kJ mol^-1]]`]
+]},
+{no:4,p:16,s:`Padatan CsBr mengkristal dengan sel satuan berbentuk kubus. Ion Br^- menempati setiap titik sudut kubus dan ion Cs^+ berada pada pusat kubus.`,sub:[
+['a',3,`Gambarkan satu sel satuan CsBr.`,
+`Br^- di 8 sudut kubus, Cs^+ di pusat badan.`,
+`Gambar sel satuan`,
+`Struktur tipe CsCl (kubus sederhana dengan ion lain di pusat):
+<pre class="ascii">   Br────────Br
+  /│        /│
+ Br────────Br │
+ │ │  Cs⁺   │ │
+ │ Br───────│─Br
+ │/         │/
+ Br────────Br</pre>8 ion Br^- di sudut (masing-masing 1/8) dan 1 ion Cs^+ tepat di tengah kubus.`],
+['b',2,`Tentukan bilangan koordinasi ion Br^-.`,
+`Struktur tipe CsCl`,
+`Bilangan koordinasi Br^-`,
+`Setiap Br^- di sudut dipakai bersama oleh 8 kubus, dan tiap kubus punya 1 Cs^+ di pusatnya → Br^- dikelilingi 8 Cs^+.
+[[Bilangan koordinasi Br^- = 8]]`],
+['c',3,`Diketahui d_{111} = 246,53 pm. Jika digunakan sinar X dengan λ = 150 pm, tentukan sudut difraksi orde pertama untuk bidang tersebut.`,
+`d = 246,53 pm · λ = 150 pm · n = 1`,
+`θ`,
+`Hukum Bragg: nλ = 2d sin θ
+sin θ = (1)(150)/(2 × 246,53) = 0,3042
+[[θ ≈ 17,7°]]`],
+['d',3,`Diketahui jari-jari ion Cs^+ = 174 pm dan Br^- = 196 pm. Hitung panjang rusuk sel satuan CsBr.`,
+`r(Cs^+) = 174 pm · r(Br^-) = 196 pm`,
+`Panjang rusuk a`,
+`Pada struktur CsCl, ion bersinggungan sepanjang diagonal ruang:
+a√3 = 2r(Cs^+) + 2r(Br^-) = 2(174 + 196) = 740 pm
+[[a = 740/√3 ≈ 427 pm]]
+(Cek: d_{111} = a/√3 = 246,6 pm ✓ sesuai data soal c)`],
+['e',5,`Tentukan rapat massa garam CsBr dalam satuan g cm^-3 (1 pm = 10^-12 m).`,
+`a = 427,2 pm = 4,272 × 10^-8 cm · Z = 1 CsBr per sel · M = 132,9 + 79,9 = 212,8 g/mol · N_A = 6,023 × 10^23`,
+`ρ (g cm^-3)`,
+`Jumlah satuan rumus: Br = 8 × 1/8 = 1; Cs = 1 → Z = 1
+V = a^3 = (4,272 × 10^-8 cm)^3 = 7,80 × 10^-23 cm^3
+m = Z·M/N_A = 212,8 / 6,023 × 10^23 = 3,53 × 10^-22 g
+ρ = m/V = 3,53 × 10^-22 / 7,80 × 10^-23
+[[ρ ≈ 4,53 g cm^-3]]`]
+]},
+{no:5,p:14,s:`Diberikan sketsa diagram fasa Br_2 (tidak menurut skala). Data fisik Br_2: (i) titik leleh normal −7,2 °C; (ii) titik didih normal 59 °C; (iii) titik tripel −7,3 °C dan P = 0,052 atm; (iv) titik kritis 320 °C dan P = 100 atm.`,sub:[
+['a',3,`Lengkapi diagram fasa tersebut dengan memberikan keterangan daerah fasa padat, cair, dan gas.`,
+`Diagram fasa: garis leleh hampir tegak, kurva uap naik ke kanan, keduanya bertemu di titik tripel.`,
+`Letak daerah padat, cair, gas`,
+`• <b>Padat</b>: daerah kiri-atas (antara sumbu tekanan dan garis leleh).
+• <b>Cair</b>: daerah di antara garis leleh dan kurva tekanan uap (atas-tengah).
+• <b>Gas</b>: daerah kanan-bawah (di bawah kurva tekanan uap dan kurva sublimasi).`],
+['b',4,`Berdasarkan data fisik Br_2, tandai pada sketsa diagram fasa masing-masing titik (i), (ii), (iii), dan (iv).`,
+`Data titik leleh, titik didih, tripel, kritis`,
+`Posisi keempat titik`,
+`(i) Titik leleh normal: perpotongan garis putus-putus P = 1 atm dengan <b>garis leleh</b> (−7,2 °C).
+(ii) Titik didih normal: perpotongan P = 1 atm dengan <b>kurva tekanan uap</b> (59 °C).
+(iii) Titik tripel: titik pertemuan ketiga kurva (−7,3 °C; 0,052 atm).
+(iv) Titik kritis: <b>ujung atas kurva tekanan uap</b> (320 °C; 100 atm).`],
+['c',2,`Tentukan fasa Br_2 pada suhu 25 °C dan tekanan 1 atm.`,
+`T = 25 °C; P = 1 atm; t.l. = −7,2 °C; t.d. = 59 °C`,
+`Fasa Br_2`,
+`Pada P = 1 atm, Br_2 cair di antara −7,2 °C dan 59 °C. Karena −7,2 < 25 < 59 °C:
+[[Br_2 berfasa cair]]`],
+['d',3,`Apakah Br_2 dapat menyublim pada tekanan 1 atm? Jelaskan.`,
+`P titik tripel = 0,052 atm`,
+`Kemungkinan sublimasi pada 1 atm`,
+`Sublimasi (padat → gas langsung) hanya terjadi pada tekanan <b>di bawah tekanan titik tripel</b>.
+Karena 1 atm > 0,052 atm, pada 1 atm padatan Br_2 akan meleleh dulu menjadi cair, lalu menguap.
+[[Tidak dapat menyublim pada 1 atm]]`],
+['e',2,`Tuliskan perubahan fasa Br_2 yang terjadi jika tekanan diturunkan dari 1,5 atm pada 40 °C menjadi 0,03 atm pada 40 °C.`,
+`T tetap 40 °C; P: 1,5 atm → 0,03 atm`,
+`Perubahan fasa`,
+`• Pada 1,5 atm dan 40 °C: titik didih > 59 °C, jadi Br_2 berfasa <b>cair</b>.
+• Tekanan diturunkan pada suhu tetap hingga memotong kurva tekanan uap, lalu masuk daerah gas (0,03 atm < P_tripel).
+[[Cair → gas (menguap)]]`]
+]}
+]});
+UAS.push({id:'u2011',th:'2011/2012',info:'UAS I KI1101 · Desember 2011',src:'Soal',q:[
+{no:1,p:8,s:`Sebuah silinder dengan volume 25,0 liter diisi campuran 1,25 mol gas oksigen dan 0,75 mol gas nitrogen pada suhu 27 °C.`,sub:[
+['a',4,`Tentukan tekanan parsial masing-masing gas pada suhu tersebut.`,
+`V = 25,0 L · n(O_2) = 1,25 mol · n(N_2) = 0,75 mol · T = 300 K · R = 0,082 L atm mol^-1 K^-1`,
+`P(O_2) dan P(N_2)`,
+`P_i = n_i RT / V; RT/V = (0,082 × 300)/25,0 = 0,984 atm mol^-1
+P(O_2) = 1,25 × 0,984 → [[P(O_2) ≈ 1,23 atm]]
+P(N_2) = 0,75 × 0,984 → [[P(N_2) ≈ 0,74 atm]]
+(P_total ≈ 1,97 atm)`],
+['b',2,`Jelaskan gas manakah yang memiliki energi kinetik rata-rata yang lebih besar.`,
+`Kedua gas berada pada suhu yang sama, 300 K.`,
+`Perbandingan EK rata-rata`,
+`Menurut teori kinetik gas, EK rata-rata = (3/2)kT, <b>hanya bergantung pada suhu</b>, tidak pada jenis atau massa gas.
+[[EK rata-rata O_2 = EK rata-rata N_2 (sama besar)]]`],
+['c',2,`Jika terjadi efusi dari silinder, gas manakah yang memiliki kecepatan lebih besar?`,
+`M(O_2) = 32 g/mol · M(N_2) = 28 g/mol`,
+`Gas yang berefusi lebih cepat`,
+`Hukum Graham: r ∝ 1/√M
+r(N_2)/r(O_2) = √(32/28) = 1,07
+[[N_2 berefusi lebih cepat (≈ 1,07 kali O_2)]] karena massa molarnya lebih kecil.`]
+]},
+{no:2,p:10,s:`Gaya antarmolekul dan jenis padatan.`,sub:[
+['a',2,`Urutkan senyawa F_2, HBr, NaCl, dan HF berdasarkan kenaikan titik didihnya.`,
+`F_2 (nonpolar), HBr (polar), HF (ikatan H), NaCl (ionik)`,
+`Urutan kenaikan titik didih`,
+`• F_2: hanya gaya London, molekul kecil → paling rendah
+• HBr: dipol–dipol + London
+• HF: ikatan hidrogen (sangat kuat)
+• NaCl: ikatan ionik dalam kisi (jauh lebih kuat dari gaya antarmolekul)
+[[F_2 < HBr < HF < NaCl]]`],
+['b',2,`Tuliskan semua jenis interaksi antarmolekul asam semut, HCOOH.`,
+`HCOOH: molekul polar, memiliki gugus –OH dan C=O`,
+`Semua jenis interaksi antarmolekul`,
+`1. Ikatan hidrogen (O–H···O=C)
+2. Gaya dipol–dipol
+3. Gaya dispersi London`],
+['c',2,`Tuliskan jenis interaksi antarmolekul yang paling kuat pada CH_3OCH_3.`,
+`Dimetil eter: polar (sudut C–O–C), tidak memiliki H yang terikat langsung pada O`,
+`Interaksi terkuat`,
+`Tidak ada H terikat pada O/N/F sehingga tidak dapat membentuk ikatan hidrogen antar sesamanya.
+[[Gaya dipol–dipol]]`],
+['d',2,`Tentukan zat yang memiliki tegangan permukaan lebih besar: dietil eter (C_2H_5OC_2H_5) atau 1,3-propanadiol (HOCH_2CH_2CH_2OH). Berikan alasan.`,
+`Dietil eter: tanpa gugus –OH · 1,3-propanadiol: dua gugus –OH`,
+`Zat dengan tegangan permukaan lebih besar`,
+`Tegangan permukaan sebanding dengan kekuatan gaya antarmolekul. 1,3-propanadiol memiliki dua gugus –OH sehingga membentuk <b>banyak ikatan hidrogen</b>, sedangkan dietil eter hanya punya dipol–dipol lemah dan London.
+[[1,3-propanadiol memiliki tegangan permukaan lebih besar]]`],
+['e',2,`Kristal A memiliki titik leleh 371 K, lunak, dan dapat menghantarkan listrik. Kristal B memiliki titik leleh 388 K, sekitar 30 kali lebih keras daripada A, dan tidak dapat menghantarkan listrik. Tentukan jenis kristal A dan B.`,
+`A: t.l. 371 K, lunak, konduktor · B: t.l. 388 K, lebih keras, isolator`,
+`Jenis kristal A dan B`,
+`• A lunak dan menghantar listrik (elektron bebas) → [[A = kristal logam]] (contoh: natrium, t.l. 371 K).
+• B titik lelehnya rendah dan tidak menghantar listrik → [[B = kristal molekul]] (contoh: belerang S_8, t.l. 388 K).`]
+]},
+{no:3,p:11,s:`Suatu senyawa X mempunyai titik tripel pada tekanan 100 mmHg dan suhu 48 °C. Jika padatan X dipanaskan pada tekanan 1 atm dengan laju pemanasan konstan, diperoleh kurva pemanasan: suhu naik dari −50 °C hingga ±50 °C (0–10 menit), datar pada ±50 °C (10–40 menit), naik hingga ±90 °C (40–60 menit), datar pada ±90 °C (60–110 menit), lalu naik tajam hingga ±200 °C (110–130 menit).`,sub:[
+['a',5,`Gambarkan sketsa diagram fasa senyawa X dan lengkapi dengan keterangan (fasa, titik tripel, titik didih, dan titik leleh normal).`,
+`Titik tripel: 48 °C; 100 mmHg (0,13 atm) · Dari kurva pemanasan (1 atm): t.l. normal ≈ 50 °C, t.d. normal ≈ 90 °C`,
+`Sketsa diagram fasa X`,
+`Sketsa (P terhadap T):
+• Titik tripel di (48 °C; 0,13 atm).
+• Garis leleh dari titik tripel naik ke atas dan <b>sedikit miring ke kanan</b> (t.l. naik 48 → 50 °C saat P naik ke 1 atm), memotong P = 1 atm di <b>t.l. normal ≈ 50 °C</b>.
+• Kurva tekanan uap dari titik tripel naik ke kanan, memotong P = 1 atm di <b>t.d. normal ≈ 90 °C</b>.
+• Kurva sublimasi dari titik tripel turun ke kiri bawah.
+• Daerah: padat (kiri), cair (tengah atas), gas (kanan bawah).`],
+['b',2,`Pada suhu 50 °C, fasa manakah yang memiliki kerapatan massa paling besar?`,
+`Titik leleh naik dari 48 °C (0,13 atm) ke 50 °C (1 atm) → garis leleh miring positif`,
+`Fasa paling rapat`,
+`Garis leleh bergradien positif berarti tekanan tinggi menggeser kesetimbangan ke arah padat, sehingga padatan lebih rapat dari cairan (seperti zat pada umumnya, bukan seperti air).
+[[Fasa padat memiliki kerapatan terbesar]]`],
+['c',2,`Tentukan fasa yang dominan pada suhu 80 °C dan tekanan 1 atm.`,
+`Pada 1 atm: t.l. ≈ 50 °C, t.d. ≈ 90 °C`,
+`Fasa pada 80 °C, 1 atm`,
+`50 °C < 80 °C < 90 °C, berada pada segmen naik ke-2 kurva pemanasan.
+[[Fasa cair]]`],
+['d',2,`Tentukan fasa senyawa X yang memiliki kalor jenis terbesar.`,
+`Laju pemanasan konstan → kemiringan kurva ∝ 1/c`,
+`Fasa dengan kalor jenis terbesar`,
+`ΔT/Δt = q̇/(m·c); makin landai kurva, makin besar c.
+• Padat: ≈ 100 °C/10 menit = 10 °C/menit
+• Cair: ≈ 40 °C/20 menit = 2 °C/menit (paling landai)
+• Gas: ≈ 110 °C/20 menit ≈ 5,5 °C/menit
+[[Fasa cair memiliki kalor jenis terbesar]]`]
+]},
+{no:4,p:6,s:`Diberikan diagram fasa karbon (fasa grafit, intan, cair, dan gas; tekanan 10^2–10^6 atm, suhu 0–6000 K).`,sub:[
+['a',4,`Lingkari titik tripel pada diagram dan sebutkan fasa yang berada dalam kesetimbangan pada masing-masing titik tripel.`,
+`Diagram memiliki dua titik pertemuan tiga kurva`,
+`Titik tripel dan fasa-fasanya`,
+`1. Titik tripel atas (≈ 4800 K; ≈ 10^5 atm): <b>grafit – intan – cair</b>
+2. Titik tripel bawah (≈ 4100 K; ≈ 10^2 atm): <b>grafit – cair – gas</b>`],
+['b',2,`Tuliskan proses yang terjadi ketika grafit pada suhu 25 °C diberi tekanan 5 × 10^5 atm.`,
+`T = 298 K; batas grafit–intan pada suhu rendah ≈ 10^4 atm`,
+`Proses yang terjadi`,
+`Tekanan 5 × 10^5 atm berada di atas garis kesetimbangan grafit–intan, sehingga titik tersebut masuk daerah intan.
+[[Grafit berubah menjadi intan (transisi padat–padat)]]
+Secara kinetika proses ini sangat lambat pada 25 °C.`]
+]},
+{no:5,p:12,s:`Kristal garam KCl mempunyai struktur seperti NaCl.`,sub:[
+['a',4,`Gambarkan satu sel satuan struktur kristal garam KCl.`,
+`Tipe NaCl: dua kisi fcc yang saling menembus`,
+`Gambar sel satuan`,
+`• Ion Cl^- menempati <b>8 sudut dan 6 pusat muka</b> kubus (fcc).
+• Ion K^+ menempati <b>12 titik tengah rusuk dan 1 pusat badan</b> (rongga oktahedral).
+Sepanjang setiap rusuk ion berselang-seling: Cl^- – K^+ – Cl^-.`],
+['b',2,`Hitung jumlah ion K^+ dan Cl^- dalam satu sel satuan kristal KCl.`,
+`Kontribusi: sudut 1/8, muka 1/2, rusuk 1/4, badan 1`,
+`Jumlah K^+ dan Cl^-`,
+`Cl^-: 8(1/8) + 6(1/2) = 1 + 3 = 4
+K^+: 12(1/4) + 1(1) = 3 + 1 = 4
+[[4 ion K^+ dan 4 ion Cl^- (4 satuan KCl)]]`],
+['c',2,`Tentukan bilangan koordinasi untuk masing-masing ion.`,
+`Struktur NaCl (oktahedral)`,
+`Bilangan koordinasi`,
+`Setiap K^+ dikelilingi 6 Cl^- (oktahedral), dan sebaliknya.
+[[BK K^+ = 6; BK Cl^- = 6]]`],
+['d',4,`Jika jari-jari ion K^+ dan Cl^- adalah 133 pm dan 195 pm, hitung rapat massa KCl dalam g/cm^3.`,
+`r(K^+) = 133 pm · r(Cl^-) = 195 pm · Z = 4 · M(KCl) = 74,55 g/mol`,
+`ρ (g/cm^3)`,
+`Pada struktur NaCl, ion bersinggungan sepanjang rusuk:
+a = 2r(K^+) + 2r(Cl^-) = 2(133 + 195) = 656 pm = 6,56 × 10^-8 cm
+V = a^3 = 2,823 × 10^-22 cm^3
+m = 4 × 74,55 / 6,023 × 10^23 = 4,951 × 10^-22 g
+ρ = m/V
+[[ρ ≈ 1,75 g/cm^3]]`]
+]},
+{no:6,p:8,s:`Logam natrium mengkristal dengan struktur kubus berpusat badan (bcc).`,sub:[
+['a',4,`Hitung persen volume sel satuan yang ditempati oleh atom Na.`,
+`bcc: Z = 2 atom; atom bersinggungan sepanjang diagonal ruang`,
+`Efisiensi pengisian (%)`,
+`Diagonal ruang: 4r = a√3 → r = a√3/4
+V atom = 2 × (4/3)πr^3 = (8/3)π(a√3/4)^3 = (π√3/8)a^3
+Fraksi = π√3/8 = 0,680
+[[≈ 68% volume sel satuan terisi atom]]`],
+['b',2,`Difraksi sinar-X dengan λ = 154 pm dan n = 1 pada bidang (111) logam natrium menunjukkan puncak pada θ = 18°. Tentukan jarak antarbidang d_{111}.`,
+`λ = 154 pm · n = 1 · θ = 18°`,
+`d_{111}`,
+`nλ = 2d sin θ → d = λ/(2 sin θ)
+d = 154 / (2 × 0,3090) = 154/0,618
+[[d_{111} ≈ 249 pm]]`],
+['c',2,`Diketahui sisi sel satuan kubus = 432 pm. Hitung jari-jari atom logam.`,
+`a = 432 pm · bcc`,
+`r`,
+`r = a√3/4 = 432 × 1,732/4
+[[r ≈ 187 pm]]`]
+]},
+{no:7,p:17,s:`Karbon disulfida (CS_2) beracun dan mudah terbakar: CS_2(l) + 3O_2(g) -> CO_2(g) + 2SO_2(g). Data 298 K (ΔH_f° / ΔG_f°, kJ/mol): CS_2(l) 89,7 / 65,3; CS_2(g) 117,4 / 67,2; CO_2(g) −393,5 / −394,4; SO_2(g) −296,9 / −300,4; O_2(g) 0 / 0.`,sub:[
+['a',4,`Tentukan nilai ΔG° reaksi pembakaran 1 mol cairan CS_2 pada 298 K.`,
+`ΔG_f° (kJ/mol): CS_2(l) = 65,3 · CO_2 = −394,4 · SO_2 = −300,4 · O_2 = 0`,
+`ΔG°_reaksi`,
+`ΔG° = [ΔG_f°(CO_2) + 2ΔG_f°(SO_2)] − [ΔG_f°(CS_2,l) + 3(0)]
+= [−394,4 + 2(−300,4)] − 65,3
+= −995,2 − 65,3
+[[ΔG° = −1060,5 kJ/mol]]`],
+['b',2,`Apakah reaksi pembakaran tersebut berlangsung spontan pada 298 K? Jelaskan.`,
+`ΔG° = −1060,5 kJ/mol`,
+`Kespontanan`,
+`ΔG° jauh lebih kecil dari nol.
+[[Ya, spontan pada 298 K]] (secara termodinamika; tetap perlu energi aktivasi/pemicu untuk mulai terbakar).`],
+['c',2,`Jelaskan mengapa ΔH_f° O_2(g) bernilai 0.`,
+`Definisi entalpi pembentukan standar`,
+`Alasan ΔH_f° O_2 = 0`,
+`ΔH_f° adalah perubahan entalpi pembentukan 1 mol zat dari unsur-unsurnya dalam keadaan standar. O_2(g) <b>adalah</b> bentuk unsur oksigen yang paling stabil pada 25 °C, 1 atm, sehingga tidak ada perubahan yang terjadi saat "membentuk" dirinya sendiri.
+[[ΔH_f° unsur dalam bentuk standarnya = 0 (menurut definisi)]]`],
+['d',4,`Tuliskan persamaan reaksi penguapan CS_2 dan hitung ΔS° untuk penguapan 1 mol cairan CS_2 pada 298 K.`,
+`CS_2(l): ΔH_f° = 89,7; ΔG_f° = 65,3 · CS_2(g): ΔH_f° = 117,4; ΔG_f° = 67,2 kJ/mol`,
+`Persamaan penguapan dan ΔS°_vap`,
+`[[CS_2(l) -> CS_2(g)]]
+ΔH°_vap = 117,4 − 89,7 = 27,7 kJ/mol
+ΔG°_vap = 67,2 − 65,3 = 1,9 kJ/mol
+ΔS° = (ΔH° − ΔG°)/T = (27,7 − 1,9)/298 = 0,0866 kJ/K
+[[ΔS°_vap ≈ +86,6 J mol^-1 K^-1]]`],
+['e',2,`Dengan asumsi ΔH dan ΔS tidak bergantung suhu, tentukan titik didih normal CS_2.`,
+`ΔH°_vap = 27,7 kJ/mol · ΔS°_vap = 86,6 J/(mol·K)`,
+`T_didih normal`,
+`Pada titik didih normal (1 atm), cair ⇌ gas setimbang → ΔG° = 0
+T_b = ΔH°/ΔS° = 27 700 / 86,6
+[[T_b ≈ 320 K (≈ 47 °C)]]`],
+['f',3,`Dalam wadah tertutup bervolume tetap 10 L dilakukan pembakaran sempurna 7,6 g cairan CS_2 dengan 0,8 mol O_2. Setelah reaksi, suhu diturunkan hingga 298 K. Berapa tekanan campuran gas (atm)? Gas dianggap ideal.`,
+`m(CS_2) = 7,6 g; M = 76 g/mol · n(O_2) = 0,8 mol · V = 10 L · T = 298 K`,
+`P campuran gas`,
+`n(CS_2) = 7,6/76 = 0,10 mol (pereaksi pembatas; O_2 yang dibutuhkan 0,30 mol)
+Setelah reaksi:
+O_2 sisa = 0,8 − 0,3 = 0,5 mol · CO_2 = 0,1 mol · SO_2 = 0,2 mol
+n gas = 0,5 + 0,1 + 0,2 = 0,8 mol
+P = nRT/V = (0,8)(0,082)(298)/10
+[[P ≈ 1,96 atm]]`]
+]},
+{no:8,p:11,s:`Untuk reaksi pada 25 °C dan 1 atm: S(s) + 2N_2O(g) -> SO_2(g) + 2N_2(g), ΔH° = −460,8 kJ/mol. S° (J K^-1 mol^-1): S(s) 32,1; N_2O(g) 220,0; SO_2(g) 248,2; N_2(g) 191,5.`,sub:[
+['a',4,`Tentukan nilai ΔE untuk reaksi di atas jika 198 g N_2O habis bereaksi pada 25 °C.`,
+`m(N_2O) = 198 g; M = 44 g/mol · ΔH° = −460,8 kJ per 2 mol N_2O · T = 298 K`,
+`ΔE total`,
+`n(N_2O) = 198/44 = 4,5 mol → jumlah "mol reaksi" = 4,5/2 = 2,25
+Δn_gas per reaksi = (1 + 2) − 2 = +1
+ΔE (per mol reaksi) = ΔH − Δn·RT = −460,8 − (1)(8,314 × 10^-3)(298) = −463,3 kJ
+ΔE total = 2,25 × (−463,3)
+[[ΔE ≈ −1042 kJ]]`],
+['b',3,`Berdasarkan entropinya, jelaskan secara singkat kecenderungan arah reaksi tersebut.`,
+`S° data di atas`,
+`ΔS° dan arah reaksi`,
+`ΔS° = [248,2 + 2(191,5)] − [32,1 + 2(220,0)] = 631,2 − 472,1
+[[ΔS° = +159,1 J K^-1]]
+Entropi sistem bertambah (padatan S habis, mol gas bertambah 2 → 3), sehingga reaksi <b>cenderung berlangsung ke kanan</b> (ke arah produk). Ditambah ΔH < 0, ΔG = ΔH − TΔS selalu negatif → spontan pada semua suhu.`],
+['c',4,`Diinginkan reaksi berlangsung pada suhu sekitar 25 °C, maka bejana reaksi direndam dalam bak air bersirkulasi bersuhu 25 °C. Tentukan volume minimum air agar suhu reaksi tidak melebihi 25,1 °C pada reaksi 198 g N_2O.`,
+`Kalor dilepas q = 2,25 × 460,8 = 1036,8 kJ · ΔT maks = 0,1 °C · c_air = 4,184 J g^-1 °C^-1 · ρ_air = 1 g/mL`,
+`Volume air minimum`,
+`q_air = m·c·ΔT
+1 036 800 J = m × 4,184 × 0,1
+m = 2,478 × 10^6 g ≈ 2478 kg
+[[V_air ≈ 2,48 × 10^3 L (≈ 2,5 m^3)]]`]
+]},
+{no:9,p:17,s:`Sebanyak 0,70 g padatan asam oksalat (H_2C_2O_4) dibakar dalam kalorimeter bom dengan suhu awal 25,0 °C. Teramati kenaikan suhu 1,60 °C. Kapasitas kalor kalorimeter 1,24 kJ/K. Reaksi: H_2C_2O_4(s) + ½O_2(g) -> 2CO_2(g) + H_2O(l), ΔH° = x kJ/mol.`,sub:[
+['a',3,`Hitung perubahan energi dalam (ΔE) pembakaran asam oksalat dalam kJ/mol.`,
+`m = 0,70 g; M(H_2C_2O_4) = 90,0 g/mol · C = 1,24 kJ/K · ΔT = 1,60 K`,
+`ΔE (kJ/mol)`,
+`q_kal = CΔT = 1,24 × 1,60 = 1,984 kJ
+n = 0,70/90,0 = 7,78 × 10^-3 mol
+ΔE = q_V/n = −1,984/7,78 × 10^-3
+[[ΔE ≈ −255 kJ/mol]]`],
+['b',3,`Hitung perubahan entalpi (ΔH) pembakaran asam oksalat dalam kJ/mol.`,
+`ΔE = −255,2 kJ/mol · Δn_gas = 2 − ½ = 1,5 · T = 298 K`,
+`ΔH_c`,
+`ΔH = ΔE + Δn·RT = −255,2 + (1,5)(8,314 × 10^-3)(298)
+= −255,2 + 3,7
+[[ΔH_c ≈ −251,5 kJ/mol]]`],
+['c',4,`Hitung ΔH_f° asam oksalat dengan ΔH_c° jawaban (b) dan ΔH_f°(CO_2) = −393,5 kJ/mol; ΔH_f°(H_2O,l) = −285,8 kJ/mol.`,
+`ΔH_c = −251,5 · ΔH_f° CO_2 = −393,5 · ΔH_f° H_2O = −285,8 kJ/mol`,
+`ΔH_f° H_2C_2O_4(s)`,
+`ΔH_c = [2(−393,5) + (−285,8)] − ΔH_f°(H_2C_2O_4)
+−251,5 = −1072,8 − ΔH_f°
+[[ΔH_f° ≈ −821 kJ/mol]]`],
+['d',2,`Tuliskan persamaan reaksi pembentukan asam oksalat.`,
+`Pembentukan 1 mol zat dari unsur-unsurnya dalam keadaan standar`,
+`Reaksi pembentukan`,
+`[[H_2(g) + 2C(s, grafit) + 2O_2(g) -> H_2C_2O_4(s)]]`],
+['e',5,`Tentukan energi ikatan rata-rata C=O berdasarkan reaksi pembentukan asam oksalat. Diketahui: entalpi atomisasi karbon = 717 kJ/mol; D(H–H) = 436; D(O=O) = 498; D(O–H) = 463; D(C–O) = 360; D(C–C) = 348 kJ/mol. Struktur: HO–C(=O)–C(=O)–OH.`,
+`ΔH_f° = −821,3 kJ/mol · data energi ikatan di samping (padatan dianggap gas)`,
+`D(C=O)`,
+`ΔH_f = Σ(energi pemutusan pereaksi) − Σ(energi ikatan produk)
+Pereaksi: 2C(s) → 2C(g): 2(717) = 1434 · H–H: 436 · 2 O=O: 996 → total 2866 kJ
+Produk (ikatan dalam asam oksalat): 2 C=O + 2 C–O + 2 O–H + 1 C–C
+= 2x + 2(360) + 2(463) + 348 = 2x + 1994
+−821,3 = 2866 − (2x + 1994)
+2x = 1693,3
+[[D(C=O) ≈ 847 kJ/mol]]
+(Nilai sedikit lebih besar dari rata-rata tabel karena energi sublimasi padatan diabaikan.)`]
+]}
+]});
+UAS.push({id:'u2012',th:'2012/2013',info:'UAS I KI1101 · 10 Desember 2012',src:'Soal',note:'Halaman Soal No. 2 dan No. 4 tidak terdapat pada berkas pindaian.',q:[
+{no:1,p:14,s:`Suatu wadah yang mengandung gas X dan gas CO_2 memiliki tekanan total 845 torr dan jumlah mol total 0,2 mol. Ke dalam wadah ditambahkan padatan CaO sehingga seluruh CO_2 habis bereaksi membentuk padatan CaCO_3. Gas X tidak bereaksi dengan CO_2 maupun CaO. Setelah reaksi selesai, tekanan menjadi 322 torr.`,sub:[
+['a',3,`Hitung tekanan parsial CO_2 dalam campuran sebelum penambahan CaO.`,
+`P_total awal = 845 torr · P setelah CO_2 habis = 322 torr (hanya gas X) · V dan T tetap`,
+`P(CO_2) awal`,
+`Setelah CO_2 habis, tekanan yang tersisa adalah tekanan parsial X: P_X = 322 torr.
+Hukum Dalton: P(CO_2) = P_total − P_X = 845 − 322
+[[P(CO_2) = 523 torr]]`],
+['b',2,`Hitung jumlah mol CO_2 dalam wadah sebelum penambahan CaO.`,
+`n_total = 0,2 mol · P(CO_2) = 523 torr · P_total = 845 torr`,
+`n(CO_2)`,
+`Fraksi mol = fraksi tekanan: χ(CO_2) = 523/845 = 0,619
+n(CO_2) = 0,619 × 0,2
+[[n(CO_2) ≈ 0,124 mol]] (n_X ≈ 0,076 mol)`],
+['c',3,`Pada kondisi tertentu rapat massa gas CO_2 adalah 1,96 g/L dan rapat massa gas X sebesar 1,25 g/L. Tentukan massa molekul gas X.`,
+`ρ(CO_2) = 1,96 g/L · ρ(X) = 1,25 g/L · M(CO_2) = 44 g/mol · kondisi P, T sama`,
+`M_X`,
+`Gas ideal: ρ = PM/RT → pada P, T sama, ρ ∝ M
+M_X = M(CO_2) × ρ_X/ρ(CO_2) = 44 × 1,25/1,96
+[[M_X ≈ 28 g/mol]]`],
+['d',3,`Berdasarkan massa molekulnya dan fakta bahwa gas X umum dijumpai di atmosfer, perkirakan rumus molekul gas X.`,
+`M_X ≈ 28 g/mol, komponen umum atmosfer`,
+`Rumus molekul X`,
+`Gas di atmosfer dengan M = 28 g/mol adalah nitrogen (2 × 14 = 28); CO juga 28 tetapi bukan komponen utama atmosfer.
+[[X = N_2]]`],
+['e',3,`Tentukan perbandingan laju efusi gas X terhadap gas CO_2.`,
+`M(N_2) = 28 · M(CO_2) = 44 g/mol`,
+`r_X : r(CO_2)`,
+`Hukum Graham: r_X/r(CO_2) = √(M(CO_2)/M_X) = √(44/28) = √1,571
+[[r_X : r(CO_2) ≈ 1,25 : 1]]`]
+]},
+{no:3,p:18,s:`Kompres dingin instan (<i>instant cold pack</i>) memiliki satu kantong berisi padatan NH_4NO_3 di dalam kantong lain berisi air. Bila ditekan, kantong garam sobek dan garam larut: NH_4NO_3(s) -> NH_4^+(aq) + NO_3^-(aq).`,sub:[
+['a',4,`Kompres mengandung 50,0 g NH_4NO_3 dan 125 mL air. Tentukan ΔH pelarutan NH_4NO_3(s) jika suhu larutan turun dari 25,0 °C menjadi −9,0 °C. Kantong tidak menyerap kalor; kalor jenis larutan 4,2 J/g °C.`,
+`m garam = 50,0 g · m air = 125 g (ρ = 1 g/mL) · c = 4,2 J g^-1 °C^-1 · ΔT = −9,0 − 25,0 = −34,0 °C · M(NH_4NO_3) = 80 g/mol`,
+`ΔH pelarutan (kJ/mol)`,
+`m larutan = 50,0 + 125 = 175 g
+q_larutan = m·c·ΔT = 175 × 4,2 × (−34,0) = −24 990 J
+Kalor yang diserap reaksi: q_reaksi = −q_larutan = +24,99 kJ
+n(NH_4NO_3) = 50,0/80 = 0,625 mol
+ΔH = +24,99/0,625
+[[ΔH_pelarutan ≈ +40 kJ/mol]] (total +25,0 kJ untuk 50 g)`],
+['b',2,`Apakah reaksi tersebut endoterm atau eksoterm? Jelaskan.`,
+`ΔH = +40 kJ/mol; suhu larutan turun`,
+`Jenis reaksi`,
+`Sistem menyerap kalor dari lingkungan (air) sehingga suhu larutan turun; ΔH bertanda positif.
+[[Endoterm]]`],
+['c',3,`Reaksi pelarutan NH_4NO_3 berlangsung spontan pada suhu ruang. Jelaskan faktor yang mendukung hal tersebut.`,
+`ΔH > 0 (tidak mendukung), tetapi reaksi spontan`,
+`Faktor pendorong kespontanan`,
+`ΔG = ΔH − TΔS < 0 hanya mungkin jika <b>ΔS > 0 cukup besar</b>.
+Kisi kristal yang teratur pecah menjadi ion-ion NH_4^+ dan NO_3^- yang bergerak bebas dan tersebar di dalam larutan → ketidakteraturan (entropi) meningkat tajam.
+[[Faktor entropi: TΔS > ΔH sehingga ΔG < 0]]`],
+['d',3,`Diketahui ΔH_f° NH_4NO_3(s) = −367 kJ/mol. Tuliskan reaksi pembentukan standar NH_4NO_3(s).`,
+`ΔH_f° = −367 kJ/mol; unsur N, H, O dalam bentuk standar`,
+`Reaksi pembentukan standar`,
+`[[N_2(g) + 2H_2(g) + 3/2 O_2(g) -> NH_4NO_3(s)  ΔH_f° = −367 kJ/mol]]`],
+['e',3,`Diketahui S° N_2 = 192, O_2 = 205, H_2 = 131, NH_4NO_3(s) = 151 J mol^-1 K^-1. Tentukan perubahan entropi pembentukan standar NH_4NO_3(s).`,
+`S° (J mol^-1 K^-1): N_2 = 192 · H_2 = 131 · O_2 = 205 · NH_4NO_3 = 151`,
+`ΔS_f°`,
+`ΔS_f° = S°(NH_4NO_3) − [S°(N_2) + 2S°(H_2) + 3/2 S°(O_2)]
+= 151 − [192 + 262 + 307,5] = 151 − 761,5
+[[ΔS_f° = −610,5 J mol^-1 K^-1]]`],
+['f',3,`Hitung ΔG_f° NH_4NO_3(s) pada 25 °C.`,
+`ΔH_f° = −367 kJ/mol · ΔS_f° = −0,6105 kJ mol^-1 K^-1 · T = 298 K`,
+`ΔG_f°`,
+`ΔG_f° = ΔH_f° − TΔS_f° = −367 − (298)(−0,6105)
+= −367 + 181,9
+[[ΔG_f° ≈ −185 kJ/mol]]`]
+]},
+{no:5,p:18,s:`Diagram fasa zat Z (sketsa): daerah I di kiri, daerah II di antara dua kurva, daerah III di kanan-bawah. Kurva-kurva bertemu di sekitar (−15 °C; 6 atm); kurva tekanan uap berakhir di sekitar (200 °C; 300 atm). Titik A berada di sekitar (−240 °C; ±20 atm) dan titik B di (500 °C; ±1 atm).`,sub:[
+['a',2,`Pada daerah II, senyawa Z memiliki fasa …`,
+`Daerah II terletak di antara garis leleh (kiri) dan kurva tekanan uap (kanan)`,
+`Fasa di daerah II`,
+`Daerah I = padat (suhu rendah), III = gas (suhu tinggi/tekanan rendah), II = di antaranya.
+[[Daerah II: fasa cair]]`],
+['b',2,`Pada 30 atm, senyawa Z meleleh pada suhu …`,
+`Garis leleh (batas I–II) dibaca pada P = 30 atm`,
+`Titik leleh pada 30 atm`,
+`Tarik garis mendatar P = 30 atm hingga memotong garis leleh, lalu baca suhunya. Perpotongan terletak sedikit di kiri 0 °C.
+[[T_leleh(30 atm) ≈ −5 °C (antara −15 °C dan 0 °C)]]`],
+['c',2,`Sebutkan perubahan fasa yang terjadi jika senyawa Z pada 0 °C dan 1 atm ditekan pada suhu tetap.`,
+`T = 0 °C; P awal = 1 atm (< P tripel 6 atm)`,
+`Urutan perubahan fasa`,
+`Pada 0 °C dan 1 atm Z berada di daerah III (gas). Jika ditekan secara isoterm, garis vertikal di 0 °C memotong kurva tekanan uap, lalu garis leleh.
+[[Gas → cair (mengembun) → padat (membeku)]]`],
+['d',3,`"Berdasarkan diagram fasa tersebut dapat disimpulkan bahwa kerapatan padatan Z lebih kecil daripada kerapatan cairan Z." Apakah pernyataan ini benar? Jelaskan.`,
+`Garis leleh (batas I–II) miring ke kanan (gradien positif)`,
+`Kebenaran pernyataan`,
+`Gradien garis leleh positif → menaikkan tekanan pada suhu tetap mengubah cair menjadi padat. Menurut Le Chatelier, tekanan memilih fasa bervolume lebih kecil, jadi padatan lebih rapat.
+[[Pernyataan SALAH — padatan Z lebih rapat daripada cairannya]] (berbeda dengan air yang garis lelehnya bergradien negatif).`],
+['e',3,`Apakah pada suhu 300 °C gas Z bisa diembunkan? Jelaskan.`,
+`Titik kritis Z ≈ 200 °C (ujung kurva tekanan uap)`,
+`Bisa/tidak diembunkan`,
+`Di atas suhu kritis tidak ada batas cair–gas; berapa pun tekanannya, zat menjadi fluida superkritis, bukan cairan.
+300 °C > T_kritis (≈ 200 °C)
+[[Tidak bisa diembunkan]]`],
+['f',3,`Sketsakan kurva volume Z sebagai fungsi T (dari −105 sampai 200 °C) pada tekanan tetap 0,1 atm bagi fasa di daerah III, dengan asumsi kondisi ideal dipenuhi.`,
+`P = 0,1 atm tetap (di bawah titik tripel → selalu gas) · gas ideal`,
+`Bentuk kurva V terhadap T`,
+`Hukum Charles: V = (nR/P)·T → V berbanding lurus dengan suhu mutlak.
+[[Garis lurus naik (gradien nR/P); bila diekstrapolasi memotong V = 0 di T = −273 °C]]
+Pada −105 °C (168 K) dan 200 °C (473 K): V_200/V_{−105} = 473/168 ≈ 2,8.`],
+['g',3,`Gas nyata Z mengikuti persamaan van der Waals. Pada kondisi manakah di antara A dan B gas Z lebih mendekati sifat gas ideal? Jelaskan.`,
+`A: suhu sangat rendah (≈ −240 °C), tekanan tinggi (≈ 20 atm) · B: suhu tinggi (500 °C), tekanan rendah (≈ 1 atm)`,
+`Kondisi paling ideal`,
+`Gas mendekati ideal bila (1) molekul berjauhan sehingga volume molekul (koreksi b) dapat diabaikan → tekanan rendah, dan (2) energi kinetik jauh lebih besar daripada gaya tarik (koreksi a) → suhu tinggi.
+[[Kondisi B lebih mendekati gas ideal]] (A bahkan berada di daerah padat).`]
+]},
+{no:6,p:17,s:`Rubidium hidrida (RbH) memiliki sel satuan kubus dengan ion Rb^+ di setiap pojok dan pusat muka kubus, sedangkan ion H^- berada di tengah setiap rusuk dan di pusat badan kubus. Rapat massa dan M_r RbH berturut-turut 2,6 g/cm^3 dan 86,5 g/mol.`,sub:[
+['a',4,`Gambarkan satu sel satuan RbH. Tandai ion Rb^+ dan H^-.`,
+`Rb^+: sudut + pusat muka · H^-: tengah rusuk + pusat badan`,
+`Gambar sel satuan`,
+`Struktur tipe NaCl (garam batu):
+• Rb^+ (bola besar) di 8 sudut dan 6 pusat muka → kisi fcc.
+• H^- (bola kecil) di 12 titik tengah rusuk dan 1 pusat badan.
+Pada tiap rusuk urutannya Rb^+ – H^- – Rb^+.`],
+['b',2,`Dalam satu sel satuan: (i) banyaknya ion Rb^+ = … (ii) banyaknya ion H^- = …`,
+`Kontribusi: sudut 1/8, muka 1/2, rusuk 1/4, badan 1`,
+`Jumlah ion`,
+`(i) Rb^+ = 8(1/8) + 6(1/2) = [[4]]
+(ii) H^- = 12(1/4) + 1 = [[4]]`],
+['c',3,`Tentukan panjang sisi kubus sel satuan RbH dalam pm.`,
+`ρ = 2,6 g/cm^3 · M = 86,5 g/mol · Z = 4 · N_A = 6,023 × 10^23`,
+`a (pm)`,
+`ρ = Z·M/(N_A·a^3) → a^3 = Z·M/(ρ·N_A)
+a^3 = (4 × 86,5)/(2,6 × 6,023 × 10^23) = 2,21 × 10^-22 cm^3
+a = 6,05 × 10^-8 cm
+[[a ≈ 605 pm]]`],
+['d',2,`Tentukan jari-jari ion hidrida jika jari-jari ion Rb^+ = 166 pm.`,
+`a = 605 pm · r(Rb^+) = 166 pm · ion bersinggungan sepanjang rusuk`,
+`r(H^-)`,
+`a = 2r(Rb^+) + 2r(H^-)
+r(H^-) = a/2 − r(Rb^+) = 302,5 − 166
+[[r(H^-) ≈ 136 pm]]`],
+['e',4,`Gambarkan lingkar Born–Haber untuk pembentukan RbH. Diketahui: ΔH_f° RbH = −52,3; sublimasi Rb = 81; ionisasi pertama Rb = 403; energi ikatan H_2 = 436; afinitas elektron H = 73; energi kisi RbH = 685 kJ/mol.`,
+`Data energi di atas (kJ/mol)`,
+`Siklus Born–Haber`,
+`Rb(s) + ½H_2(g) -> RbH(s)   ΔH_f° = −52,3
+Jalur tidak langsung:
+1. Rb(s) -> Rb(g)   +81 (sublimasi)
+2. Rb(g) -> Rb^+(g) + e^-   +403 (ionisasi)
+3. ½H_2(g) -> H(g)   +½(436) = +218 (disosiasi)
+4. H(g) + e^- -> H^-(g)   −73 (afinitas elektron)
+5. Rb^+(g) + H^-(g) -> RbH(s)   −685 (energi kisi)
+Jumlah = 81 + 403 + 218 − 73 − 685 = −56 kJ/mol ≈ ΔH_f° (−52,3), jadi data konsisten.`],
+['f',2,`Hitung perubahan entalpi (ΔH) pembentukan 1 mol ion hidrida (H^-) dari gas hidrogen.`,
+`D(H–H) = 436 kJ/mol · AE(H) = 73 kJ/mol (dilepas)`,
+`ΔH untuk ½H_2(g) + e^- -> H^-(g)`,
+`½H_2(g) -> H(g)   +218 kJ
+H(g) + e^- -> H^-(g)   −73 kJ
+[[ΔH = +145 kJ/mol]]`]
+]}
+]});
+UAS.push({id:'u2016',th:'2016/2017',info:'Ujian II KI1101/1102 · 3 Desember 2016',src:'Soal',q:[
+{no:1,p:15,s:`Protein adalah makromolekul yang terdiri atas asam amino. Salah satu fungsi utamanya adalah sebagai enzim (biokatalis). Struktur umum protein (rantai peptida): –NH–CH(R_1)–C(=O)–NH–CH(R_2)–C(=O)–.`,sub:[
+['a',2,`Ikatan σ antara atom C dan O (gugus karbonil) terbentuk akibat overlap orbital hibrida … atom C dan orbital hibrida … atom O. Sedangkan ikatan π C=O terbentuk akibat overlap orbital … atom C dan orbital … atom O.`,
+`Gugus karbonil C=O pada ikatan peptida; C karbonil berikatan dengan 3 atom (trigonal planar)`,
+`Jenis orbital pembentuk ikatan σ dan π`,
+`C karbonil: 3 domain elektron → hibridisasi sp^2. O karbonil: 3 domain (1 ikatan + 2 PEB) → sp^2.
+[[σ(C–O): sp^2 (C) + sp^2 (O)]]
+[[π(C=O): 2p (C) + 2p (O)]] — orbital p murni yang tidak ikut hibridisasi, overlap sejajar (samping).`],
+['b',2,`Perkirakan besarnya sudut ikatan H–C–R_1 pada struktur protein tersebut.`,
+`Atom C-α mengikat 4 gugus: H, R_1, N, dan C(=O)`,
+`Sudut H–C–R_1`,
+`C-α memiliki 4 domain ikatan tanpa PEB → sp^3, geometri tetrahedral.
+[[Sudut H–C–R_1 ≈ 109,5°]]`],
+['c',3,`Tuliskan konfigurasi elektron menurut teori orbital molekul untuk N_2^2+ pada keadaan dasar.`,
+`N: Z = 7 → N_2 = 14 elektron; N_2^2+ = 12 elektron. Untuk Z ≤ 7, π2p lebih rendah dari σ2p.`,
+`Konfigurasi OM N_2^2+`,
+`Urutan pengisian (N_2 dan lebih ringan): σ1s < σ*1s < σ2s < σ*2s < π2p < σ2p < π*2p < σ*2p
+12 elektron:
+[[N_2^2+: (σ1s)^2 (σ*1s)^2 (σ2s)^2 (σ*2s)^2 (π2p_x)^2 (π2p_y)^2]]
+Orde ikatan = (8 − 4)/2 = 2.`],
+['d',3,`Tentukan orde ikatan pada molekul N_2 dan N_2^+ menurut teori orbital molekul.`,
+`N_2: 14 e^- · N_2^+: 13 e^-`,
+`Orde ikatan`,
+`N_2: (σ1s)^2(σ*1s)^2(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2 → OI = (10 − 4)/2 = [[3]]
+N_2^+: satu elektron σ2p hilang → (σ2p)^1 → OI = (9 − 4)/2 = [[2,5]]`],
+['e',2,`Antara N_2 dan N_2^+, manakah yang lebih paramagnetik?`,
+`Konfigurasi dari soal d`,
+`Sifat magnet`,
+`N_2: semua elektron berpasangan → diamagnetik.
+N_2^+: ada 1 elektron tak berpasangan di σ2p → paramagnetik.
+[[N_2^+ lebih paramagnetik]]`],
+['f',3,`Pembakaran protein melepaskan CO_2 dan NO_2. Antara CO_2 dan NO_2, manakah yang lebih polar? Jelaskan.`,
+`CO_2: AX_2 · NO_2: AX_2E (ada elektron tak berpasangan pada N)`,
+`Molekul yang lebih polar`,
+`• CO_2: linear (180°), dua dipol C=O sama besar dan berlawanan arah → saling meniadakan → nonpolar (μ = 0).
+• NO_2: bengkok (≈ 134°) karena ada elektron bebas pada N → dipol N–O tidak saling meniadakan → polar.
+[[NO_2 lebih polar]]`]
+]},
+{no:2,p:16,s:`Di dalam tubuh, asam palmitat (C_16H_32O_2) dibakar dengan O_2 menghasilkan CO_2 dan air. ΔH_f°: C_16H_32O_2(s) = −892,0 kJ/mol; H_2O(l) = −285,8 kJ/mol; CO_2(g) = −393,5 kJ/mol.`,sub:[
+['a',2,`Tuliskan persamaan reaksi termokimia pembakaran asam palmitat.`,
+`C_16H_32O_2 dibakar sempurna`,
+`Persamaan termokimia`,
+`Setara: C → 16 CO_2; H → 16 H_2O; O: (32 + 16 − 2)/2 = 23 O_2
+[[C_16H_32O_2(s) + 23 O_2(g) -> 16 CO_2(g) + 16 H_2O(l)  ΔH = −9976,8 kJ]]`],
+['b',3,`Hitung energi yang dihasilkan dari pembakaran 1 mol asam palmitat.`,
+`ΔH_f° data di atas`,
+`ΔH_c per mol`,
+`ΔH_c = [16(−393,5) + 16(−285,8)] − [(−892,0) + 23(0)]
+= −6296,0 − 4572,8 + 892,0
+[[ΔH_c = −9976,8 kJ/mol → energi dilepas ≈ 9977 kJ per mol]]`],
+['c',5,`Tentukan massa asam palmitat (gram) yang harus dibakar untuk menaikkan suhu 1 kg air dari 25 °C menjadi 90 °C (kalor spesifik air 4,2 J/g °C).`,
+`m air = 1000 g · c = 4,2 J/g °C · ΔT = 65 °C · ΔH_c = −9976,8 kJ/mol · M(C_16H_32O_2) = 256,4 g/mol`,
+`Massa asam palmitat`,
+`q = m·c·ΔT = 1000 × 4,2 × 65 = 273 000 J = 273 kJ
+n = 273/9976,8 = 0,02736 mol
+m = 0,02736 × 256,4
+[[m ≈ 7,0 g asam palmitat]]`],
+['d',3,`Tentukan bentuk molekul CO_2 dan H_2O berdasarkan model VSEPR.`,
+`CO_2: C dengan 2 domain ikatan, tanpa PEB · H_2O: O dengan 2 PI + 2 PEB`,
+`Bentuk molekul`,
+`CO_2: AX_2 → [[linear (180°)]]
+H_2O: AX_2E_2 → domain tetrahedral, bentuk [[bengkok/V (≈ 104,5°)]]`],
+['e',3,`Tentukan jenis hibridisasi atom pusat pada CO_2 dan H_2O.`,
+`Jumlah domain elektron atom pusat: C (CO_2) = 2; O (H_2O) = 4`,
+`Hibridisasi`,
+`CO_2: 2 domain → [[C: sp]]
+H_2O: 4 domain → [[O: sp^3]]`]
+]},
+{no:3,p:16,s:`Reaksi grafit dengan CO_2 bersifat endoterm dan menghasilkan CO. Semua gas ideal. Pada 1 atm dan 25 °C: C(s) + CO_2(g) -> 2CO(g), ΔH = 172,459 kJ.`,sub:[
+['a',3,`Hitung perubahan volume (ΔV) dalam liter untuk setiap 1 mol grafit yang bereaksi.`,
+`P = 1 atm · T = 298,15 K · Δn_gas = 2 − 1 = +1 mol · R = 0,08206 L atm/mol K`,
+`ΔV (L)`,
+`Volume padatan diabaikan. ΔV = Δn·RT/P = (1)(0,08206)(298,15)/1
+[[ΔV ≈ +24,47 L]]`],
+['b',3,`Hitung perubahan energi dalam (ΔE) reaksi dalam kJ untuk setiap 1 mol grafit.`,
+`ΔH = 172,459 kJ · PΔV = 1 atm × 24,47 L`,
+`ΔE`,
+`PΔV = 24,47 L atm × 101,325 J/(L atm) = 2479 J = 2,479 kJ
+ΔE = ΔH − PΔV = 172,459 − 2,479
+[[ΔE ≈ 169,98 kJ]]`],
+['c',6,`Untuk melangsungkan reaksi digunakan bahan bakar hidrogen: 2H_2(g) + O_2(g) -> 2H_2O(g), ΔH = −483,636 kJ. Hanya 40% energi yang dapat dimanfaatkan. Bila H_2 bertekanan 125 atm dan bersuhu 25 °C, hitung volume H_2 (L) yang diperlukan untuk mereaksikan 1 mol grafit.`,
+`Energi dibutuhkan = 172,459 kJ · ΔH = −483,636 kJ per 2 mol H_2 · efisiensi 40% · P = 125 atm · T = 298,15 K`,
+`V(H_2)`,
+`Energi per mol H_2 = 483,636/2 = 241,818 kJ
+Energi terpakai per mol H_2 = 0,40 × 241,818 = 96,727 kJ
+n(H_2) = 172,459/96,727 = 1,783 mol
+V = nRT/P = (1,783)(0,08206)(298,15)/125
+[[V(H_2) ≈ 0,349 L]]`],
+['d',4,`Berdasarkan persamaan van der Waals, urutkan peningkatan nilai tetapan a untuk H_2, O_2, dan H_2O. Jelaskan.`,
+`Tetapan a mencerminkan kekuatan gaya tarik antarmolekul`,
+`Urutan a`,
+`• H_2: nonpolar, hanya 2 elektron → gaya London sangat lemah.
+• O_2: nonpolar, 16 elektron → London lebih kuat.
+• H_2O: polar dan membentuk ikatan hidrogen → gaya tarik terkuat.
+[[a: H_2 < O_2 < H_2O]] (data: 0,244 < 1,36 < 5,46 L^2 atm mol^-2)`]
+]},
+{no:4,p:16,s:`Metana dapat disintesis dari H_2 dan CO_2. Sebanyak 21,04 g gas H_2 dimasukkan ke dalam reaktor tertutup bervolume tetap pada 27 °C dan tekanan 10 atm (semua gas ideal).`,sub:[
+['a',2,`Tuliskan dua sifat gas ideal.`,
+`Postulat teori kinetik gas`,
+`Dua sifat gas ideal`,
+`1. Volume partikel gas dapat diabaikan terhadap volume wadah.
+2. Tidak ada gaya tarik-menarik/tolak-menolak antarpartikel; tumbukan bersifat lenting sempurna.
+(Sifat lain: partikel bergerak acak lurus; EK rata-rata ∝ T.)`],
+['b',3,`Tentukan volume reaktor (L).`,
+`m(H_2) = 21,04 g; M = 2,016 g/mol · T = 300,15 K · P = 10 atm`,
+`V reaktor`,
+`n(H_2) = 21,04/2,016 = 10,44 mol
+V = nRT/P = (10,44)(0,08206)(300,15)/10
+[[V ≈ 25,7 L]]`],
+['c',3,`Sebanyak 22,25 g gas CO_2 ditambahkan ke reaktor. Tentukan tekanan gas total sebelum reaksi pada temperatur tetap.`,
+`n(CO_2) = 22,25/44,01 = 0,506 mol · n(H_2) = 10,44 mol · V = 25,7 L · T tetap`,
+`P_total`,
+`n_total = 10,44 + 0,506 = 10,94 mol
+P = P_awal × n_total/n(H_2) = 10 × 10,94/10,44
+[[P_total ≈ 10,48 atm]]`],
+['d',5,`Campuran H_2 dan CO_2 bereaksi sempurna menghasilkan CH_4 dan uap air pada 350 °C dengan katalis Ni. Tentukan tekanan parsial CH_4 (atm) yang terbentuk.`,
+`CO_2 + 4H_2 -> CH_4 + 2H_2O(g) · n(CO_2) = 0,506 · n(H_2) = 10,44 mol · V = 25,7 L · T = 623,15 K`,
+`P(CH_4)`,
+`Pereaksi pembatas: CO_2 (butuh H_2 = 4 × 0,506 = 2,02 mol < 10,44)
+n(CH_4) = n(CO_2) = 0,506 mol
+P(CH_4) = nRT/V = (0,506)(0,08206)(623,15)/25,7
+[[P(CH_4) ≈ 1,01 atm]]`],
+['e',3,`Tentukan ΔH° reaksi per mol CO_2 (kJ/mol) jika energi ikatan rata-rata: H–H 436; C=O 743; C–H 412; H–O 463 kJ/mol.`,
+`CO_2 + 4H_2 -> CH_4 + 2H_2O (semua gas)`,
+`ΔH° per mol CO_2`,
+`ΔH = Σ ikatan diputus − Σ ikatan dibentuk
+Diputus: 2(C=O) + 4(H–H) = 2(743) + 4(436) = 3230 kJ
+Dibentuk: 4(C–H) + 4(O–H) = 4(412) + 4(463) = 3500 kJ
+[[ΔH° = 3230 − 3500 = −270 kJ/mol CO_2]]`]
+]},
+{no:5,p:20,s:`Gas CO_2 hasil metabolisme di kabin pesawat dapat diserap larutan LiOH: CO_2(g) + 2LiOH(aq) -> Li_2CO_3(aq) + H_2O(l). Sebelum penyerapan, barometer raksa menunjukkan tinggi kolom 620 mm. Setelah penyerapan CO_2 sempurna, terjadi pergeseran tinggi raksa sebesar 5 mm.`,sub:[
+['a',2,`Lengkapi sketsa barometer untuk menunjukkan kondisi sebelum dan sesudah penyerapan CO_2.`,
+`Sebelum: h = 620 mm · Setelah: CO_2 hilang → tekanan kabin turun`,
+`Sketsa`,
+`• Sebelum: kolom Hg setinggi 620 mm di atas permukaan raksa di bejana.
+• Setelah: kolom Hg <b>turun 5 mm</b> menjadi 615 mm (tekanan udara kabin berkurang karena CO_2 terserap). Ruang di atas kolom tetap vakum.`],
+['b',3,`Hitung tekanan gas CO_2 dalam atm.`,
+`Δh = 5 mm Hg · 1 atm = 760 mmHg`,
+`P(CO_2)`,
+`Penurunan tekanan total = tekanan parsial CO_2 yang terserap:
+P(CO_2) = 5 mmHg × (1 atm/760 mmHg)
+[[P(CO_2) ≈ 6,6 × 10^-3 atm]]`],
+['c',2,`Udara kabin mengandung O_2, N_2, CO_2, dan uap air. Urutkan peningkatan laju difusi gas-gas tersebut.`,
+`M: CO_2 = 44 · O_2 = 32 · N_2 = 28 · H_2O = 18 g/mol`,
+`Urutan laju difusi`,
+`Laju ∝ 1/√M, jadi makin ringan makin cepat.
+[[CO_2 < O_2 < N_2 < H_2O]]`],
+['d',4,`Kerosin (C10–C16), bensin (C6–C8), dan solar (C17–C19) adalah bahan bakar hidrokarbon. Urutkan tekanan uap dan viskositas dari yang terkecil.`,
+`Makin panjang rantai karbon → gaya London makin kuat`,
+`Urutan tekanan uap dan viskositas`,
+`Gaya London makin kuat seiring panjang rantai, sehingga zat makin sulit menguap dan makin kental.
+Tekanan uap: [[solar < kerosin < bensin]]
+Viskositas: [[bensin < kerosin < solar]]`],
+['e',4,`Gambarkan sketsa diagram fasa CO_2 lengkap dengan fasanya. (Data: titik sublimasi normal −78,5 °C; titik tripel −56,4 °C pada 5,11 atm; titik kritis 31,1 °C pada 73 atm.)`,
+`Catatan: di soal asli label "titik kritis" dan "titik tripel" tertukar; nilai yang benar untuk CO_2 adalah tripel (−56,4 °C; 5,11 atm) dan kritis (31,1 °C; 73 atm).`,
+`Sketsa diagram fasa CO_2`,
+`• Kurva sublimasi: dari kiri bawah naik melewati (−78,5 °C; 1 atm) hingga titik tripel (−56,4 °C; 5,11 atm).
+• Kurva tekanan uap: dari titik tripel naik ke kanan hingga titik kritis (31,1 °C; 73 atm).
+• Garis leleh: dari titik tripel naik hampir tegak, <b>miring ke kanan</b> (padatan CO_2 lebih rapat).
+• Daerah: padat (kiri atas), cair (tengah atas), gas (bawah kanan), fluida superkritis (di atas 31,1 °C dan 73 atm).
+Karena P tripel > 1 atm, pada 1 atm CO_2 padat langsung menyublim (es kering).`],
+['f',2,`Berdasarkan diagram fasa, apakah CO_2 pada 25 °C dapat berada dalam fasa cair?`,
+`T tripel = −56,4 °C < 25 °C < T kritis = 31,1 °C`,
+`Kemungkinan fasa cair pada 25 °C`,
+`25 °C berada di antara suhu tripel dan suhu kritis, jadi garis vertikal 25 °C memotong kurva tekanan uap.
+[[Ya, bisa]] — jika tekanannya cukup tinggi (di atas tekanan uapnya, ±64 atm), contohnya CO_2 cair dalam tabung pemadam api.`],
+['g',3,`Pada rentang −75 °C sampai −94 °C, entalpi sublimasi CO_2 = 25,9 kJ/mol. Jika tekanan CO_2 murni pada −80,05 °C adalah 667,1 mmHg, hitung tekanan CO_2 murni pada −90 °C (atm).`,
+`ΔH_sub = 25 900 J/mol · P_1 = 667,1 mmHg; T_1 = 193,10 K · T_2 = 183,15 K · R = 8,3145 J/mol K`,
+`P_2 (atm)`,
+`Clausius–Clapeyron: ln(P_2/P_1) = −(ΔH/R)(1/T_2 − 1/T_1)
+1/T_2 − 1/T_1 = 5,4600 × 10^-3 − 5,1787 × 10^-3 = 2,8135 × 10^-4 K^-1
+ln(P_2/P_1) = −(25 900/8,3145)(2,8135 × 10^-4) = −0,8764
+P_2 = 667,1 × e^-0,8764 = 667,1 × 0,4163 = 277,7 mmHg
+[[P_2 ≈ 0,365 atm]]`]
+]},
+{no:6,p:17,s:`Kalium (K) dan telurium (Te) membentuk kristal kubus dengan panjang rusuk 8,152 Å. Dari gambar sel satuan: atom Te (bola putih) menempati sudut dan pusat muka kubus, sedangkan 8 atom K (bola hitam) berada di dalam kubus (rongga tetrahedral).`,sub:[
+['a',4,`Tentukan bilangan koordinasi K dan Te.`,
+`Struktur antifluorit: Te fcc, K mengisi semua rongga tetrahedral`,
+`BK K dan Te`,
+`Setiap K berada di rongga tetrahedral → dikelilingi 4 Te: [[BK(K) = 4]]
+Setiap Te dikelilingi 8 K (kubus): [[BK(Te) = 8]]
+(Cek: rasio BK 8:4 = rasio K:Te 2:1 ✓)`],
+['b',4,`Tentukan jumlah atom kalium dan telurium di dalam satu sel satuan.`,
+`Te: 8 sudut + 6 muka · K: 8 di dalam sel`,
+`Jumlah atom`,
+`Te = 8(1/8) + 6(1/2) = [[4]]
+K = 8 × 1 = [[8]]`],
+['c',2,`Tentukan rumus empiris padatan tersebut.`,
+`K : Te = 8 : 4`,
+`Rumus empiris`,
+`8 : 4 = 2 : 1 → [[K_2Te]] (sesuai muatan K^+ dan Te^2-)`],
+['d',5,`Tentukan massa jenis padatan dalam g/cm^3.`,
+`Z = 4 K_2Te · M = 2(39,098) + 127,6 = 205,80 g/mol · a = 8,152 Å = 8,152 × 10^-8 cm · N_A = 6,023 × 10^23`,
+`ρ`,
+`m = 4 × 205,80/6,023 × 10^23 = 1,367 × 10^-21 g
+V = a^3 = (8,152 × 10^-8)^3 = 5,417 × 10^-22 cm^3
+ρ = m/V
+[[ρ ≈ 2,52 g/cm^3]]`],
+['e',2,`Setiap atom kalium berada pada lubang tetrahedral telurium. Perkirakan sudut ikatan Te–K–Te.`,
+`K dikelilingi 4 Te membentuk tetrahedron beraturan`,
+`Sudut Te–K–Te`,
+`[[≈ 109,5° (sudut tetrahedral)]]`]
+]}
+]});
+UAS.push({id:'u2017',th:'2017/2018',info:'Ujian II KI1101 · 2 Desember 2017',src:'Soal',q:[
+{no:1,p:14,s:`Ion sianat (NCO^-) dan ion fulminat (CNO^-) sama-sama mengandung C, N, dan O namun sifatnya berbeda. Ion sianat stabil, sedangkan ion fulminat tidak stabil dan eksplosif; fulminat dapat terdekomposisi cepat menghasilkan CO_2 dan N_2.`,sub:[
+['a',5,`Salah satu struktur Lewis NCO^- adalah [N=C=O]^- (N dengan 2 PEB, O dengan 2 PEB). Gambarkan dua struktur Lewis lain, lengkapi muatan formal setiap atom, dan lingkari struktur paling stabil.`,
+`NCO^-: elektron valensi = 5 + 4 + 6 + 1 = 16 · MF = e valensi − e bebas − ½ e ikatan`,
+`Dua struktur resonansi lain + MF + struktur paling stabil`,
+`(1) Diberikan: [:N̈=C=Ö:]^- → MF: N = −1, C = 0, O = 0
+(2) [:N≡C–Ö:]^- (O 3 PEB) → MF: N = 0, C = 0, <b>O = −1</b>
+(3) [:N̈–C≡O:]^- (N 3 PEB) → MF: N = −2, C = 0, O = +1
+[[Paling stabil: struktur (2) :N≡C–O:^-]] — muatan formal paling kecil dan muatan negatif berada di atom paling elektronegatif (O). Struktur (3) paling tidak stabil (muatan besar dan + pada O).`],
+['b',5,`Salah satu struktur Lewis CNO^- adalah [C̈=N=Ö]^- (C dengan 2 PEB). Gambarkan dua struktur Lewis lain, lengkapi muatan formal, dan lingkari struktur paling stabil.`,
+`CNO^-: 16 elektron valensi, N sebagai atom pusat`,
+`Dua struktur lain + MF + struktur paling stabil`,
+`(1) Diberikan: [:C̈=N=Ö:]^- → MF: C = −2, N = +1, O = 0
+(2) [:C≡N–Ö:]^- → MF: <b>C = −1, N = +1, O = −1</b>
+(3) [:C̈–N≡O:]^- (C 3 PEB) → MF: C = −3, N = +1, O = +1
+[[Paling stabil: struktur (2) :C≡N–O:^-]] — total muatan formal paling kecil dan O tetap negatif.`],
+['c',2,`Jelaskan mengapa ion fulminat relatif kurang stabil dibandingkan ion sianat.`,
+`Muatan formal pada struktur terbaik: sianat (0, 0, −1); fulminat (−1, +1, −1)`,
+`Alasan fulminat kurang stabil`,
+`Pada fulminat, N (atom pusat) selalu bermuatan formal +1 dan C (atom kurang elektronegatif) harus menanggung muatan negatif; tidak ada struktur dengan muatan formal nol pada semua atom. Pemisahan muatan (−1, +1, −1) yang besar membuat energinya tinggi.
+Pada sianat, ada struktur dengan muatan formal minimum dan negatif di O.
+[[Fulminat kurang stabil karena distribusi muatan formalnya tidak menguntungkan]] → mudah terurai (eksplosif) menjadi CO_2 dan N_2 yang sangat stabil.`],
+['d',2,`Hitung jumlah ikatan sigma (σ) dan pi (π) pada struktur ion fulminat paling stabil.`,
+`Struktur paling stabil: :C≡N–O:^-`,
+`Jumlah σ dan π`,
+`C≡N: 1σ + 2π · N–O: 1σ
+[[2 ikatan σ dan 2 ikatan π]]`]
+]},
+{no:2,p:20,s:`Sebanyak 8 g amonium nitrat (NH_4NO_3) ditempatkan dalam tabung tertutup bervolume tetap 10 L, lalu dipanaskan hingga 227 °C sampai semua padatan terdekomposisi menjadi gas dinitrogen monoksida dan uap air. Gas dianggap ideal.`,sub:[
+['a',2,`Tuliskan persamaan reaksi setara untuk dekomposisi yang terjadi.`,
+`NH_4NO_3 -> N_2O + H_2O`,
+`Persamaan setara`,
+`[[NH_4NO_3(s) -> N_2O(g) + 2H_2O(g)]]`],
+['b',4,`Hitung tekanan total gas hasil reaksi.`,
+`m = 8 g; M(NH_4NO_3) = 80 g/mol · V = 10 L · T = 500 K · R = 0,082`,
+`P_total`,
+`n(NH_4NO_3) = 8/80 = 0,10 mol → N_2O = 0,10 mol; H_2O = 0,20 mol
+n_gas = 0,30 mol
+P = nRT/V = (0,30)(0,082)(500)/10
+[[P_total ≈ 1,23 atm]]`],
+['c',3,`Hitung tekanan parsial masing-masing gas hasil reaksi.`,
+`P_total = 1,23 atm · χ(N_2O) = 1/3 · χ(H_2O) = 2/3`,
+`P(N_2O) dan P(H_2O)`,
+`P(N_2O) = (1/3)(1,23) → [[P(N_2O) ≈ 0,41 atm]]
+P(H_2O) = (2/3)(1,23) → [[P(H_2O) ≈ 0,82 atm]]`],
+['d',3,`Bila suhu dinaikkan menjadi 300 °C, tentukan tekanan total gas (atm).`,
+`V dan n tetap · T_1 = 500 K → T_2 = 573 K`,
+`P_total pada 300 °C`,
+`Gay-Lussac: P_2 = P_1·T_2/T_1 = 1,23 × 573/500
+[[P ≈ 1,41 atm]]`],
+['e',2,`Berdasarkan teori kinetik gas, jelaskan mengapa tekanan total pada (b) dan (d) berbeda.`,
+`T naik dari 500 K ke 573 K, V dan n tetap`,
+`Penjelasan`,
+`EK rata-rata molekul ∝ T. Pada suhu lebih tinggi molekul bergerak lebih cepat sehingga <b>lebih sering</b> menumbuk dinding dan setiap tumbukan <b>lebih kuat</b> (momentum lebih besar) → gaya per satuan luas (tekanan) bertambah.`],
+['f',3,`Bila kedua gas hasil reaksi dilewatkan pada celah kecil menuju ruang hampa, hitung rasio laju efusi uap air terhadap N_2O.`,
+`M(H_2O) = 18 · M(N_2O) = 44 g/mol`,
+`r(H_2O)/r(N_2O)`,
+`r(H_2O)/r(N_2O) = √(44/18) = √2,44
+[[≈ 1,56]]`],
+['g',3,`Tetapan van der Waals a untuk N_2O = 3,778 dan untuk uap air = 5,458 L^2 atm mol^-2. Jelaskan mengapa a uap air lebih besar.`,
+`a(H_2O) > a(N_2O)`,
+`Penjelasan`,
+`Tetapan a mengoreksi gaya tarik antarmolekul. H_2O sangat polar dan membentuk <b>ikatan hidrogen</b> antarmolekul, sedangkan N_2O hanya sedikit polar (dipol lemah + London). Gaya tarik H_2O jauh lebih kuat → a lebih besar.`]
+]},
+{no:3,p:15,s:`Dietilentriamin ("dien"), H_2N–CH_2CH_2–NH–CH_2CH_2–NH_2, digunakan di industri migas. Pada senyawa kompleks, dien berperan sebagai ligan dengan 3 atom donor.`,sub:[
+['a',1.5,`Lingkari atom yang dapat berperan sebagai atom donor pada struktur dien.`,
+`Atom dengan pasangan elektron bebas: tiga atom N`,
+`Atom donor`,
+`[[Ketiga atom N]] — dua N dari gugus –NH_2 di ujung dan satu N dari –NH– di tengah (masing-masing punya 1 PEB). Dien adalah ligan tridentat.`],
+['b',4.5,`Ion kobalt(III) membentuk ion kompleks dengan 1 dien, 1 amonia (NH_3), dan 2 ion bromida. (i) Bilangan koordinasi; (ii) muatan total; (iii) rumus kimia; (iv) nama ion kompleks.`,
+`Co^3+ · dien (tridentat, netral) · NH_3 (monodentat, netral) · 2 Br^- (monodentat, −1)`,
+`BK, muatan, rumus, nama`,
+`(i) BK = 3 + 1 + 2 = [[6]]
+(ii) Muatan = +3 + 0 + 0 + 2(−1) = [[+1]]
+(iii) [[[CoBr_2(NH_3)(dien)]^+]]
+(iv) [[Ion amminadibromido(dietilentriamina)kobalt(III)]] (ligan diurutkan alfabetis: ammina, bromido, dietilentriamina)`],
+['c',3,`Jika ke dalam larutan [Co(H_2O)_6]^3+ ditambahkan campuran ion Br^- dan dien, kompleks manakah yang terbentuk: [Co(dien)_2]^3+ atau [CoBr_6]^3-? Jelaskan.`,
+`dien: ligan kelat tridentat (donor N) · Br^-: monodentat, ligan medan lemah`,
+`Kompleks yang terbentuk`,
+`[[[Co(dien)_2]^3+]] yang terbentuk, karena:
+1. <b>Efek kelat</b>: 2 dien menggantikan 6 H_2O → jumlah partikel bebas bertambah (ΔS sangat positif) sehingga kompleks kelat jauh lebih stabil.
+2. Donor N (amina) adalah ligan medan lebih kuat daripada Br^- → energi stabilisasi medan kristal (CFSE) Co^3+ (d^6) lebih besar.`],
+['d',4,`Gambarkan Δ_o pada diagram energi orbital d beserta elektronnya untuk [CoBr_6]^3- dan [Co(dien)_2]^3+. Kedua kompleks memiliki sifat kemagnetan berbeda.`,
+`Co^3+: [Ar] 3d^6 · oktahedral · Br^-: medan lemah · dien (N): medan kuat`,
+`Diagram pemisahan orbital d`,
+`<b>[CoBr_6]^3-</b> — Δ_o kecil → spin tinggi:
+e_g: ↑ ↑
+t_2g: ↑↓ ↑ ↑ → t_2g^4 e_g^2, <b>4 elektron tak berpasangan</b> (paramagnetik)
+<b>[Co(dien)_2]^3+</b> — Δ_o besar → spin rendah:
+e_g: (kosong)
+t_2g: ↑↓ ↑↓ ↑↓ → t_2g^6 e_g^0, <b>0 elektron tak berpasangan</b> (diamagnetik)`],
+['e',2,`Di antara kedua kompleks pada (d): (i) ion kompleks yang memiliki momen magnet lebih besar; (ii) ion kompleks yang mengabsorpsi cahaya dengan panjang gelombang lebih pendek.`,
+`n tak berpasangan: [CoBr_6]^3- = 4, [Co(dien)_2]^3+ = 0 · Δ_o = hc/λ`,
+`Momen magnet dan λ absorpsi`,
+`(i) μ = √(n(n+2)) → [CoBr_6]^3-: √24 ≈ 4,9 BM; [Co(dien)_2]^3+: 0
+[[[CoBr_6]^3- memiliki momen magnet lebih besar]]
+(ii) Δ_o besar ↔ energi foton besar ↔ λ pendek
+[[[Co(dien)_2]^3+ menyerap λ lebih pendek]]`]
+]},
+{no:4,p:19,s:`Nitrogen membentuk sejumlah oksida dengan bilangan oksidasi N dari +1 hingga +5, misalnya N_2O_3, N_2O_4, N_2O_5, N_2O, NO_2, dan NO. Salah satu oksida dengan biloks N = +2 diproduksi dalam reaksi Ostwald: gas oksida nitrogen dan uap air dihasilkan dari reaksi NH_3 dengan O_2 pada 850 °C.`,sub:[
+['a',2,`Tentukan bilangan oksidasi masing-masing atom pada N_2O_5.`,
+`Biloks O = −2 (bukan peroksida); senyawa netral`,
+`Biloks N dan O`,
+`2x + 5(−2) = 0 → x = +5
+[[N = +5; O = −2]]`],
+['b',3,`N_2O_5 di dalam air membentuk ion nitrat (NO_3^-). Tentukan sudut ikatan O–N–O pada ion nitrat.`,
+`NO_3^-: N pusat dengan 3 domain ikatan, tanpa PEB (AX_3), resonansi`,
+`Sudut O–N–O`,
+`AX_3 → trigonal planar, N hibridisasi sp^2; ketiga ikatan N–O setara karena resonansi.
+[[Sudut O–N–O = 120°]]`],
+['c',2,`Tentukan orbital hibrida yang digunakan oleh atom N pada molekul NO_2 (struktur O=N–O dengan 1 elektron tak berpasangan pada N).`,
+`Domain di sekitar N: 2 ikatan (σ) + 1 elektron tunggal`,
+`Hibridisasi N`,
+`Tiga domain elektron (2 ikatan + 1 elektron tak berpasangan) → [[sp^2]] (bentuk bengkok, ≈ 134°).`],
+['d',2,`Tuliskan persamaan reaksi setara untuk reaksi Ostwald tersebut.`,
+`NH_3 + O_2 -> NO (biloks N = +2) + H_2O`,
+`Persamaan setara`,
+`[[4NH_3(g) + 5O_2(g) -> 4NO(g) + 6H_2O(g)]]`],
+['e',4,`Tuliskan nama geometri molekul yang mengandung atom nitrogen pada pereaksi dan hasil reaksi (d).`,
+`Pereaksi: NH_3 (AX_3E) · hasil: NO (diatomik)`,
+`Geometri`,
+`NH_3: 3 PI + 1 PEB → [[piramida trigonal (≈ 107°)]]
+NO: molekul diatomik → [[linear]]`],
+['f',4,`Gambarkan diagram tingkat energi orbital molekul oksida nitrogen yang dihasilkan pada reaksi (d).`,
+`NO: elektron valensi = 5 + 6 = 11 (total 15)`,
+`Diagram OM NO`,
+`Orbital O lebih rendah energinya daripada N (O lebih elektronegatif). Pengisian 11 elektron valensi:
+σ2s^2 σ*2s^2 π2p^4 σ2p^2 π*2p^1
+(σ*2p kosong)
+[[Konfigurasi: (σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2(π*2p)^1]] — ada 1 elektron tak berpasangan → NO paramagnetik.`],
+['g',2,`Tentukan orde ikatan oksida nitrogen tersebut sesuai jawaban (f).`,
+`Elektron ikatan = 2 + 4 + 2 = 8 · antiikatan = 2 + 1 = 3`,
+`Orde ikatan NO`,
+`OI = (8 − 3)/2 = [[2,5]]`]
+]},
+{no:5,p:15,s:`CdS diaplikasikan sebagai pigmen, semikonduktor, fotoluminesens, fotoresistor, dan sel surya. Padatan β-CdS memiliki struktur sfalerit (mirip zinc blende): ion S^2- di pojok dan pusat muka kisi; ion Cd^2+ berada di bagian dalam kisi.`,sub:[
+['a',3,`Tentukan jumlah ion Cd^2+ dan S^2- dalam 1 sel satuan β-CdS.`,
+`S^2-: 8 pojok + 6 muka · Cd^2+: 4 di dalam (setengah rongga tetrahedral)`,
+`Jumlah ion`,
+`S^2- = 8(1/8) + 6(1/2) = [[4]]
+Cd^2+ = 4 × 1 = [[4]]`],
+['b',2,`Tentukan bilangan koordinasi Cd^2+ dan S^2-.`,
+`Struktur zinc blende`,
+`BK`,
+`Cd^2+ di rongga tetrahedral dikelilingi 4 S^2-; S^2- juga dikelilingi 4 Cd^2+.
+[[BK Cd^2+ = 4; BK S^2- = 4]]`],
+['c',3,`Jika jari-jari S^2- = 184 pm dan S^2- saling bersinggungan pada diagonal muka, hitung panjang rusuk (a) kisi β-CdS (pm).`,
+`r(S^2-) = 184 pm · diagonal muka = a√2 = 4r`,
+`a`,
+`a√2 = 4r → a = 4(184)/√2 = 736/1,414
+[[a ≈ 520 pm]]`],
+['d',5,`Tentukan massa jenis β-CdS dalam g/cm^3.`,
+`Z = 4 · M(CdS) = 112,41 + 32,06 = 144,47 g/mol · a = 520,4 pm = 5,204 × 10^-8 cm`,
+`ρ`,
+`m = 4 × 144,47 / 6,023 × 10^23 = 9,595 × 10^-22 g
+V = (5,204 × 10^-8)^3 = 1,410 × 10^-22 cm^3
+ρ = m/V
+[[ρ ≈ 6,81 g/cm^3]]`],
+['e',2,`Jika massa jenis β-CdS murni adalah 4,87 g/cm^3, jelaskan mengapa hasil (d) berbeda.`,
+`ρ hitung = 6,81 > ρ data = 4,87 g/cm^3`,
+`Penyebab perbedaan`,
+`Asumsi bahwa ion S^2- saling bersinggungan tidak tepat. Ion Cd^2+ (≈ 95 pm) terlalu besar untuk rongga tetrahedral di antara S^2- yang bersinggungan, sehingga ion S^2- <b>terdorong saling menjauh</b>. Panjang rusuk sebenarnya lebih besar (± 580 pm) → volume sel lebih besar → massa jenis nyata lebih kecil.`]
+]},
+{no:6,p:17,s:`Etanol (C_2H_5OH) merupakan isomer struktur dimetil eter (CH_3OCH_3). Diagram fasa etanol (skala tidak proporsional): titik A (−123 °C; 4,2 × 10^-9 atm), garis A–B (garis leleh) memotong 1 atm pada −114 °C, kurva A–G–C (tekanan uap) dengan G (78 °C; 1 atm) dan C (241 °C; 62 atm), D di atas-kanan C, E di bawah-kiri A, F di ujung kiri kurva sublimasi.`,sub:[
+['a',6,`(I) Titik A adalah …; (II) Titik C adalah …; (III) Titik G adalah …; (IV) Wujud zat di titik D …; (V) Titik beku normal etanol … °C; (VI) Jika etanol pada titik E dinaikkan suhunya menjadi −123 °C pada tekanan tetap, terjadi proses …`,
+`Diagram fasa etanol`,
+`Identifikasi titik dan proses`,
+`I. A = [[titik tripel]] (padat ⇌ cair ⇌ gas)
+II. C = [[titik kritis]] (241 °C; 62 atm)
+III. G = [[titik didih normal]] (78 °C; 1 atm)
+IV. D = [[fluida superkritis]] (di atas T_c dan P_c)
+V. Titik beku normal = [[−114 °C]] (garis leleh pada 1 atm)
+VI. E berada di daerah padat dengan P < P tripel; dipanaskan pada P tetap melewati kurva sublimasi → [[menyublim (padat → gas)]]`],
+['b',4,`Pada 35 °C tekanan uap etanol 0,13 atm. Hitung entalpi penguapan (ΔH_vap) etanol dalam kJ/mol.`,
+`P_1 = 0,13 atm; T_1 = 308 K · P_2 = 1 atm; T_2 = 351 K (titik didih normal 78 °C) · R = 8,314 J/mol K`,
+`ΔH_vap`,
+`Clausius–Clapeyron: ln(P_2/P_1) = (ΔH_vap/R)(1/T_1 − 1/T_2)
+ln(1/0,13) = 2,040
+1/308,15 − 1/351,15 = 3,974 × 10^-4 K^-1
+ΔH_vap = 2,040 × 8,314 / 3,974 × 10^-4 = 42 690 J/mol
+[[ΔH_vap ≈ 42,7 kJ/mol]]`],
+['c',2,`Apakah ikatan hidrogen dapat terbentuk antarmolekul dimetil eter? Jelaskan.`,
+`CH_3–O–CH_3: semua H terikat pada C`,
+`Ikatan H antar dimetil eter`,
+`[[Tidak.]] Ikatan hidrogen memerlukan H yang terikat langsung pada atom sangat elektronegatif (N, O, F). Pada dimetil eter semua H terikat pada C, sehingga tidak ada donor ikatan H (O hanya dapat menjadi akseptor, misalnya terhadap air).`],
+['d',3,`Tuliskan jenis-jenis interaksi antarmolekul pada etanol.`,
+`C_2H_5OH: polar, gugus –OH`,
+`Interaksi antarmolekul`,
+`1. Ikatan hidrogen (O–H···O)
+2. Gaya dipol–dipol
+3. Gaya dispersi London`],
+['e',2,`Di antara etanol dan dimetil eter, manakah yang memiliki titik didih lebih rendah? Jelaskan.`,
+`Massa molar sama (46 g/mol) — isomer`,
+`Titik didih lebih rendah`,
+`Massa molar sama sehingga gaya London setara. Etanol membentuk ikatan hidrogen, dimetil eter hanya dipol–dipol.
+[[Dimetil eter memiliki titik didih lebih rendah]] (−24 °C dibanding etanol 78 °C).`]
+]}
+]});
+UAS.push({id:'u2018',th:'2018/2019',info:'Ujian II KI1101 · 4 Desember 2018',src:'Soal + Solusi',q:[
+{no:1,p:21,s:`Salah satu asam paling kuat yang dikenal adalah asam fluorosulfat, HSO_3F, yang terionisasi membentuk ion SO_3F^-.`,sub:[
+['a',8,`Gambarkan semua struktur Lewis yang mungkin untuk ion tersebut dan lengkapi dengan muatan formal pada masing-masing atomnya.`,
+`SO_3F^-: S pusat, 3 O dan 1 F terikat pada S · elektron valensi = 6 + 3(6) + 7 + 1 = 32`,
+`Struktur Lewis + muatan formal`,
+`(I) Semua ikatan tunggal: S = +2; ketiga O = −1; F = 0
+(II) Satu S=O: S = +1; O (rangkap) = 0; dua O tunggal = −1; F = 0
+(III) Dua S=O: [[S = 0]]; dua O (rangkap) = 0; satu O tunggal = −1; F = 0
+(Struktur II dan III masing-masing memiliki bentuk resonansi; total muatan selalu −1.)`],
+['b',3,`Dari semua struktur Lewis tersebut, tentukan struktur yang paling stabil dan jelaskan alasannya.`,
+`Muatan formal ketiga struktur dari (a)`,
+`Struktur paling stabil`,
+`[[Struktur III (dua ikatan rangkap S=O)]] — atom S bermuatan formal 0 dan muatan −1 hanya ada pada satu atom O (unsur elektronegatif). Muatan formal paling kecil → paling stabil (S, periode 3, dapat memperluas oktet).`],
+['c',3,`Tentukan dan gambarkan bentuk molekul anion tersebut.`,
+`S pusat: 4 domain ikatan (3 O + 1 F), tanpa PEB (AX_4)`,
+`Bentuk molekul`,
+`AX_4 → [[tetrahedral]] (sudut ≈ 109,5°), S di pusat dengan O, O, O, dan F di keempat sudut tetrahedron.`],
+['d',3,`Tentukan orbital hibrida pada atom S yang digunakan untuk berikatan.`,
+`4 domain elektron di sekitar S`,
+`Hibridisasi S`,
+`4 domain (σ) → [[sp^3]] (ikatan π S=O memakai orbital d atom S, lihat soal e).`],
+['e',4,`Dalam koordinat Kartesius, ion SO_3F^- dapat digambarkan sehingga atom S dan salah satu atom O berada pada sumbu-z. Gambar menunjukkan orbital d_{xz} atom S dan inti atom O pada sumbu-z. (i) Tentukan orbital atom O yang dapat digunakan untuk berikatan dengan d_{xz}. (ii) Tentukan jenis ikatan yang dihasilkan.`,
+`Sumbu ikatan S–O = sumbu z · d_{xz} memiliki lobus pada bidang xz`,
+`Orbital O dan jenis ikatan`,
+`(i) Orbital O yang simetrinya cocok dengan d_{xz} adalah orbital yang lobusnya sejajar sumbu x: [[2p_x]]
+(ii) Overlap terjadi di samping sumbu ikatan (bukan pada sumbu) → [[ikatan π (pπ–dπ)]]`]
+]},
+{no:2,p:11,s:`Karbon dapat membentuk berbagai anion karbida, misalnya C_2^2- pada CaC_2 dan C_2^4- pada Mg_2C_2.`,sub:[
+['a',5,`Gambarkan diagram orbital molekul ion C_2^2- dan tuliskan konfigurasi elektronnya.`,
+`C_2^2-: elektron valensi = 2(4) + 2 = 10 · untuk C_2, π2p berada di bawah σ2p`,
+`Diagram OM dan konfigurasi`,
+`Urutan energi: σ2s < σ*2s < π2p < σ2p < π*2p < σ*2p
+Pengisian 10 elektron valensi:
+[[C_2^2-: (σ2s)^2 (σ*2s)^2 (π2p_y)^2 (π2p_z)^2 (σ2p_x)^2]]
+Orbital π*2p dan σ*2p kosong. OI = (8 − 2)/2 = 3 (isoelektronik dengan N_2).`],
+['b',3,`Anion manakah, C_2^2- atau C_2^4-, yang memiliki ikatan lebih kuat? Jelaskan.`,
+`C_2^4-: 12 e valensi → 2 elektron tambahan masuk π*2p`,
+`Ikatan lebih kuat`,
+`C_2^2-: OI = 3 · C_2^4-: (σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2(π*2p)^2 → OI = (8 − 4)/2 = 2
+[[C_2^2- berikatan lebih kuat]] karena elektron pada orbital antiikatan lebih sedikit sehingga orde ikatannya lebih besar.`],
+['c',3,`Apakah ion C_2^2- dan C_2^4- dapat dibedakan berdasarkan sifat magnetnya? Jelaskan.`,
+`C_2^2-: semua elektron berpasangan · C_2^4-: 2 elektron di π*2p_y dan π*2p_z (aturan Hund)`,
+`Pembedaan sifat magnet`,
+`[[Dapat.]] C_2^2- bersifat diamagnetik (semua elektron berpasangan), sedangkan C_2^4- paramagnetik (2 elektron tak berpasangan pada π*2p).`]
+]},
+{no:3,p:13,s:`Pertanyaan berkaitan dengan senyawa (CH_3)_2CO, CH_3OH, CO_2, dan CS_2.`,sub:[
+['a',4,`Tentukan jenis interaksi antarmolekul yang paling dominan pada masing-masing senyawa.`,
+`Aseton polar tanpa H–O · metanol punya –OH · CO_2 dan CS_2 linear nonpolar`,
+`Interaksi dominan`,
+`(CH_3)_2CO: [[dipol–dipol]]
+CH_3OH: [[ikatan hidrogen]]
+CO_2: [[gaya dispersi London]]
+CS_2: [[gaya dispersi London]]`],
+['b',3,`Urutkan keempat senyawa berdasarkan titik didihnya, mulai dari yang paling rendah.`,
+`CO_2 (44, London) · CS_2 (76, London, lebih mudah terpolarisasi) · aseton (dipol) · metanol (ikatan H)`,
+`Urutan titik didih`,
+`[[CO_2 < CS_2 < (CH_3)_2CO < CH_3OH]]
+(CO_2 menyublim −78 °C; CS_2 46 °C; aseton 56 °C; metanol 65 °C)`],
+['c',2,`Pilih dua senyawa yang kelarutannya dalam air paling besar.`,
+`Air polar dan berikatan hidrogen`,
+`Dua senyawa paling larut`,
+`[[(CH_3)_2CO dan CH_3OH]] — keduanya polar dan dapat membentuk ikatan hidrogen dengan air (keduanya bercampur sempurna dengan air).`],
+['d',4,`Tekanan uap karbon disulfida pada −5,0 dan 28,0 °C berturut-turut 100 dan 400 mmHg. Tentukan entalpi penguapan CS_2.`,
+`P_1 = 100 mmHg; T_1 = 268,15 K · P_2 = 400 mmHg; T_2 = 301,15 K · R = 8,314 J/mol K`,
+`ΔH_vap`,
+`ln(P_1/P_2) = (ΔH_vap/R)(1/T_2 − 1/T_1)
+ln(100/400) = −1,3863
+1/301,15 − 1/268,15 = −4,087 × 10^-4 K^-1
+ΔH_vap = (−1,3863)(8,314)/(−4,087 × 10^-4) = 28 200 J/mol
+[[ΔH_vap ≈ 28,2 kJ/mol]]`]
+]},
+{no:4,p:17,s:`Oksida campuran adalah padatan ionik dari ion O^2- dan dua atau lebih kation logam (contoh MgAl_2O_4). Oksida campuran Sr dan Ti memiliki kisi kubus: kation Sr di sudut, kation Ti di pusat kubus, dan anion O^2- di muka kubus.`,sub:[
+['a',4,`Gambarkan satu unit sel oksida campuran Sr dan Ti.`,
+`Sr: 8 sudut · Ti: pusat badan · O: 6 pusat muka`,
+`Gambar sel satuan`,
+`Struktur <b>perovskit</b>: kubus dengan Sr di kedelapan sudut, satu Ti tepat di tengah, dan enam O di pusat tiap muka. Keenam O membentuk oktahedron yang mengelilingi Ti.`],
+['b',3,`Tentukan rumus empiris oksida campuran Sr dan Ti.`,
+`Kontribusi sudut 1/8, muka 1/2, badan 1`,
+`Rumus empiris`,
+`Sr = 8 × 1/8 = 1 · Ti = 1 × 1 = 1 · O = 6 × 1/2 = 3
+[[SrTiO_3]]`],
+['c',3,`Tentukan bilangan oksidasi Sr dan Ti pada oksida tersebut.`,
+`SrTiO_3 netral · O = −2 · Sr golongan 2`,
+`Biloks Sr dan Ti`,
+`Sr = +2; Ti: 2 + x + 3(−2) = 0 → x = +4
+[[Sr = +2; Ti = +4]]`],
+['d',2,`Tentukan bilangan koordinasi kation Ti pada unit sel tersebut.`,
+`Ti di pusat; O di keenam pusat muka`,
+`BK Ti`,
+`Ti dikelilingi 6 O^2- secara oktahedral → [[BK Ti = 6]]`],
+['e',5,`Hitung panjang sisi kubus sel satuan oksida ini jika rapat massanya 4,81 g/cm^3.`,
+`ρ = 4,81 g/cm^3 · Z = 1 SrTiO_3 · M = 87,62 + 47,87 + 3(16,00) = 183,49 g/mol · N_A = 6,02 × 10^23`,
+`a`,
+`a^3 · ρ = Z·M/N_A
+a^3 = 183,49/(6,02 × 10^23 × 4,81) = 6,34 × 10^-23 cm^3
+a = (6,34 × 10^-23)^(1/3) = 3,99 × 10^-8 cm
+[[a ≈ 399 pm (3,99 Å)]]
+Catatan: kunci resmi menuliskan 116,4 pm — itu salah hitung akar pangkat tiga. Nilai 399 pm sesuai data eksperimen SrTiO_3 (3,905 Å).`]
+]},
+{no:5,p:18,s:`Pada 550 K, iod (I_2) bereaksi dengan flor (F_2) berlebih menghasilkan gas IF_x: I_2(g) + xF_2(g) -> 2IF_x(g). Pada T dan P sama, rapat massa gas IF_x sekitar 6,5 kali rapat massa argon.`,sub:[
+['a',4,`Tentukan nilai x pada persamaan reaksi.`,
+`ρ(IF_x) = 6,5 ρ(Ar) · M(Ar) = 39,95 · M(I) = 127 · M(F) = 19 g/mol`,
+`x`,
+`Pada T, P sama: ρ ∝ M → M(IF_x) = 6,5 × 39,95 = 260 g/mol
+260 = 127 + 19x → x = 7
+[[x = 7 (IF_7)]]`],
+['b',2,`Gas I_2 juga bereaksi dengan F_2 membentuk IF_3 pada temperatur lebih rendah dan F_2 terbatas. Tuliskan persamaan reaksi setara pembentukan IF_3.`,
+`I_2 + F_2 -> IF_3`,
+`Persamaan setara`,
+`[[I_2(g) + 3F_2(g) -> 2IF_3(g)]]`],
+['c',4,`Dalam suatu tabung awalnya terdapat gas I_2 dan F_2 masing-masing bertekanan parsial 390 torr. Hitung tekanan total setelah reaksi berakhir (V dan T tetap).`,
+`P(I_2) = P(F_2) = 390 torr · V, T tetap → P ∝ n`,
+`P_total akhir`,
+`I_2 + 3F_2 -> 2IF_3 (dalam torr)
+Awal: 390 · 390 · 0
+Reaksi: −130 · −390 · +260 (F_2 pembatas)
+Sisa: 260 · 0 · 260
+[[P_total = 260 + 260 = 520 torr]]`],
+['d',3,`Hitung laju efusi gas I_2 jika gas F_2 berefusi 0,01 mmol/menit pada temperatur dan celah yang sama.`,
+`r(F_2) = 0,01 mmol/menit · M(F_2) = 38 · M(I_2) = 254 g/mol`,
+`r(I_2)`,
+`r(I_2) = r(F_2) × √(M(F_2)/M(I_2)) = 0,01 × √(38/254)
+[[r(I_2) ≈ 3,87 × 10^-3 mmol/menit]]`],
+['e',5,`Diagram fasa iod: titik tripel (114 °C; 0,118 atm), kurva tekanan uap memotong 1 atm pada 184 °C, titik kritis pada 536 °C. Tentukan: titik didih normal; syarat tekanan agar padatan iod menyublim; wujud iod pada 0,10 atm dan 200 °C; perubahan fasa jika uap iod pada 184 °C ditekan sampai 100 atm; wujud pada 536 °C dan 100 atm.`,
+`Titik tripel 114 °C / 0,118 atm · t.d. normal 184 °C · T_kritis 536 °C · garis leleh miring ke kanan`,
+`Lima pertanyaan diagram fasa`,
+`• Titik didih normal iod = [[184 °C]]
+• Agar menyublim, padatan dipanaskan pada tekanan [[di bawah 0,118 atm]] (tekanan titik tripel)
+• Pada 0,10 atm dan 200 °C: [[gas]]
+• Uap pada 184 °C ditekan sampai 100 atm: [[gas → cair → padat]] (memotong kurva uap lalu garis leleh yang miring ke kanan)
+• Pada 536 °C dan 100 atm: [[fluida superkritis]]`]
+]},
+{no:6,p:21,s:`Berkaitan dengan dua garam Co^3+, yaitu CoCl_3 dan [Co(CN)_2(en)_2]Cl (en = etilendiamin, H_2NCH_2CH_2NH_2).`,sub:[
+['a',4,`Gambarkan siklus Born–Haber pembentukan CoCl_3(s). Diketahui: Co(s) -> Co(g) ΔH = 426 kJ; Co(g) -> Co^3+(g) + 3e^- ΔH = 5640 kJ; 3/2 Cl_2(g) + 3e^- -> 3Cl^-(g) ΔH = −683 kJ; Co(s) + 3/2 Cl_2(g) -> CoCl_3(s) ΔH = −25 kJ.`,
+`Data entalpi di atas`,
+`Siklus Born–Haber`,
+`Co(s) + 3/2 Cl_2(g) —(ΔH_f = −25)→ CoCl_3(s)
+Jalur tidak langsung:
+Co(s) → Co(g) [S = +426]
+Co(g) → Co^+ → Co^2+ → Co^3+(g) [EI_1 + EI_2 + EI_3 = +5640]
+3/2 Cl_2(g) → 3Cl(g) [3/2 D] lalu 3Cl(g) + 3e^- → 3Cl^-(g) [3 AE]; gabungan = −683
+Co^3+(g) + 3Cl^-(g) → CoCl_3(s) [energi kisi U]`],
+['b',3,`Gunakan data untuk menghitung energi kisi (U) CoCl_3(s).`,
+`S = 426 · ΣEI = 5640 · (3/2 D + 3AE) = −683 · ΔH_f = −25 kJ`,
+`U`,
+`ΔH_f = S + ΣEI + (3/2 D + 3AE) + U
+U = −25 − (426 + 5640 − 683)
+[[U = −5408 kJ/mol]]`],
+['c',2,`Senyawa [Co(CN)_2(en)_2]Cl larut dan terionisasi dalam air. Tuliskan reaksi ionisasinya.`,
+`Cl^- adalah ion lawan di luar bola koordinasi`,
+`Reaksi ionisasi`,
+`[[[Co(CN)_2(en)_2]Cl(s) -> [Co(CN)_2(en)_2]^+(aq) + Cl^-(aq)]]`],
+['d',3,`Kation kompleks [Co(CN)_2(en)_2]^+ memiliki dua isomer geometri. Gambarkan kedua isomer tersebut.`,
+`Oktahedral; 2 en (bidentat) + 2 CN^-`,
+`Isomer cis dan trans`,
+`• <b>cis</b>: kedua CN^- bersebelahan (sudut CN–Co–CN = 90°); kedua en menempati 4 posisi sisanya.
+• <b>trans</b>: kedua CN^- berseberangan pada satu sumbu (180°); kedua en berada pada bidang ekuator.
+(Isomer cis juga kiral, memiliki pasangan enantiomer.)`],
+['e',3,`Gambarkan pembelahan tingkat energi orbital d ion kompleks tersebut beserta pengisian elektronnya. en dan CN^- adalah ligan kuat.`,
+`Co^3+: d^6 · oktahedral · ligan medan kuat → spin rendah`,
+`Diagram pembelahan d`,
+`e_g (d_{z2}, d_{x2−y2}): kosong
+t_2g (d_{xy}, d_{xz}, d_{yz}): ↑↓ ↑↓ ↑↓
+[[Konfigurasi t_2g^6 e_g^0 (spin rendah)]]`],
+['f',3,`Tentukan sifat kemagnetan [Co(CN)_2(en)_2]Cl: diamagnetik atau paramagnetik? Jelaskan.`,
+`t_2g^6 e_g^0`,
+`Sifat magnet`,
+`Semua 6 elektron d berpasangan di t_2g.
+[[Diamagnetik]]`],
+['g',3,`Perkirakan energi kisi [Co(CN)_2(en)_2]Cl, lebih besar atau lebih kecil daripada CoCl_3? Jelaskan.`,
+`Energi kisi ∝ (q^+·q^-)/(r^+ + r^-)`,
+`Perbandingan energi kisi`,
+`[[Energi kisi [Co(CN)_2(en)_2]Cl lebih kecil]] — muatan kationnya hanya +1 (vs +3 pada Co^3+) dan ukurannya jauh lebih besar, sehingga gaya tarik elektrostatik dalam kisi lebih lemah.`]
+]}
+]});
+UAS.push({id:'u2019',th:'2019/2020',info:'Ujian II KI1101 · 30 November 2019',src:'Solusi',q:[
+{no:1,p:18,s:`Asam fosfonik (H_3PO_3) digunakan untuk memproduksi timbal fosfit (penstabil polimer berklor seperti PVC). Asam fosfonik merupakan asam diprotik (satu atom H terikat pada P).`,sub:[
+['a',4,`Senyawa tersebut memiliki 4 struktur Lewis yang mungkin (struktur resonansi). Gambarkan keempatnya.`,
+`P pusat; terikat 1 H, 2 gugus –OH, dan 1 O · elektron valensi = 3(1) + 5 + 3(6) = 26`,
+`Empat struktur Lewis`,
+`(a) H–P(=O)(OH)_2: P=O rangkap, semua MF = 0
+(b) H–P(–O^-)(OH)_2: semua ikatan tunggal, P = +1, O = −1
+(c) H–P(OH)(=O^+H)(O^-): ikatan rangkap ke salah satu O dari gugus OH (O^+), O lainnya −1
+(d) Variasi (c) dengan ikatan rangkap ke O–H yang lain (resonansi setara)
+(Kerangka H–P, dua O–H, satu O terminal tetap sama; hanya posisi ikatan rangkap/muatan yang berbeda.)`],
+['b',3,`Di antara keempat struktur tersebut, struktur Lewis manakah yang lebih menggambarkan H_3PO_3 sebenarnya? Jelaskan singkat.`,
+`Muatan formal setiap struktur`,
+`Struktur terbaik`,
+`[[Struktur (a): H–P(=O)(OH)_2]] karena semua atom bermuatan formal nol; struktur lain memiliki pemisahan muatan.`],
+['c',2,`Hitung jumlah ikatan σ dan π berdasarkan struktur pada jawaban b.`,
+`Struktur (a): P–H, P=O, 2 P–O, 2 O–H`,
+`Jumlah σ dan π`,
+`σ: P–H (1) + P=O (1) + P–O (2) + O–H (2) = [[6 ikatan σ]]
+π: dari P=O → [[1 ikatan π]]`],
+['d',2,`Tentukan hibridisasi orbital atom P pada molekul H_3PO_3.`,
+`P: 4 domain σ (H, O, OH, OH), tanpa PEB`,
+`Hibridisasi P`,
+`4 domain → [[sp^3]]`],
+['e',2,`Tentukan geometri molekul H_3PO_3 di sekitar atom P.`,
+`AX_4 di sekitar P`,
+`Geometri`,
+`[[Tetrahedral]] (sedikit terdistorsi)`],
+['f',2,`Apakah H_3PO_3 bersifat polar atau nonpolar?`,
+`Tetrahedral dengan substituen berbeda (H, =O, OH, OH)`,
+`Kepolaran`,
+`Dipol ikatan P=O, P–O, O–H tidak saling meniadakan → [[polar]]`],
+['g',3,`Gambarkan tumpang tindih orbital yang menghasilkan ikatan π pada molekul H_3PO_3.`,
+`Ikatan π pada P=O`,
+`Overlap orbital pembentuk π`,
+`Ikatan π P=O terbentuk dari tumpang tindih samping (<i>side-on</i>) antara <b>orbital d atom P</b> dan <b>orbital p atom O</b> (ikatan pπ–dπ). Lobus d (empat cuping) dan lobus p (dua cuping) sejajar, tumpang tindih di atas dan di bawah sumbu ikatan P–O.`]
+]},
+{no:2,p:18,s:`Dua spesi diatomik memiliki konfigurasi elektron keadaan dasar: XY^- = (σ1s)^2(σ*1s)^2(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2 dan YZ = (σ1s)^2(σ*1s)^2(σ2s)^2(σ*2s)^2(σ2p)^2(π2p)^4(π*2p)^2.`,sub:[
+['a',3,`Tentukan sifat kemagnetan kedua spesi.`,
+`XY^-: semua orbital terisi penuh · YZ: (π*2p)^2 terisi 2 elektron pada dua orbital setara`,
+`Sifat magnet`,
+`XY^-: semua elektron berpasangan → [[diamagnetik]]
+YZ: 2 elektron π* tak berpasangan (aturan Hund) → [[paramagnetik]]`],
+['b',4,`Spesi manakah yang memiliki ikatan lebih kuat? Jelaskan berdasarkan teori orbital molekul.`,
+`Hitung OI dari elektron valensi (σ1s dan σ*1s saling meniadakan)`,
+`Ikatan lebih kuat`,
+`OI XY^- = (8 − 2)/2 = 3
+OI YZ = (8 − 4)/2 = 2
+[[XY^- berikatan lebih kuat]] (orde ikatan lebih besar).`],
+['c',3,`Jika senyawa Y_2 memiliki 14 elektron, tentukan identitas atom X, Y, dan Z.`,
+`Y_2 = 14 e → Y = 7 · XY^- = 14 e → X + Y = 13 · YZ = 16 e`,
+`Atom X, Y, Z`,
+`Y = 7 → [[Y = N]]
+X = 13 − 7 = 6 → [[X = C]] (XY^- = CN^-)
+Z = 16 − 7 = 9 → [[Z = F]] (YZ = NF)`],
+['d',4,`Gambarkan diagram orbital molekul dan pengisian elektronnya untuk molekul XZ.`,
+`XZ = CF: 6 + 9 = 15 elektron (11 elektron valensi)`,
+`Diagram OM CF`,
+`Dari bawah ke atas (valensi):
+σ2s ↑↓ · σ*2s ↑↓ · σ2p ↑↓ · π2p ↑↓ ↑↓ · π*2p ↑ _ · σ*2p (kosong)
+(σ1s^2 σ*1s^2 di bawahnya)
+[[CF: KK(σ2s)^2(σ*2s)^2(σ2p)^2(π2p)^4(π*2p)^1]] → OI = 2,5; paramagnetik`],
+['e',4,`Antara ion XZ^- dan XZ^+, spesi manakah yang ikatannya lebih panjang? Jelaskan.`,
+`CF^-: 12 e valensi · CF^+: 10 e valensi`,
+`Ikatan lebih panjang`,
+`CF^-: (π*2p)^2 → OI = (8 − 4)/2 = 2
+CF^+: tanpa elektron π* → OI = (8 − 2)/2 = 3
+Makin kecil orde ikatan, makin panjang ikatan.
+[[XZ^- (CF^-) memiliki ikatan lebih panjang]]`]
+]},
+{no:3,p:18,s:`Penambahan etilendiamin (en) ke dalam larutan CoCl_3 menghasilkan garam kompleks berumus CoCl_3(en)_2 yang diamagnetik. Penambahan AgNO_3 berlebih ke dalam 100 mL larutan CoCl_3(en)_2 0,10 M menghasilkan 1,435 g endapan AgCl (M_r = 143,5).`,sub:[
+['a',1,`Lingkari semua atom yang menjadi donor pasangan elektron pada struktur etilendiamin.`,
+`H_2N–CH_2–CH_2–NH_2`,
+`Atom donor`,
+`[[Kedua atom N]] (masing-masing memiliki 1 PEB) → en adalah ligan bidentat.`],
+['b',4,`CoCl_3(en)_2 disebut garam kompleks karena mengandung ion kompleks dan <i>counter ion</i>. Tuliskan rumus kimia garam kompleks yang sesuai dengan data.`,
+`n kompleks = 0,10 M × 0,100 L = 10 mmol · n AgCl = 1,435/143,5 = 10 mmol`,
+`Rumus garam kompleks`,
+`Ag^+(aq) + Cl^-(aq) -> AgCl(s): hanya Cl^- bebas (ion lawan) yang mengendap.
+n Cl^- bebas = 10 mmol = n kompleks → 1 Cl^- bebas per rumus; 2 Cl lainnya terikat pada Co.
+[[[CoCl_2(en)_2]Cl]]`],
+['c',2,`Tuliskan nama IUPAC garam kompleks tersebut.`,
+`[CoCl_2(en)_2]Cl`,
+`Nama IUPAC`,
+`[[Diklorobis(etilendiamina)kobalt(III) klorida]]`],
+['d',3,`Tuliskan reaksi ionisasi CoCl_3(en)_2 dalam air (lengkap dengan fasa).`,
+`1 Cl^- sebagai ion lawan`,
+`Reaksi ionisasi`,
+`[[[CoCl_2(en)_2]Cl(s) -> [CoCl_2(en)_2]^+(aq) + Cl^-(aq)]]`],
+['e',4,`Gambarkan diagram pembelahan tingkat energi orbital d dan pengisian elektronnya sesuai sifat magnetik CoCl_3(en)_2.`,
+`Co^3+: d^6 · oktahedral · diamagnetik → spin rendah`,
+`Diagram pembelahan`,
+`e_g: _ _ (kosong)
+t_2g: ↑↓ ↑↓ ↑↓
+[[t_2g^6 e_g^0]] — semua elektron berpasangan, sesuai sifat diamagnetik.`],
+['f',4,`Kation [CoCl_2(en)_2]^+ memiliki dua isomer geometri. Gambarkan struktur kedua isomer.`,
+`Oktahedral; 2 en bidentat + 2 Cl^-`,
+`Isomer cis dan trans`,
+`• <b>trans</b>: kedua Cl berseberangan (atas–bawah, 180°), kedua en pada bidang ekuator.
+• <b>cis</b>: kedua Cl bersebelahan (90°), kedua en menempati posisi sisanya (isomer cis bersifat kiral).`]
+]},
+{no:4,p:16,s:`Gas X adalah salah satu oksida nitrogen yang tidak stabil. Teknik efusi tidak dapat memisahkan campuran gas X dan CO_2 karena keduanya memiliki laju difusi yang sama pada temperatur yang sama.`,sub:[
+['a',3,`Jika hanya ada tiga kemungkinan gas X (NO, NO_2, atau N_2O), tentukan identitas gas X. Jelaskan.`,
+`M: CO_2 = 44 · NO = 30 · NO_2 = 46 · N_2O = 44`,
+`Identitas X`,
+`Laju efusi berbanding terbalik dengan √M; laju sama ↔ M sama.
+M(N_2O) = M(CO_2) = 44 → [[X = N_2O]]`],
+['b',4,`Jika 3,2 L N_2O terurai sempurna menjadi N_2 dan O_2, tentukan volume total gas yang dihasilkan (P dan T sama).`,
+`V(N_2O) = 3,2 L · P, T tetap → V ∝ n (Avogadro)`,
+`V_total`,
+`2N_2O(g) -> 2N_2(g) + O_2(g)
+3,2 L → 3,2 L N_2 + 1,6 L O_2
+[[V_total = 4,8 L]]`],
+['c',3,`Jika penguraian N_2O dalam wadah tertutup seperti soal (b) menghasilkan tekanan total 12 torr, hitung tekanan parsial O_2.`,
+`P_total = 12 torr · n(N_2) : n(O_2) = 2 : 1`,
+`P(O_2)`,
+`P(N_2) = 2P(O_2) → P_total = 3P(O_2) = 12
+[[P(O_2) = 4 torr]] (P(N_2) = 8 torr)`],
+['d',3,`Koreksi tekanan (a) van der Waals untuk CO_2, N_2O, dan NO_2 berturut-turut 364, 383, dan 535 L^2 kPa mol^-2. Gas manakah yang interaksi antarmolekulnya paling kuat? Jelaskan.`,
+`a(NO_2) = 535 > a(N_2O) = 383 > a(CO_2) = 364`,
+`Gas dengan interaksi terkuat`,
+`Tetapan a menggambarkan kekuatan gaya tarik antarmolekul; nilai terbesar dimiliki NO_2 (molekul bengkok, paling polar).
+[[NO_2]]`],
+['e',3,`Ketika campuran CO_2, N_2O, dan NO_2 diberi medan magnet, salah satu gas ditarik medan magnet. Tentukan gas tersebut dan jelaskan.`,
+`Elektron valensi: CO_2 = 16 · N_2O = 16 · NO_2 = 17`,
+`Gas paramagnetik`,
+`NO_2 memiliki jumlah elektron ganjil (17 e valensi) sehingga ada 1 elektron tak berpasangan → paramagnetik, ditarik medan magnet.
+[[NO_2]]`]
+]},
+{no:5,p:22,s:`Sifat fisik senyawa sangat ditentukan oleh interaksi antarmolekul atau antarpartikel. Tabel: B_2H_6 (tidak menghantar listrik; gas pada 25 °C), SiO_2 (tidak menghantar; titik leleh tinggi), Li_2O (padatan tidak menghantar; lelehannya menghantar), W (menghantar; titik leleh tinggi).`,sub:[
+['a',4,`Isilah kolom "Jenis padatan" (ionik, kovalen, logam, atau molekular) sesuai jenis senyawanya.`,
+`Sifat hantaran listrik dan titik leleh`,
+`Jenis padatan`,
+`B_2H_6: [[padatan molekular]]
+SiO_2: [[padatan kovalen (jaringan)]]
+Li_2O: [[padatan ionik]] (ion bebas bergerak saat meleleh)
+W: [[padatan logam]]`],
+['b',2,`Tuliskan jenis interaksi antarmolekul yang paling dominan pada B_2H_6.`,
+`B_2H_6 nonpolar`,
+`Interaksi dominan`,
+`[[Gaya dispersi London]] (gaya van der Waals)`],
+['c',3,`Data B_2H_6: titik leleh 108,3 K (1013 mbar); titik didih 180,6 K (1013 mbar); titik tripel 108,1 K (0,6 mbar). Gambarkan sketsa diagram fasa B_2H_6 lengkap dengan fasanya.`,
+`Tiga titik data di atas`,
+`Sketsa diagram fasa`,
+`• Titik tripel (108,1 K; 0,6 mbar).
+• Garis leleh dari titik tripel naik hampir tegak, <b>miring ke kanan</b>, melewati (108,3 K; 1013 mbar).
+• Kurva tekanan uap dari titik tripel naik melengkung hingga (180,6 K; 1013 mbar).
+• Kurva sublimasi dari titik tripel turun ke kiri.
+• Daerah: padat (s) kiri, cair (l) tengah, gas (g) kanan bawah.`],
+['d',2,`Tentukan perubahan fasa B_2H_6 jika temperaturnya dinaikkan dari 50 K ke 200 K pada tekanan tetap 600 mbar.`,
+`P = 600 mbar (> P tripel 0,6 mbar, < 1013 mbar)`,
+`Urutan perubahan fasa`,
+`Karena 600 mbar di atas tekanan titik tripel, garis mendatar memotong garis leleh lalu kurva uap.
+[[Padat → cair → gas]]`],
+['e',3,`Tekanan uap murni B_2H_6 pada 160 K adalah 310 mbar. Hitung entalpi penguapan B_2H_6 (kJ/mol).`,
+`P_1 = 310 mbar; T_1 = 160 K · P_2 = 1013 mbar; T_2 = 180,6 K (titik didih) · R = 8,314`,
+`ΔH_vap`,
+`ln(P_1/P_2) = (ΔH_vap/R)(1/T_2 − 1/T_1)
+ln(310/1013) = −1,184
+1/180,6 − 1/160 = −7,13 × 10^-4 K^-1
+ΔH_vap = (−1,184)(8,314)/(−7,13 × 10^-4) = 13 800 J/mol
+[[ΔH_vap ≈ 13,8 kJ/mol]]`],
+['f',2,`Oksida litium memiliki kisi kristal antifluorit (gambar: ion kecil di dalam kubus, ion besar di sudut dan muka). Isilah nama ion yang ditunjuk anak panah.`,
+`Antifluorit: anion membentuk kisi fcc, kation mengisi semua rongga tetrahedral`,
+`Nama ion`,
+`Ion di dalam (rongga tetrahedral): [[ion litium (Li^+)]]
+Ion di sudut dan pusat muka: [[ion oksida (O^2-)]]`],
+['g',3,`Hitung jumlah ion litium dan ion oksigen dalam satu sel satuan oksida litium.`,
+`Li^+: 8 di dalam · O^2-: 8 sudut + 6 muka`,
+`Jumlah ion`,
+`Li^+ = 8 × 1 = [[8]]
+O^2- = 8(1/8) + 6(1/2) = [[4]] → 4 Li_2O per sel`],
+['h',3,`Tentukan rapat massa oksida litium (g/cm^3) jika panjang rusuk sel satuan a = 456 pm.`,
+`8 Li (6,94) + 4 O (16,00) · a = 456 pm = 4,56 × 10^-8 cm · N_A = 6,023 × 10^23`,
+`ρ`,
+`m = (8 × 6,94 + 4 × 16,00)/6,023 × 10^23 = 119,52/6,023 × 10^23 = 1,984 × 10^-22 g
+V = (4,56 × 10^-8)^3 = 9,48 × 10^-23 cm^3
+ρ = m/V
+[[ρ ≈ 2,09 g/cm^3]]`]
+]},
+{no:6,p:8,s:`Senyawa AOCl_2 merupakan senyawa kovalen dengan sudut ikatan O–A–Cl sebesar 107,4°. A adalah unsur periode 3.`,sub:[
+['a',8,`Tentukan nama unsur A.`,
+`Sudut 107,4° (sedikit < 109,5°) · A periode 3 · terikat pada 1 O dan 2 Cl`,
+`Unsur A`,
+`Sudut ≈ 107° → geometri domain tetrahedral dengan 1 PEB (piramida trigonal) → 4 domain di sekitar A:
+domain 1: ikatan dengan Cl → 1 e dari A
+domain 2: ikatan dengan Cl → 1 e dari A
+domain 3: ikatan dengan O (rangkap) → 2 e dari A
+domain 4: PEB → 2 e
+Elektron valensi A = 1 + 1 + 2 + 2 = 6 → golongan 16, periode 3
+[[A = belerang (S); senyawanya SOCl_2 (tionil klorida)]]`]
+]}
+]});
+UAS.push({id:'u2020',th:'2020/2021',info:'UAS daring FTTM · 7 Januari 2021 · 40 soal (pilihan ganda & isian singkat)',src:'Soal + kunci',note:'Ujian daring: tiap soal bernilai 1 poin. Kunci jawaban mengikuti kunci resmi pada lembar review, dilengkapi pembahasan.',q:[
+{no:1,p:1,s:`Molekul peroksiasetil nitrat berikut memiliki jumlah ikatan sigma = … dan ikatan pi = … .
+<pre class="ascii">        O
+        ‖
+ H_3C — C
+         \\
+          O — O — NO_2</pre>`,sub:[
+['',1,`Hitung jumlah ikatan σ dan π.`,
+`Struktur: CH_3–C(=O)–O–O–NO_2 · NO_2: satu N=O dan satu N–O`,
+`Jumlah σ dan π`,
+`Ikatan tunggal = 1σ; ikatan rangkap dua = 1σ + 1π.
+σ: C–H (3) + C–C (1) + C=O (1) + C–O (1) + O–O (1) + O–N (1) + N=O (1) + N–O (1) = [[10 ikatan σ]]
+π: C=O (1) + N=O (1) = [[2 ikatan π]]`]]},
+{no:2,p:1,s:`Kerangka ion C_2O_4^2- (oksalat): dua atom C saling terikat, masing-masing C terikat pada dua atom O. Jumlah struktur resonansi C_2O_4^2- adalah … .`,sub:[
+['',1,`Tentukan jumlah struktur resonansi.`,
+`Elektron valensi = 2(4) + 4(6) + 2 = 34 · tiap C membentuk 1 ikatan C=O dan 1 ikatan C–O^-`,
+`Jumlah struktur resonansi`,
+`Pada setiap atom C, ikatan rangkap dapat berada di salah satu dari 2 atom O.
+Jumlah kombinasi = 2 × 2 = [[4 struktur resonansi]]`]]},
+{no:3,p:1,s:`Suatu gas memiliki laju efusi 2 kali lebih cepat dibandingkan gas SO_2. Gas tersebut adalah … (A_r S = 32; O = 16; C = 12; He = 4; H = 1)
+A. CO_2  B. H_2  C. CH_4  D. He  E. O_2`,sub:[
+['',1,`Tentukan gas tersebut.`,
+`r_X = 2 r_{SO2} · M(SO_2) = 64 g/mol`,
+`M gas X`,
+`Hukum Graham: r_X/r_{SO2} = √(M_{SO2}/M_X)
+2 = √(64/M_X) → 4 = 64/M_X → M_X = 16 g/mol
+[[C. CH_4]] (M = 16)`]]},
+{no:4,p:1,s:`Untuk sel satuan kristal NaCl:
+1) bilangan koordinasi untuk Na^+ dan Cl^- adalah 6
+2) satu satuan kisi kristal secara efektif ditempati oleh 4 ion Na^+ dan 4 ion Cl^-
+3) panjang rusuk sel satuan a = jari-jari Na^+ + jari-jari Cl^-
+Pernyataan yang benar adalah … .`,sub:[
+['',1,`Pilih pernyataan yang benar.`,
+`NaCl: Cl^- membentuk fcc, Na^+ mengisi semua rongga oktahedral`,
+`Pernyataan benar`,
+`1) Benar: setiap ion dikelilingi 6 ion lawan (oktahedral).
+2) Benar: Cl^- = 8(1/8) + 6(1/2) = 4; Na^+ = 12(1/4) + 1 = 4.
+3) Salah: sepanjang rusuk terdapat Cl–Na–Cl, sehingga a = 2(r_{Na+} + r_{Cl-}).
+[[1 dan 2]]`]]},
+{no:5,p:1,s:`Diberikan 5 gas berbeda. Jumlah molekul paling banyak terdapat pada … .
+A. 1 L N_2 pada 273 K, 1 atm  B. 1 L O_2 pada 293 K, 1 atm  C. 1 L CO_2 pada 323 K, 2 atm  D. 1 L CO pada 273 K, 2 atm  E. 1 L CH_4 pada 273 K, 1 atm`,sub:[
+['',1,`Tentukan gas dengan jumlah molekul terbanyak.`,
+`V = 1 L untuk semua · n = PV/RT`,
+`n terbesar`,
+`n ∝ P/T (V sama):
+A: 1/273 = 0,00366 · B: 1/293 = 0,00341 · C: 2/323 = 0,00619 · D: 2/273 = 0,00733 · E: 1/273 = 0,00366
+[[D. 1 L CO pada 273 K dan 2 atm]]`]]},
+{no:6,p:1,s:`Molekul xenon trioksida, XeO_3, memiliki tiga ikatan Xe–O yang identik. Bentuk molekul dan kepolaran XeO_3 yang benar adalah … .`,sub:[
+['',1,`Tentukan bentuk dan kepolaran.`,
+`Xe: 8 elektron valensi · 3 ikatan ke O (rangkap, model oktet diperluas)`,
+`Bentuk molekul dan kepolaran`,
+`PEB Xe = (8 − 3×2)/2 = 1 → 3 PEI + 1 PEB → AX_3E (domain tetrahedral)
+Dipol tidak saling meniadakan karena ada PEB.
+[[Piramida segitiga dan polar]]`]]},
+{no:7,p:1,s:`Diagram fasa suatu senyawa murni: sumbu vertikal D, sumbu horizontal E; X = titik pertemuan tiga kurva, Y = ujung kurva penguapan. Titik A (0,2 atm; 170 K) berada di daerah bawah kurva, titik B (2 atm; 130 K) di kiri atas, titik C di kanan atas. A, B, C membentuk segitiga siku-siku. Pernyataan paling tepat adalah … .
+A. C→B deposisi pada P tetap  B. A→C pengembunan pada T tetap  C. di X zat berwujud plasma  D. sumbu D = tekanan, E = volume  E. sumbu D = temperatur, E = tekanan`,sub:[
+['',1,`Pilih pernyataan yang tepat.`,
+`Daerah: A = gas, B = padat, C = cair · X = titik tripel · Y = titik kritis · D = tekanan, E = temperatur`,
+`Pernyataan benar`,
+`A (gas) → C (cair) dengan T tetap dan P dinaikkan → gas menjadi cair = pengembunan.
+C → B adalah cair → padat (pembekuan), bukan deposisi. X adalah titik tripel (padat, cair, gas setimbang), bukan plasma. Sumbu D = tekanan dan E = temperatur.
+[[B. Proses dari A ke C merupakan pengembunan pada temperatur tetap]]`]]},
+{no:8,p:1,s:`Padatan ionik berikut yang paling mudah terdekomposisi menjadi ion-ion dalam fasa gasnya adalah … .
+A. LiF  B. AlCl_3  C. NaCl  D. CaCl_2  E. Al_2O_3`,sub:[
+['',1,`Tentukan padatan dengan energi kisi terkecil.`,
+`Energi kisi ∝ (q^+ × q^-)/(r^+ + r^-)`,
+`Padatan paling mudah terurai jadi ion gas`,
+`Paling mudah terurai = energi kisi paling kecil (muatan kecil, jari-jari besar).
+LiF: muatan 1+/1− dengan ion kecil → energi kisi besar.
+CaCl_2, AlCl_3, Al_2O_3: muatan kation 2+ atau 3+ → sangat besar.
+NaCl: muatan 1+/1−, ion lebih besar dari LiF.
+[[C. NaCl]]`]]},
+{no:9,p:1,s:`Kalor peleburan molar naftalena (C_{10}H_8, MM = 128 g/mol) adalah 18,98 kJ/mol dan kalor peleburan molar natrium (MM = 23 g/mol) adalah 2,60 kJ/mol. Jumlah kalor untuk melelehkan 37,0 g naftalena dapat melelehkan … g natrium.`,sub:[
+['',1,`Hitung massa natrium.`,
+`m naftalena = 37,0 g · ΔH_fus = 18,98 kJ/mol · ΔH_fus(Na) = 2,60 kJ/mol`,
+`m Na`,
+`n naftalena = 37,0/128 = 0,2891 mol
+q = 0,2891 × 18,98 = 5,486 kJ
+n Na = 5,486/2,60 = 2,110 mol
+m Na = 2,110 × 23 = [[48,5 g]]`]]},
+{no:10,p:1,s:`Diagram energi pembentukan 1 mol CaO(s): Ca(s) + ½O_2(g) -> CaO(s) ΔH = −635 kJ; sublimasi Ca +192 kJ; EI_1 Ca +590 kJ; EI_2 Ca +1150 kJ; ½ energi ikatan O_2 +250 kJ; tahap X: O(g) -> O^2-(g); Ca^2+(g) + O^2-(g) -> CaO(s) −3512 kJ. Jika AE_1 atom O = −141 kJ/mol, afinitas elektron kedua oksigen adalah … kJ/mol.`,sub:[
+['',1,`Hitung AE_2 oksigen.`,
+`ΔH_f = −635 · ΔH_sub = 192 · EI_1 = 590 · EI_2 = 1150 · ½D(O_2) = 250 · U = −3512 · AE_1 = −141 (kJ/mol)`,
+`AE_2`,
+`Siklus Born–Haber:
+ΔH_f = ΔH_sub + EI_1 + EI_2 + ½D + X + U
+−635 = 192 + 590 + 1150 + 250 + X − 3512
+X = −635 − 2182 + 3512 = 695 kJ
+X = AE_1 + AE_2 → AE_2 = 695 − (−141) = [[+836 kJ/mol]]`]]},
+{no:11,p:1,s:`Jumlah pasangan elektron bebas pada struktur Lewis CH_3NO_2 adalah … .`,sub:[
+['',1,`Hitung PEB.`,
+`Nitrometana: CH_3–N(=O)–O^- · elektron valensi = 4 + 3 + 5 + 12 = 24`,
+`Jumlah PEB`,
+`Struktur: N^+ terikat pada C, O (rangkap) dan O^- (tunggal).
+PEB: O rangkap = 2; O tunggal (−1) = 3; N dan C = 0
+[[5 pasang]]`]]},
+{no:12,p:1,s:`Besarnya sudut ikatan pada PF_3 adalah … .
+A. 145°  B. 120°  C. 96°  D. 109°  E. 60°`,sub:[
+['',1,`Tentukan sudut ikatan F–P–F.`,
+`PF_3: 3 PEI + 1 PEB (AX_3E)`,
+`Sudut ikatan`,
+`Domain tetrahedral (109,5°) ditekan oleh PEB; F sangat elektronegatif sehingga PEI tertarik menjauhi P dan sudut makin kecil.
+[[C. 96°]] (piramida segitiga)`]]},
+{no:13,p:1,s:`Titik didih 1-butanol (C_4H_9OH), dietil eter ((C_2H_5)_2O) dan butanal (C_3H_7CHO) secara acak adalah 35, 75, dan 118 °C. Berdasarkan strukturnya, pernyataan yang benar adalah … .`,sub:[
+['',1,`Pasangkan titik didih dengan senyawa.`,
+`M_r ketiganya hampir sama (72–74) → gaya dispersi setara`,
+`Titik didih tiap senyawa`,
+`1-butanol: ikatan hidrogen (O–H) → 118 °C
+Butanal: dipol–dipol kuat (C=O) → 75 °C
+Dietil eter: dipol lemah, tanpa ikatan H → 35 °C
+[[Dietil eter memiliki titik didih 35 °C]]`]]},
+{no:14,p:1,s:`Berdasarkan diagram orbital molekul NO, sifat fisik NO yang benar adalah … .
+A. nonpolar, ditarik medan magnet  B. polar, ditarik medan magnet  C. nonpolar, ditolak medan magnet  D. nonpolar, tak dipengaruhi medan magnet  E. polar, ditolak medan magnet`,sub:[
+['',1,`Tentukan kepolaran dan sifat magnet NO.`,
+`NO: 11 elektron valensi · KK(σ2s)^2(σ*2s)^2(σ2p)^2(π2p)^4(π*2p)^1`,
+`Sifat fisik`,
+`N dan O berbeda keelektronegatifan → ikatan polar → molekul diatomik heteronuklir polar.
+1 elektron tak berpasangan di π* → paramagnetik (ditarik medan magnet).
+[[B. Polar dan ditarik medan magnet]]`]]},
+{no:15,p:1,s:`Urutan (dari terkecil ke terbesar) tetapan van der Waals a gas CO_2, CS_2, CH_4 dan C_4H_9OH adalah … .`,sub:[
+['',1,`Urutkan nilai a.`,
+`a ∝ kekuatan gaya tarik antarmolekul`,
+`Urutan a`,
+`CH_4 (M_r 16, dispersi lemah) < CO_2 (44) < CS_2 (76, sangat terpolarisasi) < C_4H_9OH (ikatan hidrogen + dispersi besar)
+[[CH_4 < CO_2 < CS_2 < C_4H_9OH]]`]]},
+{no:16,p:1,s:`Struktur Lewis C_5H_6 yang belum lengkap: H_3C(1)–C(2)–C(3)–C(4)H–C(5)H_2 (C2 dan C3 tanpa atom H, C4 mengikat 1 H, C5 mengikat 2 H). Setelah dilengkapi, orde ikatan antara C2–C3 adalah … .`,sub:[
+['',1,`Tentukan orde ikatan C2–C3.`,
+`Setiap C harus membentuk 4 ikatan`,
+`Orde ikatan C2–C3`,
+`C1: 3 C–H + 1 C–C → jenuh.
+C5: 2 C–H → perlu C4=C5 (rangkap dua).
+C4: 1 H + C5 (rangkap) + C3 → sudah 4.
+C2: C1 + C3 → perlu 2 ikatan lagi → C2≡C3.
+Struktur: CH_3–C≡C–CH=CH_2
+[[Orde ikatan C2–C3 = 3]]`]]},
+{no:17,p:1,s:`Diberikan tiga struktur: I. formamida H–C(=O)–NH_2; II. nitrometana H_3C–N(=O)–O (O tunggal dengan 3 PEB); III. ozon O=O–O (O ujung tunggal dengan 3 PEB). Senyawa yang memiliki atom O dengan muatan formal −1 adalah … .`,sub:[
+['',1,`Tentukan struktur dengan O bermuatan formal −1.`,
+`MF = elektron valensi − e bebas − ½(e ikatan)`,
+`Struktur dengan MF(O) = −1`,
+`I: O rangkap (2 PEB) → MF = 6 − 4 − 2 = 0.
+II: O tunggal dengan 3 PEB → MF = 6 − 6 − 1 = −1 (N = +1).
+III: O ujung tunggal dengan 3 PEB → −1 (O pusat = +1).
+[[II dan III]]`]]},
+{no:18,p:1,s:`Suatu zat cair memiliki ΔH°_v = 22,7 kJ/mol dan titik didih normal 459 K. Tekanan uap zat cair pada 70 °C adalah … mmHg (bilangan bulat). (R = 8,314 J mol^-1 K^-1)`,sub:[
+['',1,`Hitung tekanan uap pada 70 °C.`,
+`ΔH_v = 22 700 J/mol · T_1 = 459 K, P_1 = 760 mmHg · T_2 = 343,15 K`,
+`P_2`,
+`ln(P_2/P_1) = −(ΔH_v/R)(1/T_2 − 1/T_1)
+= −(22 700/8,314)(1/343,15 − 1/459)
+= −2730,3 × 7,356 × 10^-4 = −2,008
+P_2 = 760 × e^-2,008 = 760 × 0,1342
+[[P_2 ≈ 102 mmHg]]`]]},
+{no:19,p:1,s:`Ion amonium, NH_4^+, memiliki 4 ikatan N–H yang sama panjangnya. Fakta ini dapat dijelaskan menggunakan … .`,sub:[
+['',1,`Pilih teori yang tepat.`,
+`N pada NH_4^+ menggunakan 2s dan tiga 2p`,
+`Teori penjelas`,
+`Bila orbital murni 2s dan 2p dipakai, ikatannya tidak setara. Pencampuran membentuk 4 orbital hibrida sp^3 yang identik, sehingga keempat ikatan N–H sama.
+[[Konsep hibridisasi orbital atom]]`]]},
+{no:20,p:1,s:`Densitas O_2 pada 1 atm di berbagai temperatur: 60 K: 1283; 70 K: 1235; 80 K: 1190; 90 K: 1139; 100 K: 4; 120 K: 3; 140 K: 2 (g/L). Titik didih normal oksigen sekitar … K.`,sub:[
+['',1,`Perkirakan titik didih normal.`,
+`P = 1 atm · densitas turun drastis (1139 → 4 g/L) antara 90 K dan 100 K`,
+`T_b normal`,
+`Densitas ~1000 g/L = cair; densitas ~ 4 g/L = gas. Perubahan cair → gas pada 1 atm terjadi di antara 90 dan 100 K.
+[[≈ 95 K]]`]]},
+{no:21,p:1,s:`Berdasarkan diagram orbital molekul NO, ikatan N–O menjadi paling panjang jika NO … .
+A. melepaskan dua elektron  B. menerima dua elektron  C. melepaskan satu elektron  D. menerima tiga elektron  E. menerima satu elektron`,sub:[
+['',1,`Tentukan spesi dengan orde ikatan terkecil.`,
+`NO: 11 e valensi, OI = 2,5 · elektron ditambahkan ke π* (sampai 4 e)`,
+`Kondisi ikatan terpanjang`,
+`NO^2+ (9 e): OI = 2,5 · NO^+ (10 e): OI = 3
+NO^- (12 e): OI = 2 · NO^2- (13 e): OI = 1,5 · NO^3- (14 e): OI = (8 − 6)/2 = 1
+Orde ikatan terkecil → ikatan terpanjang.
+[[D. Menerima tiga elektron]]`]]},
+{no:22,p:1,s:`Molekul AB_3 bersifat polar. Geometri yang mungkin: I. piramida segitiga; II. bentuk T; III. planar segitiga; IV. bentuk V.`,sub:[
+['',1,`Pilih geometri yang mungkin.`,
+`AB_3 dengan 3 atom B identik`,
+`Geometri polar untuk AB_3`,
+`Piramida segitiga (AX_3E): polar ✓
+Bentuk T (AX_3E_2): polar ✓
+Planar segitiga (AX_3): dipol saling meniadakan → nonpolar ✗
+Bentuk V hanya untuk AX_2 → bukan AB_3 ✗
+[[I dan II]]`]]},
+{no:23,p:1,s:`Pada ion nitrit, NO_2^-, atom pusat N memiliki satu pasang elektron bebas. Berdasarkan teori hibridisasi, PEB ini berada pada orbital … .`,sub:[
+['',1,`Tentukan orbital tempat PEB.`,
+`N: 2 PEI (σ) + 1 PEB = 3 domain`,
+`Orbital PEB`,
+`3 domain → hibridisasi sp^2 (satu orbital 2p tersisa untuk ikatan π).
+PEB menempati salah satu orbital hibrida.
+[[Orbital sp^2]]`]]},
+{no:24,p:1,s:`Jumlah ikatan polar dan nonpolar dalam molekul difluorokarbonil (F_2CO) adalah … .`,sub:[
+['',1,`Hitung ikatan polar dan nonpolar.`,
+`Struktur: C pusat; 2 C–F dan 1 C=O`,
+`Jumlah ikatan polar dan nonpolar`,
+`C–F dan C=O semuanya antara atom berbeda keelektronegatifan → polar.
+Ikatan (sebagai pasangan atom): 2 C–F + 1 C=O
+[[3 polar dan 0 nonpolar]]`]]},
+{no:25,p:1,s:`Dalam kristal CaF_2, bilangan koordinasi Ca^2+ adalah 8, maka bilangan koordinasi F^- adalah … .`,sub:[
+['',1,`Hitung BK F^-.`,
+`Rasio Ca^2+ : F^- = 1 : 2 · BK(Ca^2+) = 8`,
+`BK(F^-)`,
+`Jumlah kontak Ca–F sama: n(Ca) × BK(Ca) = n(F) × BK(F)
+1 × 8 = 2 × BK(F)
+[[BK F^- = 4]] (tetrahedral)`]]},
+{no:26,p:1,s:`Diagram fasa iod: titik tripel 113,5 °C; 12,1 kPa · titik leleh normal 113,7 °C · titik didih normal 184,3 °C · titik kritis 546 °C; 11 700 kPa · tekanan uap pada 20 °C = 0,027 kPa. Pernyataan yang benar adalah … .
+A. bila uap iod ditekan pada 100 °C, iod akan memadat  B. iod menyublim bila dipanaskan pada 101,3 kPa  C. pada STP iod berbentuk cair  D. titik didih normal iod 113,7 °C  E. di atas 546 °C iod dapat diembunkan`,sub:[
+['',1,`Pilih pernyataan benar.`,
+`T tripel = 113,5 °C · T kritis = 546 °C · P tripel = 12,1 kPa`,
+`Pernyataan benar`,
+`A: 100 °C < T tripel → menaikkan tekanan uap melewati kurva sublimasi → langsung padat ✓
+B: 101,3 kPa > P tripel → iod meleleh lalu mendidih, tidak menyublim ✗
+C: STP (0 °C) → padat ✗
+D: 113,7 °C adalah titik leleh normal; titik didih normal 184,3 °C ✗
+E: di atas T kritis gas tidak dapat dicairkan ✗
+[[A. Bila uap iod ditekan pada 100 °C, iod akan memadat]]`]]},
+{no:27,p:1,s:`Struktur Lewis ion HZO_4^- (Z unsur blok-p): Z pusat dengan 4 ikatan tunggal ke O (satu O terikat H), tanpa PEB pada Z; tiap O ujung memiliki 3 PEB. Unsur Z adalah … .
+A. Si  B. Ar  C. Cl  D. P  E. S`,sub:[
+['',1,`Tentukan unsur Z.`,
+`Muatan total = −1 · O ujung (3 PEB, 1 ikatan): MF = −1 ×3 · O–H: MF = 0`,
+`Unsur Z`,
+`ΣMF = −1 → MF(Z) + 3(−1) + 0 + 0 = −1 → MF(Z) = +2
+MF(Z) = V − 0 − 4 = +2 → V = 6 (golongan 16)
+[[E. S]] (ion HSO_4^-)`]]},
+{no:28,p:1,s:`Logam X (MM = 56 g/mol) mengkristal dengan sel satuan kubus, panjang rusuk 288 pm dan kerapatan 7,874 g/cm^3. Tipe sel satuan logam X adalah … .`,sub:[
+['',1,`Tentukan tipe sel satuan.`,
+`a = 288 pm = 2,88 × 10^-8 cm · ρ = 7,874 g/cm^3 · M = 56 · N_A = 6,022 × 10^23`,
+`Jumlah atom per sel (Z)`,
+`Z = ρ a^3 N_A / M
+a^3 = 2,389 × 10^-23 cm^3
+Z = 7,874 × 2,389 × 10^-23 × 6,022 × 10^23 / 56 = 2,02 ≈ 2
+Z = 2 → [[kubus berpusat badan (bcc)]] (logam X = Fe)`]]},
+{no:29,p:1,s:`Pita energi padatan unsur X: pita valensi terisi sebagian, pita hantaran kosong di atasnya. Sifat fisik unsur X yang sesuai adalah … .`,sub:[
+['',1,`Tentukan sifat fisik.`,
+`Pita valensi tidak penuh`,
+`Sifat X`,
+`Elektron pada pita yang terisi sebagian dapat langsung berpindah ke tingkat kosong di dekatnya tanpa celah energi → sifat logam.
+[[Padatan X penghantar listrik yang baik]]`]]},
+{no:30,p:1,s:`Suatu padatan kristalin sangat keras dan memiliki titik leleh sangat tinggi. Padatan dan lelehannya tidak menghantarkan listrik. Padatan ini termasuk tipe … .`,sub:[
+['',1,`Tentukan tipe kristal.`,
+`Sangat keras, titik leleh sangat tinggi, tidak menghantar (padat maupun cair)`,
+`Tipe kristal`,
+`Ionik: lelehan menghantar ✗ · logam: menghantar ✗ · molekular: titik leleh rendah ✗
+[[Kristal kovalen jejaring raksasa]] (mis. intan, SiO_2)`]]},
+{no:31,p:1,s:`Gaya antarmolekul paling dominan pada kloroform (CHCl_3) adalah … .`,sub:[
+['',1,`Tentukan gaya dominan.`,
+`CHCl_3 tetrahedral tak simetris → polar · H tidak terikat N/O/F`,
+`Gaya dominan`,
+`[[Dipol–dipol]]`]]},
+{no:32,p:1,s:`Campuran gas N_2 dan O_2 dalam tabung 5 L memberikan tekanan 38,6 atm pada 25 °C. Jika fraksi mol O_2 = 0,4, massa O_2 (MM = 32) adalah … g. (R = 0,082 L atm mol^-1 K^-1)`,sub:[
+['',1,`Hitung massa O_2.`,
+`V = 5 L · P = 38,6 atm · T = 298 K · X(O_2) = 0,4`,
+`m O_2`,
+`n_total = PV/RT = (38,6 × 5)/(0,082 × 298) = 193/24,436 = 7,898 mol
+n O_2 = 0,4 × 7,898 = 3,159 mol
+m O_2 = 3,159 × 32 = [[101,1 g]]`]]},
+{no:33,p:1,s:`Nilai tetapan van der Waals b untuk C_2H_4, C_2H_5OH, C_4H_9OH dan CH_3Cl secara acak adalah 0,0871; 0,0582; 0,0648 dan 0,1326 L/mol. Urutan b terbesar ke terkecil adalah … .`,sub:[
+['',1,`Urutkan nilai b.`,
+`b ∝ volume (ukuran) molekul`,
+`Urutan b`,
+`Molekul terbesar: C_4H_9OH (0,1326) > C_2H_5OH (0,0871) > CH_3Cl (0,0648) > C_2H_4 (0,0582)
+[[C_4H_9OH > C_2H_5OH > CH_3Cl > C_2H_4]]`]]},
+{no:34,p:1,s:`Amonium nitrat terdekomposisi: NH_4NO_3(s) -> N_2O(g) + 2H_2O(g). Penguraian sempurna padatan dalam tabung menghasilkan tekanan 2,4 atm. Tekanan parsial uap air adalah … atm.`,sub:[
+['',1,`Hitung P(H_2O).`,
+`P_total = 2,4 atm · n(N_2O) : n(H_2O) = 1 : 2`,
+`P(H_2O)`,
+`X(H_2O) = 2/3
+P(H_2O) = 2/3 × 2,4 = [[1,6 atm]]`]]},
+{no:35,p:1,s:`Pembakaran butana: 2C_4H_{10}(g) + 13O_2(g) -> 8CO_2(g) + 10H_2O(g). Sebanyak 25 mL butana pada 57 °C dan 2 atm habis bereaksi. Volume O_2 yang diperlukan bila diukur pada 25 °C dan 1 atm adalah … mL.`,sub:[
+['',1,`Hitung V O_2.`,
+`V butana = 25 mL (330,15 K; 2 atm) · koefisien O_2 : C_4H_{10} = 13 : 2`,
+`V O_2 pada 298,15 K; 1 atm`,
+`Pada P,T yang sama: V(O_2) = 13/2 × 25 = 162,5 mL (330,15 K; 2 atm)
+Konversi: V_2 = V_1 (P_1/P_2)(T_2/T_1) = 162,5 × (2/1) × (298,15/330,15)
+[[V(O_2) ≈ 293,5 mL]]`]]},
+{no:36,p:1,s:`Molekul I. CH_3CH_2CH_2OH; II. HOCH_2CH(OH)CH_2OH; III. HOCH_2CH_2OH. Urutan berdasarkan tegangan permukaan adalah … .`,sub:[
+['',1,`Urutkan tegangan permukaan.`,
+`Jumlah gugus –OH: I = 1, II = 3 (gliserol), III = 2 (etilen glikol)`,
+`Urutan tegangan permukaan`,
+`Makin banyak ikatan hidrogen → gaya antarmolekul makin kuat → tegangan permukaan makin besar.
+[[II > III > I]]`]]},
+{no:37,p:1,s:`Satu unit sel senyawa ion M^n+ dan Y^m-: bola kuning (M^n+) di 8 sudut dan 6 pusat muka; bola abu-abu (Y^m-) 8 buah seluruhnya di dalam sel. Rumus empiris senyawa tersebut adalah … .`,sub:[
+['',1,`Tentukan rumus empiris.`,
+`M: 8 sudut + 6 muka · Y: 8 di dalam`,
+`Rumus empiris`,
+`M = 8(1/8) + 6(1/2) = 4 · Y = 8(1) = 8
+M : Y = 4 : 8 = 1 : 2 → [[MY_2]] (struktur fluorit)`]]},
+{no:38,p:1,s:`Molekul O_2PCl adalah molekul planar dengan sudut ikatan sekitar 120°. Ikatan P–Cl terbentuk melalui overlap orbital … .`,sub:[
+['',1,`Tentukan orbital pembentuk ikatan P–Cl.`,
+`Planar 120° → 3 domain di sekitar P`,
+`Overlap orbital P–Cl`,
+`3 domain → P terhibridisasi sp^2; Cl menggunakan orbital 3p yang setengah terisi.
+[[sp^2 dari atom P dengan 3p dari atom Cl]]`]]},
+{no:39,p:1,s:`Berdasarkan diagram orbital molekul NO, spesi yang memiliki ikatan N–O paling kuat adalah … .
+NO^+, NO^2+, NO, NO^2-, NO^-`,sub:[
+['',1,`Tentukan spesi dengan orde ikatan terbesar.`,
+`Elektron valensi: NO^2+ = 9, NO^+ = 10, NO = 11, NO^- = 12, NO^2- = 13`,
+`Ikatan terkuat`,
+`OI: NO^2+ = 2,5 · NO^+ = 3 · NO = 2,5 · NO^- = 2 · NO^2- = 1,5
+Orde ikatan terbesar → ikatan terkuat.
+[[NO^+]]`]]},
+{no:40,p:1,s:`Orbital hibrida yang digunakan untuk berikatan oleh atom I dalam ion IF_4^+ adalah … .`,sub:[
+['',1,`Tentukan hibridisasi I.`,
+`I: 7 e valensi; muatan +1 → 6 e · 4 ikatan ke F`,
+`Hibridisasi I`,
+`PEB = (6 − 4)/2 = 1 → 4 PEI + 1 PEB = 5 domain (AX_4E, jungkat-jungkit)
+5 domain → [[sp^3d]]`]]}
+]});
+UAS.push({id:'u2021',th:'2021/2022',info:'Ujian 2 (daring) FTI-G · 4 Desember 2021 · total 121 poin',src:'Soal + kunci',note:'Ketentuan soal: jika tidak disebutkan, jawaban ditulis dalam 4 angka penting. Kunci mengikuti lembar review; bagian yang kuncinya tidak ditampilkan dihitung ulang.',q:[
+{no:1,p:13,s:`Deret Balmer spektrum emisi atom hidrogen: garis A (merah) berada di panjang gelombang terbesar, garis B (biru) di sebelah kirinya; dua garis ungu di panjang gelombang lebih pendek.`,sub:[
+['a',0,`Tentukan n_1 (awal) dan n_2 (akhir) untuk transisi elektron garis A dan garis B. (bilangan bulat)`,
+`Deret Balmer: transisi berakhir di n = 2 · makin panjang λ → makin kecil selisih energi`,
+`n awal dan n akhir garis A dan B`,
+`Garis dengan λ terpanjang (merah, 656 nm) = transisi energi terkecil → dari n = 3.
+Garis berikutnya (biru-hijau, 486 nm) → dari n = 4.
+Garis A: [[n_1 = 3 → n_2 = 2]]
+Garis B: [[n_1 = 4 → n_2 = 2]]`],
+['b',0,`Bila tetapan Rydberg = 109 678 cm^-1, hitung panjang gelombang garis biru (nm).`,
+`R_H = 109 678 cm^-1 · garis biru: n = 4 → n = 2`,
+`λ`,
+`1/λ = R_H (1/2^2 − 1/4^2) = 109 678 × (1/4 − 1/16) = 109 678 × 3/16
+1/λ = 20 564,6 cm^-1 → λ = 4,8627 × 10^-5 cm
+[[λ = 486,3 nm]]`],
+['c',0,`Diberikan 5 bentuk orbital (1: d_{xy}-like empat cuping di bidang; 2: dua cuping sepanjang z dengan cincin = d_{z²}; 3–5: orbital d empat cuping lainnya). Nilai 4 bilangan kuantum yang mungkin bagi elektron di orbital 2 adalah …
+A. n = 4, l = 2, m = +2, s = +½  B. n = 2, l = 0, m = 0, s = +½  C. n = 3, l = 1, m = −1, s = +½  D. n = 2, l = 1, m = 0, s = −½  E. n = 4, l = 1, m = +1, s = −½`,
+`Orbital 2 = orbital d (d_{z²}) → l = 2; n ≥ 3`,
+`Set bilangan kuantum`,
+`Hanya opsi dengan l = 2 yang sesuai orbital d (B: s, C–E: p).
+[[A. n = 4, l = 2, m = +2, s = +½]] (kunci resmi)`],
+['d',0,`Jumlah elektron tidak berpasangan dalam atom _{24}Cr adalah … kali jumlah elektron tidak berpasangan dalam atom _8O.`,
+`_{24}Cr: [Ar] 3d^5 4s^1 · _8O: 1s^2 2s^2 2p^4`,
+`Perbandingan e tak berpasangan`,
+`Cr: 3d^5 (5) + 4s^1 (1) = 6 elektron tak berpasangan (setengah penuh lebih stabil)
+O: 2p^4 → ↑↓ ↑ ↑ = 2 elektron tak berpasangan
+6/2 = [[3 kali]]`],
+['e',0,`Di antara Na, Mg, Al, Si, dan P, atom yang memiliki perbedaan energi ionisasi keempat dan kelima terbesar adalah …`,
+`Elektron valensi: Na 1, Mg 2, Al 3, Si 4, P 5`,
+`Atom dengan lonjakan EI_4 → EI_5 terbesar`,
+`Lonjakan besar terjadi setelah semua elektron valensi lepas (berikutnya elektron kulit dalam).
+Si memiliki 4 elektron valensi → EI_5 mengambil elektron dari kulit n = 2.
+[[Si]]`]]},
+{no:2,p:23,s:`Disulfur difluorida, S_2F_2, memiliki beberapa usulan struktur Lewis:
+1) S=F–F=S  2) F–S=S–F (S kiri berwarna merah, S kanan biru)  3) F–S–S–F
+Dengan KF, S_2F_2 dapat mengalami penataulangan menjadi isomernya S=SF_2 (tiotionil fluorida).`,sub:[
+['a',0,`Ikatan S–F pada S_2F_2 termasuk ikatan …`,
+`χ(F) = 4,0 · χ(S) = 2,6`,
+`Jenis ikatan`,
+`Δχ = 1,4 (antara 0,4 dan 1,7) → [[kovalen polar]]`],
+['b',0,`Pada struktur nomor 2, tentukan muatan formal atom S merah dan S biru.`,
+`Struktur 2: F–S=S–F · S merah: 3 ikatan (F–S dan S=S) + 2 PEB · S biru: 3 ikatan + 1 PEB`,
+`MF S merah dan S biru`,
+`MF = V − e bebas − ½ e ikatan
+S merah: 6 − 4 − ½(6) = [[−1]]
+S biru: 6 − 2 − ½(6) = [[+1]]
+(jumlah muatan formal = 0; S merah memiliki 10 elektron → melampaui oktet)`],
+['c',0,`Kerangka struktur S_2F_2 yang tidak memenuhi aturan Lewis adalah struktur nomor …`,
+`F hanya membentuk 1 ikatan (monovalen); kerangka harus menempatkan F di ujung`,
+`Struktur yang tidak memenuhi`,
+`Struktur 1: F menjadi atom tengah dengan 2 ikatan (rangkap) → F melampaui oktet/valensi ✗
+Struktur 2: S merah dikelilingi 10 elektron (melampaui oktet) dan muatan formal tidak nol ✗
+[[1 dan 2]]`],
+['d',0,`Usulan struktur Lewis S_2F_2 yang paling tepat adalah struktur nomor …`,
+`Struktur 3: F–S–S–F, semua atom oktet`,
+`Struktur paling tepat`,
+`Semua atom memenuhi oktet dan semua muatan formal = 0.
+[[Struktur 3]]`],
+['e',0,`Ikatan S–S yang energi ikatannya paling besar terdapat pada struktur nomor …`,
+`Struktur 2: S=S rangkap dua · struktur 3: S–S tunggal`,
+`Ikatan S–S terkuat`,
+`Ikatan rangkap lebih kuat daripada tunggal → [[struktur 2]]`],
+['f',0,`Senyawa S=SF_2 merupakan senyawa …`,
+`S pusat: 3 domain ikatan + 1 PEB`,
+`Kepolaran`,
+`Bentuk piramida segitiga tak simetris → dipol tidak saling meniadakan → [[polar]]`],
+['g',0,`Bentuk molekul S=SF_2 adalah …`,
+`S pusat (6 e valensi): ikatan S=S, 2 S–F; PEB = (6 − 4)/2 = 1`,
+`Bentuk molekul`,
+`AX_3E → [[piramida segitiga]]`],
+['h',0,`Besar sudut ikatan F–S–F pada S=SF_2 sekitar …
+180° · 109° · 150° · 120° · 90°`,
+`4 domain elektron (3 ikatan + 1 PEB)`,
+`Sudut F–S–F`,
+`Domain tetrahedral → sudut sekitar [[109°]] (kunci resmi); nilai sebenarnya lebih kecil (~92°) karena tolakan PEB dan ikatan rangkap S=S.`],
+['i',0,`Hibridisasi atom S pusat pada S=SF_2 adalah …`,
+`4 domain elektron pada S pusat`,
+`Hibridisasi`,
+`4 domain → [[sp^3]]`],
+['j',0,`Diketahui ΔH°_f KF(s) = −560 kJ/mol; ΔH_sub K(s) = 80 kJ/mol; ΔH_disosiasi F_2(g) = 150 kJ/mol; EI_1 K(g) = 420 kJ/mol; AE F(g) = −300 kJ/mol. Hitung energi kisi KF(s).`,
+`ΔH_f = −560 · ΔH_sub = 80 · D(F_2) = 150 (hanya ½ mol F_2) · EI = 420 · AE = −300 (kJ/mol)`,
+`Energi kisi U`,
+`K(s) + ½F_2(g) -> KF(s)
+ΔH_f = ΔH_sub + EI + ½D + AE + ΔH_kisi(pembentukan)
+−560 = 80 + 420 + 75 − 300 + ΔH_kisi
+ΔH_kisi = −560 − 275 = −835 kJ/mol
+[[Energi kisi KF = 835 kJ/mol]] (pembentukan kisi −835 kJ/mol). Catatan: memakai D penuh (150) memberi 910 — keliru karena hanya ½ mol F_2.`]]},
+{no:3,p:18,s:`Suatu sampel gas mengandung 65% massa NH_3 (MM = 17,03 g/mol) dan 35% massa N_2H_4 (MM = 32,04 g/mol). (R = 0,082 L atm mol^-1 K^-1)`,sub:[
+['a',0,`Pada 300 K, laju rata-rata gas NH_3 … (>, <, =) laju rata-rata N_2H_4.`,
+`u_rms = √(3RT/M) · M(NH_3) < M(N_2H_4)`,
+`Perbandingan laju`,
+`T sama, M lebih kecil → laju lebih besar → [[NH_3 > N_2H_4]]`],
+['b',0,`Rasio laju efusi gas N_2H_4 terhadap NH_3.`,
+`M(NH_3) = 17,03 · M(N_2H_4) = 32,04`,
+`r(N_2H_4)/r(NH_3)`,
+`r_1/r_2 = √(M_2/M_1) = √(17,03/32,04) = √0,5315
+[[= 0,7291]]`],
+['c',0,`Kerapatan campuran gas pada 300 K dan 1 atm.`,
+`Basis 100 g: 65 g NH_3, 35 g N_2H_4`,
+`ρ campuran`,
+`n NH_3 = 65/17,03 = 3,817 mol · n N_2H_4 = 35/32,04 = 1,092 mol · n_total = 4,909 mol
+M rata-rata = 100/4,909 = 20,37 g/mol
+ρ = PM/RT = (1 × 20,37)/(0,082 × 300)
+[[ρ = 0,8280 g/L]]`],
+['d',0,`Jika tekanan total 1 atm (300 K), tentukan tekanan parsial NH_3 dan N_2H_4.`,
+`n NH_3 = 3,817 mol · n N_2H_4 = 1,092 mol · P_total = 1 atm`,
+`P(NH_3) dan P(N_2H_4)`,
+`X(NH_3) = 3,817/4,909 = 0,7775 → [[P(NH_3) = 0,7775 atm]]
+X(N_2H_4) = 1,092/4,909 = 0,2225 → [[P(N_2H_4) = 0,2225 atm]]
+(kunci menerima ±0,778 / 0,222)`],
+['e',0,`100 g campuran dipanaskan pada 1200 K sehingga terurai menjadi N_2 dan H_2. Hitung volume gas total pada 1200 K dan 1 atm.`,
+`n NH_3 = 3,817 mol · n N_2H_4 = 1,092 mol · T = 1200 K · P = 1 atm`,
+`V total`,
+`2NH_3 -> N_2 + 3H_2 → 3,817 mol NH_3 menghasilkan 2 × 3,817 = 7,634 mol gas
+N_2H_4 -> N_2 + 2H_2 → 1,092 mol menghasilkan 3 × 1,092 = 3,277 mol gas
+n_total = 10,91 mol
+V = nRT/P = 10,91 × 0,082 × 1200
+[[V ≈ 1074 L]]`]]},
+{no:4,p:10,s:`Tiga senyawa kompleks oktahedral dengan bilangan oksidasi Co yang sama: a) [Co(NH_3)_6]Cl_3; b) [Co(NH_3)_5Cl]Cl_2; c) [Co(NH_3)_4Cl_2]Cl. (jawaban bilangan bulat)`,sub:[
+['1',0,`Bilangan oksidasi Co.`,
+`NH_3 netral · Cl^- = −1`,
+`Biloks Co`,
+`[Co(NH_3)_6]^3+: x + 0 = +3 → [[+3]]`],
+['2',0,`Bilangan koordinasi Co.`,
+`Oktahedral`,
+`BK`,
+`6 ligan terikat langsung → [[6]]`],
+['3',0,`Jika Co dalam [Co(NH_3)_2(H_2O)_2Cl_2]Cl_x memiliki biloks yang sama, nilai x adalah …`,
+`Co = +3 · NH_3, H_2O netral · 2 Cl^- dalam koordinasi`,
+`x`,
+`Muatan kation kompleks = +3 − 2 = +1 → dinetralkan oleh x Cl^-
+[[x = 1]]`],
+['4',0,`Jumlah isomer yang dapat terbentuk dari kation kompleks senyawa c).`,
+`[Co(NH_3)_4Cl_2]^+: tipe MA_4B_2`,
+`Jumlah isomer`,
+`MA_4B_2 oktahedral → isomer cis dan trans
+[[2 isomer]]`],
+['5',0,`Senyawa yang memiliki konduktivitas listrik paling tinggi bila dilarutkan dalam air.`,
+`Ion yang dihasilkan: a) 4 ion · b) 3 ion · c) 2 ion`,
+`Konduktivitas tertinggi`,
+`[Co(NH_3)_6]Cl_3 -> [Co(NH_3)_6]^3+ + 3Cl^- (4 ion, muatan terbesar)
+[[[Co(NH_3)_6]Cl_3]]`]]},
+{no:5,p:34,s:`Senyawa organik yang mengandung oksigen: A = 2-propanol (CH_3CH(OH)CH_3); B = 1,3-propanadiol (HOCH_2CH_2CH_2OH); C = aseton (CH_3COCH_3); D = 1-propanol (CH_3CH_2CH_2OH).
+Diagram fasa metanol: titik C (tripel) 1,8 × 10^-6 atm, −97,7 °C; titik leleh normal −97,6 °C; titik didih normal (E) 64,7 °C, 1 atm; titik kritis G 240 °C, 78,5 atm. Titik A di daerah padat bawah kurva sublimasi; titik F di daerah gas; D (25 °C, 15 atm) di daerah cair.`,sub:[
+['a',0,`Interaksi antarmolekul dominan dalam senyawa C murni.`,
+`Aseton: gugus C=O polar, tanpa O–H`,
+`Interaksi dominan`,
+`[[Dipol–dipol]]`],
+['b',0,`Pasangkan titik didih 56, 83, 97, dan 213 °C dengan senyawa A–D.`,
+`C: dipol–dipol · A, D: 1 gugus OH · B: 2 gugus OH`,
+`Pasangan titik didih`,
+`Aseton (tanpa ikatan H) terendah → [[C = 56 °C]]
+2-propanol (bercabang, luas kontak kecil) → [[A = 83 °C]]
+1-propanol (rantai lurus) → [[D = 97 °C]]
+1,3-propanadiol (2 OH, ikatan H terbanyak) → [[B = 213 °C]]`],
+['c',0,`Viskositas senyawa B … viskositas senyawa D.`,
+`B: 2 gugus OH · D: 1 gugus OH`,
+`Perbandingan viskositas`,
+`Ikatan H lebih banyak → gaya antarmolekul lebih kuat → lebih kental. [[B > D]]`],
+['d',0,`Kelarutan senyawa C dalam air … kelarutan senyawa A dalam air.`,
+`A dapat menjadi donor & akseptor ikatan H; C hanya akseptor`,
+`Perbandingan kelarutan`,
+`[[C < A]] (sesuai kunci)`],
+['e',0,`Spesi diatom CO^2-: berdasarkan teori OM, sifat magnet dan orde ikatannya.`,
+`CO: 10 e valensi; CO^2-: 12 e valensi`,
+`Sifat magnet dan OI`,
+`KK(σ2s)^2(σ*2s)^2(σ2p)^2(π2p)^4(π*2p)^2 — 2 elektron π* tak berpasangan (Hund)
+OI = (8 − 4)/2 = [[2; paramagnetik]]`],
+['f',0,`Wujud metanol di titik F; proses dari A dipanaskan hingga 25 °C pada P tetap; wujud pada 79 atm dan 245 °C.`,
+`F di bawah kurva penguapan, kanan · A di bawah P tripel · 79 atm > 78,5 atm dan 245 °C > 240 °C`,
+`Wujud dan proses`,
+`Titik F: [[gas]]
+A → 25 °C (P < P tripel): padat langsung menjadi gas → [[sublimasi]]
+79 atm, 245 °C (di atas titik kritis): [[fluida superkritis]]`],
+['g',0,`Titik tripel (titik, tekanan, temperatur), titik leleh normal, dan kesetimbangan di titik E.`,
+`Data diagram`,
+`Titik tripel, T_m normal, kesetimbangan E`,
+`Titik tripel = [[titik C; 1,8 × 10^-6 atm; −97,7 °C]]
+Titik leleh normal = [[−97,6 °C]] (B, pada 1 atm)
+Titik E (64,7 °C; 1 atm) di kurva penguapan → kesetimbangan [[cair dan gas]]`],
+['h',0,`Tentukan entalpi penguapan metanol dari informasi diagram fasa.`,
+`Kurva cair–gas melalui C (1,8 × 10^-6 atm; 175,45 K) dan E (1 atm; 337,85 K) · R = 8,314 J/mol K`,
+`ΔH_vap`,
+`ln(P_E/P_C) = (ΔH_vap/R)(1/T_C − 1/T_E)
+ln(1/1,8 × 10^-6) = 13,228
+1/175,45 − 1/337,85 = 5,6996 × 10^-3 − 2,9599 × 10^-3 = 2,7397 × 10^-3 K^-1
+ΔH_vap = 8,314 × 13,228/2,7397 × 10^-3 = 40 140 J/mol
+[[ΔH_vap ≈ 40,14 kJ/mol]]`]]},
+{no:6,p:23,s:`Tipe kristal padatan, difraksi sinar-X, dan struktur kristal senyawa ion.`,sub:[
+['1',0,`Lengkapi tipe kristal: TiAl (t.l. 1460 °C, padat & lelehan konduktor, mengkilap); SiO_2 (t.l. 1710 °C, isolator, keras); S_8 (t.l. 113 °C, isolator, getas); Na_3AlF_6 (t.l. 1000 °C, padatan isolator, lelehan konduktor, getas).`,
+`Sifat fisik tiap padatan`,
+`Tipe kristal`,
+`TiAl → [[logam]] · SiO_2 → [[kovalen (jaringan)]] · S_8 → [[molekul]] · Na_3AlF_6 → [[ion]]`],
+['2',0,`Difraksi sinar-X kristal logam fcc: λ = 0,4983 nm, orde n = 1 pada θ = 45°, ρ = 8,908 g/cm^3, d = a. Tentukan (a) d, (b) jari-jari atom, (c) massa molar.`,
+`λ = 0,4983 nm · n = 1 · θ = 45° · ρ = 8,908 g/cm^3 · fcc: Z = 4, a√2 = 4r`,
+`d, r, dan M`,
+`(a) Bragg: nλ = 2d sin θ → d = 0,4983/(2 × 0,7071) = [[0,3524 nm]]
+(b) r = a√2/4 = 0,3524 × 0,3536 = [[0,1246 nm]]
+(c) a^3 = (3,524 × 10^-8 cm)^3 = 4,376 × 10^-23 cm^3
+M = ρ a^3 N_A / Z = 8,908 × 4,376 × 10^-23 × 6,022 × 10^23 / 4 = [[58,69 g/mol]] (≈ Ni)`],
+['3',0,`Senyawa ion M_{m}Y_{n}: M^n+ (biru) di 8 sudut dan 6 pusat muka; Y^m- (kuning) 4 buah di dalam sel (rongga tetrahedral). Tentukan jumlah ion, rumus empiris, dan bilangan koordinasi.`,
+`M: 8 sudut + 6 muka · Y: 4 di dalam`,
+`Jumlah ion, rumus, BK`,
+`M^n+ = 8(1/8) + 6(1/2) = [[4]] · Y^m- = [[4]]
+Rumus empiris [[MY]] (struktur seng blende)
+Tiap Y dikelilingi 4 M (tetrahedral) dan sebaliknya → [[BK M = 4, BK Y = 4]]`]]}
+]});
+UAS.push({id:'u2022',th:'2022/2023',info:'UAS KI1101 · 7 Desember 2022 · 6 soal (100 poin)',src:'Solusi resmi',q:[
+{no:1,p:15,s:`Logam litium merupakan salah satu logam penting untuk aplikasi penyimpanan energi. Hadiah Nobel Kimia 2019 diberikan kepada John B. Goodenough atas penemuan LiCoO_2 sebagai katoda baterai litium. (b = 2,178 × 10^-18 J; N_A = 6,023 × 10^23)`,sub:[
+['a',4,`Berdasarkan model atom Bohr, hitung energi ionisasi ketiga Li.`,
+`Li^2+ adalah spesi berelektron tunggal, Z = 3 · E_n = −bZ^2/n^2 · b = 2,178 × 10^-18 J`,
+`EI_3 Li (kJ/mol)`,
+`Li^2+(g) -> Li^3+(g) + e^- ΔH = EI_3
+EI_3 = N_A (E_{∞} − E_1) = N_A × b × Z^2 (1/1^2 − 1/∞^2)
+= 6,023 × 10^23 × 2,178 × 10^-18 J × 3^2 × 10^-3 kJ/J
+[[EI_3 ≈ 11 806 kJ/mol]]`],
+['b',3,`Tuliskan konfigurasi elektron spesi Co dalam LiCoO_2 pada keadaan dasar.`,
+`LiCoO_2: Li = +1, O = −2 → Co = +3 · Co: Z = 27`,
+`Konfigurasi Co^3+`,
+`Co: [Ar] 3d^7 4s^2
+Elektron dilepas dari 4s dulu, lalu 3d:
+[[Co^3+: [Ar] 3d^6]]`],
+['c',3,`Apakah spesi Co dalam LiCoO_2 bersifat paramagnetik? Jelaskan.`,
+`Co^3+: 3d^6 (ion bebas, aturan Hund)`,
+`Sifat magnet`,
+`Pengisian 3d: ↑↓ ↑ ↑ ↑ ↑
+Ada 4 elektron tidak berpasangan → [[paramagnetik]]`],
+['d',2,`Tuliskan empat bilangan kuantum yang mungkin untuk elektron valensi spesi Co dalam LiCoO_2.`,
+`Elektron valensi Co^3+ berada di 3d`,
+`n, l, m_l, m_s`,
+`n = 3, l = 2, m_l ∈ {−2, −1, 0, +1, +2}, m_s = ±½
+Contoh: [[n = 3, l = 2, m_l = 0, m_s = +½]]`],
+['e',3,`Saat diisi ulang, sebagian Co teroksidasi menjadi Co^4+. Antara Co dan Co^4+, mana yang jari-jarinya lebih besar? Jelaskan.`,
+`Co: 27 e · Co^4+: 23 e · jumlah proton sama (27)`,
+`Spesi lebih besar`,
+`Co^4+ kehilangan 4 elektron (termasuk seluruh kulit 4s) sehingga tolakan antarelektron berkurang dan elektron tertarik lebih kuat oleh inti.
+[[Co (atom netral) lebih besar]]`]]},
+{no:2,p:18,s:`Data: X(g) -> X^+(g) + e^- EI_1 = 496 kJ/mol; X^+(g) -> X^2+(g) + e^- EI_2 = 4563 kJ/mol; Cl(g) + e^- -> Cl^-(g) AE = −348 kJ/mol.`,sub:[
+['a',3,`Berdasarkan data EI dan AE, jelaskan apakah XCl_2 dapat terbentuk.`,
+`EI_1 = 496 · EI_2 = 4563 (lonjakan ≈ 9 kali) · AE(Cl) = −348`,
+`XCl_2 terbentuk atau tidak`,
+`Lonjakan besar EI_2 menunjukkan X^+ sudah berkonfigurasi gas mulia (X = logam alkali, Na). Energi pembentukan X^2+ (496 + 4563 kJ) terlalu besar untuk dikompensasi energi kisi dan afinitas elektron.
+[[XCl_2 tidak dapat terbentuk]] — X^2+ terlalu sukar terbentuk.`],
+['b',3,`Gambarkan struktur Lewis untuk reaksi pembentukan senyawa ion X_2O dari atom X dan atom O.`,
+`X: 1 e valensi (X·) · O: 6 e valensi`,
+`Struktur Lewis pembentukan X_2O`,
+`X· + ·Ö· + ·X -> X^+ [:Ö:]^2- X^+ -> X_2O
+Masing-masing X memberikan 1 elektron kepada O sehingga O mencapai oktet (O^2-) dan terbentuk [[2X^+ [:O:]^2-]].`],
+['c',8,`X membentuk garam XBrO_4 (perbromat). (i) Gambarkan struktur Lewis paling benar anion BrO_4^- (Br pusat, 4 O di sekeliling). (ii) Hitung muatan formal masing-masing atom.`,
+`BrO_4^-: e valensi = 7 + 4(6) + 1 = 32 · Br periode 4 (dapat melebihi oktet)`,
+`Struktur Lewis terbaik dan MF`,
+`(i) Struktur dengan muatan formal minimum: [[Br pusat dengan 3 ikatan Br=O dan 1 ikatan Br–O^-]]
+(ii) MF = V − e bebas − ½ e ikatan
+O tunggal: 6 − 6 − 2/2 = [[−1]]
+3 O rangkap: 6 − 4 − 4/2 = [[0]]
+Br: 7 − 0 − 14/2 = [[0]]`],
+['d',4,`Gambarkan seluruh struktur resonansi ion perbromat.`,
+`Satu O bermuatan −1 (ikatan tunggal), tiga O berikatan rangkap`,
+`Struktur resonansi`,
+`O^- dapat berada di salah satu dari 4 posisi O → [[4 struktur resonansi]] yang setara:
+[O=Br(=O)_2–O^-] ⟷ … (O tunggal berpindah ke atas, kanan, bawah, kiri)`]]},
+{no:3,p:16,s:`Garam nikel(II) dalam air membentuk kompleks oktahedral berwarna hijau. Jika ditambahkan en (etilendiamin, H_2N–CH_2–CH_2–NH_2) berlebih, terbentuk kompleks ungu yang juga oktahedral.`,sub:[
+['a',2,`Tuliskan ligan dan atom donor pada kompleks nikel(II) hijau.`,
+`Ni^2+ dalam air → [Ni(H_2O)_6]^2+`,
+`Ligan dan atom donor`,
+`Ligan: [[H_2O]] · atom donor: [[O]]`],
+['b',2,`Tuliskan nama dan rumus kompleks nikel(II) ungu.`,
+`en berlebih menggantikan 6 H_2O (en bidentat → 3 en)`,
+`Nama dan rumus`,
+`Rumus: [[[Ni(en)_3]^2+]]
+Nama: [[ion tris(etilendiamina)nikel(II)]]`],
+['c',4,`Tuliskan simbol kimia pada kerangka struktur kompleks (i) hijau dan (ii) ungu.`,
+`Kerangka oktahedral, Ni di pusat`,
+`Struktur kompleks`,
+`(i) Hijau: Ni di pusat, 6 ligan OH_2 pada keenam titik sudut oktahedron (terikat melalui O).
+(ii) Ungu: Ni di pusat, 3 ligan en masing-masing terikat melalui 2 atom N pada dua posisi cis (membentuk cincin kelat beranggota 5: Ni–N–C–C–N).`],
+['d',2,`Jelaskan kompleks nikel(II) mana yang lebih stabil.`,
+`H_2O monodentat · en bidentat`,
+`Kompleks lebih stabil`,
+`[[Kompleks ungu [Ni(en)_3]^2+]] lebih stabil karena en adalah ligan bidentat yang membentuk cincin kelat (efek kelat → entropi lebih menguntungkan).`],
+['e',3,`Gambarkan isomer yang mungkin pada kompleks ungu.`,
+`[M(AA)_3] oktahedral`,
+`Isomer`,
+`Tiga ligan kelat tersusun seperti baling-baling → dua bentuk yang merupakan bayangan cermin dan tidak dapat diimpitkan.
+[[2 isomer optik (enantiomer Δ dan Λ)]]`],
+['f',3,`Momen magnet μ = √(n(n+2)) BM, n = jumlah elektron tak berpasangan. Hitung momen magnet kompleks ungu.`,
+`Ni^2+: d^8 · oktahedral: t_2g^6 e_g^2`,
+`μ`,
+`e_g: ↑ ↑ → n = 2
+μ = √(2(2 + 2)) = √8
+[[μ ≈ 2,83 BM]]`]]},
+{no:4,p:16,s:`Isooktana, C_8H_{18} (MM = 114 g/mol), adalah komponen utama bensin yang digunakan untuk menentukan angka oktan.`,sub:[
+['a',3,`Tuliskan reaksi setara pembakaran sempurna isooktana lengkap dengan fasanya (produk uap air).`,
+`C_8H_{18} + O_2 -> CO_2 + H_2O`,
+`Persamaan reaksi setara`,
+`C: 8 CO_2 · H: 9 H_2O · O: (16 + 9)/2 = 12,5 O_2 → ×2
+[[2C_8H_{18}(l) + 25O_2(g) -> 16CO_2(g) + 18H_2O(g)]]`],
+['b',4,`Bensin dianggap 100% isooktana (ρ = 0,792 g/mL). Tentukan massa CO_2 (kg) yang dihasilkan 1 tahun jika konsumsi tahunan 4,6 × 10^{10} L.`,
+`V = 4,6 × 10^{10} L · ρ = 0,792 kg/L · M(C_8H_{18}) = 0,114 kg/mol · M(CO_2) = 0,044 kg/mol`,
+`m CO_2`,
+`m C_8H_{18} = 4,6 × 10^{10} L × 0,792 kg/L = 3,64 × 10^{10} kg
+n C_8H_{18} = 3,64 × 10^{10}/0,114 = 3,20 × 10^{11} mol
+n CO_2 = 8 × 3,20 × 10^{11} = 2,56 × 10^{12} mol
+m CO_2 = 2,56 × 10^{12} × 0,044 = [[1,12 × 10^{11} kg]]`],
+['c',3,`Tentukan volume CO_2 (L) dari jawaban (b) pada 0 °C dan 1 atm.`,
+`n CO_2 = 2,56 × 10^{12} mol · STP: 22,4 L/mol`,
+`V CO_2`,
+`V = 2,56 × 10^{12} × 22,4 = [[5,7 × 10^{13} L]]`],
+['d',3,`Tentukan perbandingan laju efusi uap air dan karbon dioksida.`,
+`M(H_2O) = 18 · M(CO_2) = 44`,
+`r(H_2O)/r(CO_2)`,
+`r(H_2O)/r(CO_2) = √(M_{CO2}/M_{H2O}) = √(44/18) = [[1,56]]`],
+['e',3,`Dari kedua gas produk, jelaskan mana yang memiliki nilai a van der Waals lebih besar.`,
+`a = koreksi gaya tarik antarmolekul · H_2O polar, berikatan hidrogen; CO_2 nonpolar`,
+`Gas dengan a lebih besar`,
+`[[H_2O]] — gaya antarmolekulnya lebih kuat (ikatan hidrogen, molekul polar).`]]},
+{no:5,p:20,s:`Senyawa karbonil memiliki ikatan rangkap dua C=O. Aseton (propanon, C_3H_6O): CH_3–C(=O)–CH_3.`,sub:[
+['a',9,`Untuk atom C gugus karbonil pada aseton: (i) orbital hibrida; (ii) jumlah domain elektron; (iii) bentuk geometri; (iv) apakah aseton polar? Jelaskan.`,
+`C karbonil: terikat CH_3, CH_3, dan =O · tanpa PEB`,
+`Hibridisasi, domain, geometri, kepolaran`,
+`(i) 3 domain σ → [[sp^2]]
+(ii) [[3 domain elektron]]
+(iii) [[segitiga datar (trigonal planar)]]
+(iv) Dipol C=O tidak diimbangi dipol lain → resultan momen dipol ≠ 0 → [[polar]]`],
+['b',4,`Spesi isoelektronik dengan CO adalah NO^+. Gambarkan diagram orbital molekul NO^+.`,
+`NO^+: 5 + 6 − 1 = 10 e valensi`,
+`Diagram OM NO^+`,
+`Urutan (dari bawah): σ2s ↑↓ · σ*2s ↑↓ · π2p ↑↓ ↑↓ · σ2p ↑↓ · π*2p (kosong) · σ*2p (kosong)
+Orbital atom O digambar lebih rendah dari N (lebih elektronegatif).
+[[KK(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2]] → OI = (8 − 2)/2 = 3; diamagnetik`],
+['c',4,`Diagram fasa aseton: A (−94,7 °C; 2,3 × 10^-5 atm), B (−94,9 °C; 1 atm), C (56 °C; 1 atm), D (235 °C; 46,3 atm); daerah I kiri, II tengah, III kanan bawah, IV di atas titik D. Isilah titik-titik berikut.`,
+`A = pertemuan tiga kurva · B pada 1 atm di garis leleh · C pada 1 atm di kurva uap · D = ujung kurva uap`,
+`Identitas titik dan wujud`,
+`Titik A: [[titik tripel]]
+Titik B: [[titik leleh/beku normal]]
+Titik didih normal: [[56 °C]]
+Titik kritis: [[235 °C dan 46,3 atm]]
+Daerah I: [[padat]]
+275 °C dan 60 atm (di atas titik kritis): [[fluida superkritis]]
+Pada 10^-5 atm (< P tripel) bila T dinaikkan: [[menyublim]]`],
+['d',3,`Di antara 2-butanon, asam butanoat, dan butanal, mana yang titik didihnya paling tinggi? Jelaskan.`,
+`2-butanon dan butanal: dipol–dipol · asam butanoat: gugus –COOH`,
+`Titik didih tertinggi`,
+`[[Asam butanoat]] — gugus –COOH membentuk ikatan hidrogen (bahkan dimer), gaya antarmolekul paling kuat.`]]},
+{no:6,p:15,s:`Struktur kristal senyawa ion: bola abu-abu = kation A^x+, bola hitam = anion B^y-. (a) kation di 8 sudut, anion di 12 tengah rusuk; (b) tipe CsCl: kation di sudut, anion di pusat badan; (c) tipe NaCl (fcc + rongga oktahedral).`,sub:[
+['a',3,`Tentukan rumus empiris padatan dengan struktur (a).`,
+`A^x+: 8 sudut · B^y-: 12 tengah rusuk`,
+`Rumus empiris`,
+`A = 8 × 1/8 = 1 · B = 12 × 1/4 = 3
+[[AB_3]]`],
+['b',5,`Struktur (b): (i) jika r kation = 0,174 nm dan r anion = 0,181 nm, hitung panjang sel satuan; (ii) tuliskan bilangan koordinasi anion.`,
+`Tipe CsCl: kation dan anion bersentuhan di diagonal ruang · r^+ = 0,174 nm · r^- = 0,181 nm`,
+`a dan BK anion`,
+`(i) Diagonal ruang: a√3 = 2(r^+ + r^-)
+a = 2(0,174 + 0,181)/√3 = 0,710/1,732 = [[0,410 nm]]
+(ii) Anion di pusat badan dikelilingi 8 kation di sudut → [[BK = 8]]`],
+['c',4,`Perak halida AgX mengkristal dengan struktur (c). ρ = 6,5 g/cm^3, panjang sel satuan 0,577 nm. Tentukan identitas X.`,
+`Struktur NaCl: 4 AgX per sel · a = 0,577 nm = 5,77 × 10^-8 cm · M(Ag) = 108 · N_A = 6,02 × 10^23`,
+`Unsur X`,
+`ρ = n × M / (N_A × a^3)
+6,5 = 4(108 + M_X)/(6,02 × 10^23 × (5,77 × 10^-8)^3)
+a^3 = 1,921 × 10^-22 cm^3 → N_A a^3 = 115,6
+4(108 + M_X) = 6,5 × 115,6 = 751,6 → M_X = 79,9 g/mol
+[[X = Br (AgBr)]]`],
+['d',3,`Fasa AgX manakah yang konduktivitas listriknya lebih tinggi, padatan atau lelehan? Jelaskan.`,
+`Senyawa ionik`,
+`Fasa dengan konduktivitas lebih tinggi`,
+`[[Lelehan]] — ion-ion bebas bergerak, sedangkan dalam padatan ion terikat di kisi.`]]}
+]});
+UAS.push({id:'u2023',th:'2023/2024',info:'UAS KI1101 · 5 soal (100 poin)',src:'Solusi resmi',q:[
+{no:1,p:24,s:`Salah satu cara menghasilkan metanol: CO(g) + 2H_2(g) -> CH_3OH(g) ΔH° = x kJ. (R = 0,082 L atm mol^-1 K^-1 = 8,31 J mol^-1 K^-1)`,sub:[
+['a',3,`Jika ΔH°_f CO(g) = −110,5 kJ/mol dan CH_3OH(g) = −201,2 kJ/mol, tentukan ΔH° reaksi (kJ).`,
+`ΔH°_f CO = −110,5 · ΔH°_f CH_3OH = −201,2 · ΔH°_f H_2 = 0 (unsur)`,
+`ΔH°_reaksi`,
+`ΔH° = ΣΔH°_f produk − ΣΔH°_f reaktan
+= −201,2 − (−110,5) − 2(0)
+[[ΔH° = −90,7 kJ]]`],
+['b',3,`1 mol CO direaksikan dengan 1 mol H_2 pada 1 atm dan 25 °C. Hitung kerja (w) reaksi (L atm).`,
+`n CO = 1 mol · n H_2 = 1 mol · P = 1 atm · T = 298 K`,
+`w`,
+`Pereaksi pembatas H_2 (perlu 2 mol per mol CO):
+M: CO 1 · H_2 1 · CH_3OH 0
+R: −0,5 · −1 · +0,5
+S: CO 0,5 · H_2 0 · CH_3OH 0,5
+Δn_gas = (0,5 + 0,5) − (1 + 1) = −1 mol
+w = −PΔV = −Δn RT = −(−1)(0,082)(298)
+[[w = +24,44 L atm]] (kerja dilakukan lingkungan pada sistem)`],
+['c',3,`Jika metanol yang dihasilkan berwujud cair, apakah kalor yang dilepaskan makin kecil, makin besar, atau tidak berubah? Jelaskan.`,
+`CH_3OH(g) -> CH_3OH(l) adalah pengembunan (eksoterm)`,
+`Perubahan kalor`,
+`ΔH reaksi = ΔH(gas) + ΔH pengembunan (negatif) → ΔH makin negatif.
+[[Kalor yang dilepaskan makin besar]]`],
+['d',3,`Tentukan kenaikan suhu 1 kg air (°C) jika dipanaskan dengan kalor dari reaksi 1 mol CO dan 1 mol H_2 pada keadaan standar. (s_air = 4,18 J g^-1 °C^-1)`,
+`Yang bereaksi 0,5 mol (H_2 pembatas) · ΔH° = −90,7 kJ per mol reaksi · m air = 1000 g`,
+`ΔT`,
+`q = −½ ΔH° = −½(−90,7) = 45,35 kJ
+q = m s ΔT → 45,35 × 10^3 = 10^3 × 4,18 × ΔT
+[[ΔT = 10,85 °C]]`],
+['e',3,`Jika ketiga gas diasumsikan ideal, apakah metanol memiliki energi kinetik rata-rata paling besar pada 100 °C? Jelaskan.`,
+`E_k rata-rata = (3/2)kT`,
+`Perbandingan E_k`,
+`[[Tidak]] — energi kinetik rata-rata hanya bergantung pada suhu (E_k ∝ T), jadi pada suhu yang sama ketiga gas memiliki E_k rata-rata yang sama.`],
+['f',4,`Wadah berisi CO dan CH_3OH masing-masing 1 M. Akibat efusi, [CO] turun menjadi 0,9 M dalam 1 jam. Berapa lama (jam) agar [CH_3OH] menjadi 0,9 M?`,
+`Jumlah yang berefusi sama (0,1 M) · t_{CO} = 1 jam · M(CO) = 28 · M(CH_3OH) = 32`,
+`t CH_3OH`,
+`Laju ∝ 1/√M, waktu untuk jumlah sama ∝ √M:
+t_{CH3OH}/t_{CO} = √(M_{CH3OH}/M_{CO}) = √(32/28) = 1,069
+[[t ≈ 1,07 jam]]`],
+['g',4,`Tabung A (3 L) berisi 1 mol CO dihubungkan dengan tabung B (2 L) berisi 1 mol H_2. Saat keran dibuka terjadi reaksi sempurna. Tentukan tekanan parsial tiap gas pada 25 °C (abaikan volume pipa).`,
+`V_total = 5 L · T = 298 K · sisa: 0,5 mol CO + 0,5 mol CH_3OH`,
+`P parsial tiap gas`,
+`P_total = n_total RT / V = (0,5 + 0,5)(0,082)(298)/5 = 4,89 atm
+P_{CO} = (0,5/1) × 4,89 = [[2,445 atm]]
+P_{CH3OH} = (0,5/1) × 4,89 = [[2,445 atm]]
+P_{H2} = [[0]] (habis bereaksi)`]]},
+{no:2,p:24,s:`Dalam keadaan dasar, karbon memiliki konfigurasi elektron 1s^2 2s^2 2p^2. Salah satu senyawa karbon adalah CO.`,sub:[
+['a',4,`Tuliskan 2 set bilangan kuantum yang mungkin untuk elektron terluar atom karbon dalam keadaan dasar.`,
+`Elektron terluar di n = 2 (2s dan 2p)`,
+`Dua set (n, l, m_l, m_s)`,
+`Pilihan yang benar (pilih dua):
+(2, 1, +1, ±½) · (2, 1, 0, ±½) · (2, 1, −1, ±½) · (2, 0, 0, ±½)
+Contoh: [[(2, 1, +1, +½) dan (2, 1, 0, +½)]]`],
+['b',3,`EI_1–EI_6 karbon: 1086, 2352, 4619, 6221, 37 820, dan 47 260 kJ/mol. Jelaskan mengapa EI_4 dan EI_5 berbeda sangat signifikan.`,
+`C: 1s^2 2s^2 2p^2 · setelah 4 ionisasi: C^4+`,
+`Alasan lonjakan EI_5`,
+`Setelah melepas 4 elektron valensi, C^4+ memiliki konfigurasi 1s^2 (seperti gas mulia He) yang sangat stabil. Elektron ke-5 diambil dari kulit dalam n = 1 yang dekat dengan inti → [[EI_5 melonjak]].`],
+['c',4,`Spektrum emisi C^5+ untuk transisi menuju n = 2: garis A adalah garis kedua dari sisi panjang gelombang terbesar. Tentukan panjang gelombang garis A (nm). (b = 2,18 × 10^-18 J; h = 6,63 × 10^-34 J s; c = 3 × 10^8 m/s)`,
+`C^5+: Z = 6 (satu elektron) · garis λ terpanjang = 3 → 2, garis A = 4 → 2`,
+`λ garis A`,
+`ΔE = bZ^2 (1/2^2 − 1/4^2) = 2,18 × 10^-18 × 36 × 0,1875 = 1,4715 × 10^-17 J
+λ = hc/ΔE = (6,63 × 10^-34 × 3 × 10^8)/1,4715 × 10^-17 = 1,35 × 10^-8 m
+[[λ = 13,5 nm]]`],
+['d',4,`Di antara CO, CO^+, dan CO^-, mana yang ikatannya terpendek? Jelaskan dengan orde ikatan.`,
+`CO: 10 e valensi · CO^+: 9 · CO^-: 11 · urutan OM CO: σ2s, σ*2s, π2p, σ2p, π*2p`,
+`Ikatan terpendek`,
+`OI CO = (8 − 2)/2 = 3
+OI CO^+ = (7 − 2)/2 = 2,5 (elektron dilepas dari σ2p)
+OI CO^- = (8 − 3)/2 = 2,5 (elektron masuk π*2p)
+[[CO]] — orde ikatan terbesar → ikatan terkuat dan terpendek.`],
+['e',3,`Apakah molekul CO dapat ditarik oleh magnet? Jelaskan.`,
+`CO: KK(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2`,
+`Sifat magnet`,
+`[[Tidak]] — semua elektron berpasangan (diamagnetik).`],
+['f',3,`Jelaskan mengapa energi orbital 2s atom O lebih rendah daripada atom C (kaitkan dengan muatan inti).`,
+`Z(O) = 8 > Z(C) = 6`,
+`Alasan`,
+`Muatan inti (efektif) O lebih besar → gaya tarik inti terhadap elektron 2s lebih kuat → elektron lebih stabil → [[energi orbital 2s O lebih rendah]].`],
+['g',3,`Orbital σ_{2pz} terbentuk dari interferensi konstruktif dua orbital 2p_z dengan kerapatan elektron di sepanjang sumbu ikatan. Sketsakan bentuknya lengkap dengan tanda fasa.`,
+`Overlap ujung-ke-ujung (head-on) dua lobus 2p_z yang sefasa`,
+`Sketsa σ_{2pz}`,
+`Bentuk: lobus besar di antara kedua inti (fasa +) dengan dua lobus kecil di luar masing-masing inti (fasa −), simetris terhadap sumbu ikatan z:
+<pre class="ascii">  (−)  C  ( + + + )  O  (−)</pre>
+Tanda fasa wajib (tanpa tanda dikurangi 1 poin).`]]},
+{no:3,p:24,s:`Asam nitrat, HNO_3, bersifat sangat korosif. Senyawa ini terionisasi menjadi ion nitrat, NO_3^-, dan membentuk garam dengan ion logam.`,sub:[
+['a',4,`Gambarkan struktur Lewis HNO_3 yang paling stabil, lengkap dengan PEB.`,
+`e valensi = 1 + 5 + 18 = 24 · N pusat terikat ke 3 O; H terikat ke salah satu O`,
+`Struktur Lewis HNO_3`,
+`[[H–Ö–N(=Ö)–Ö:^-]] dengan N^+:
+• O–H: 2 PEB · O rangkap: 2 PEB · O tunggal: 3 PEB · N: tanpa PEB`],
+['b',4,`Tuliskan muatan formal tiap atom pada struktur tersebut.`,
+`MF = V − e bebas − ½ e ikatan`,
+`MF tiap atom`,
+`H: 1 − 0 − 1 = [[0]]
+O (OH): 6 − 4 − 2 = [[0]]
+N: 5 − 0 − 4 = [[+1]]
+O (=O): 6 − 4 − 2 = [[0]]
+O (–O): 6 − 6 − 1 = [[−1]]`],
+['c',4,`Tentukan hibridisasi atom N dan O pada HNO_3.`,
+`N: 3 domain · O rangkap: 3 domain (1 ikatan + 2 PEB) · O–H: 4 domain`,
+`Hibridisasi`,
+`N: [[sp^2]]
+O: [[sp^2]] (O rangkap) dan [[sp^3]] (O–H dan O tunggal)`],
+['d',4,`Tuliskan jumlah ikatan sigma dan pi pada struktur Lewis (a).`,
+`Ikatan: O–H, N–O(H), N=O, N–O^-`,
+`Σσ dan Σπ`,
+`σ: O–H + N–OH + N=O + N–O = [[4 σ]]
+π: N=O = [[1 π]]`],
+['e',4,`Gambarkan pasangan struktur resonansi yang mungkin untuk ion NO_3^-.`,
+`NO_3^-: 24 e valensi, N pusat, 1 ikatan N=O dan 2 N–O^-`,
+`Struktur resonansi`,
+`Ikatan rangkap N=O dapat berada pada salah satu dari tiga O → [[3 struktur resonansi setara]] (pilih dua untuk dijawab), masing-masing N^+ dengan dua O^-.`],
+['f',4,`Ion nitrat membentuk senyawa ionik dengan K^+ dan Ca^2+. (i) Tuliskan rumus kimia kedua senyawa. (ii) Senyawa mana yang ikatan ioniknya lebih kuat berdasarkan energi kisinya?`,
+`Muatan: K^+ (1+), Ca^2+ (2+) · NO_3^- (1−)`,
+`Rumus dan energi kisi`,
+`(i) [[KNO_3]] dan [[Ca(NO_3)_2]]
+(ii) Energi kisi ∝ q^+ q^-/r: Ca^2+ bermuatan lebih besar dan lebih kecil dari K^+ → [[Ca(NO_3)_2]]`]]},
+{no:4,p:18,s:`Struktur dimetil eter (CH_3OCH_3), etanol (CH_3CH_2OH), aseton (CH_3COCH_3), dan metana (CH_4). Diagram fasa metana: titik tripel (90,6 K; 0,092 atm); titik leleh normal 90,7 K; titik didih normal 109,1 K; titik kritis (190,7 K; 45,7 atm).`,sub:[
+['a',4,`Lengkapi tabel interaksi antarmolekul dominan setiap molekul.`,
+`Kepolaran dan keberadaan O–H`,
+`Interaksi dominan`,
+`Dimetil eter: [[dipol–dipol]]
+Etanol: [[ikatan hidrogen]]
+Aseton: [[dipol–dipol]]
+Metana: [[gaya London (dispersi)]]`],
+['b',2,`Tentukan senyawa dengan tekanan uap tertinggi pada suhu ruang.`,
+`Gaya antarmolekul terlemah → paling mudah menguap`,
+`Tekanan uap tertinggi`,
+`[[Metana]]`],
+['c',2,`Tentukan senyawa dengan kelarutan terendah dalam air pada suhu ruang.`,
+`Air polar · "like dissolves like"`,
+`Kelarutan terendah`,
+`Metana nonpolar dan tidak dapat berikatan hidrogen dengan air → [[metana]]`],
+['d',3,`Lengkapi tabel tekanan (atm) dan suhu (K) titik tripel, titik kritis, dan titik didih normal metana.`,
+`Diagram fasa metana`,
+`P dan T`,
+`Titik tripel: [[0,092 atm; 90,6 K]]
+Titik kritis: [[45,7 atm; 190,7 K]]
+Titik didih normal: [[1,00 atm; 109,1 K]]`],
+['e',3,`Jelaskan perubahan fasa metana bila suhu dinaikkan dari 80 K hingga 120 K pada tekanan tetap 0,5 atm.`,
+`0,5 atm > P tripel (0,092 atm) dan < 1 atm`,
+`Urutan perubahan fasa`,
+`Garis mendatar 0,5 atm memotong garis leleh lalu kurva penguapan:
+[[padat → cair → gas]] (meleleh lalu menguap)`],
+['f',4,`Tekanan uap metana pada 100,0 K dan 109,1 K berturut-turut 0,7 atm dan 1,0 atm. Tentukan entalpi penguapan metana (kJ/mol).`,
+`P_1 = 0,7 atm, T_1 = 100,0 K · P_2 = 1,0 atm, T_2 = 109,1 K · R = 8,314 J/mol K`,
+`ΔH_v`,
+`ln(P_1/P_2) = (ΔH_v/R)(1/T_2 − 1/T_1)
+ln(0,7) = −0,3567
+1/109,1 − 1/100,0 = −8,341 × 10^-4 K^-1
+ΔH_v = (−0,3567 × 8,314)/(−8,341 × 10^-4) = 3555 J/mol
+[[ΔH_v ≈ 3,56 kJ/mol]] (kunci resmi: 3,62 kJ/mol karena pembulatan ln 0,7 ≈ −0,36)`]]},
+{no:5,p:10,s:`Neodimium (Nd) dan belerang (S) membentuk padatan kristalin tetragonal. Atom S di 8 sudut dan 6 bidang muka; atom Nd di 4 muka sisi sel satuan. a = b = 4,02 Å, c = 8,03 Å, α = β = γ = 90° (1 Å = 10^-8 cm). (A_r Nd = 144,24; S = 32,06)`,sub:[
+['a',2,`Tentukan jumlah atom Nd dan S dalam satu sel satuan.`,
+`Nd: 4 di muka · S: 8 sudut + 6 muka`,
+`Jumlah atom`,
+`Nd = 4 × ½ = [[2]]
+S = 8 × ⅛ + 6 × ½ = [[4]]`],
+['b',2,`Tentukan rumus empiris senyawa.`,
+`Nd : S = 2 : 4`,
+`Rumus empiris`,
+`[[NdS_2]]`],
+['c',2,`Jika atom S pada bidang (ab) saling bersentuhan sepanjang diagonal bidang, tentukan jari-jari atom S (Å).`,
+`Bidang ab: persegi a = 4,02 Å, S di sudut dan pusat muka · diagonal = 4r`,
+`r_S`,
+`a√2 = 4r_S → r_S = (4,02 × √2)/4
+[[r_S = 1,42 Å]]`],
+['d',4,`Hitung kerapatan senyawa (g/cm^3) berdasarkan jawaban (a).`,
+`2 Nd + 4 S per sel · V = a × b × c · N_A = 6,02 × 10^23`,
+`ρ`,
+`m = (2 × 144,24 + 4 × 32,06)/6,02 × 10^23 = 416,72/6,02 × 10^23 = 6,92 × 10^-22 g
+V = 4,02 × 4,02 × 8,03 = 129,8 Å^3 = 1,298 × 10^-22 cm^3
+ρ = 6,92 × 10^-22 / 1,298 × 10^-22
+[[ρ ≈ 5,33 g/cm^3]] (kunci resmi 5,36 karena V dibulatkan menjadi 1,29 × 10^-22 cm^3)`]]}
+]});
+UAS.push({id:'u2024',th:'2024/2025',info:'UAS KI1101 · 6 soal (100 poin)',src:'Solusi resmi',q:[
+{no:1,p:18,s:`Tembaga(II) sulfida (CuS) adalah senyawa ionik yang digunakan dalam elektrokimia, sebagai elektroda baterai dan komponen utama sensor gas.`,sub:[
+['a',3,`Tuliskan konfigurasi elektron keadaan dasar Cu, Cu^+, dan Cu^2+.`,
+`Cu: Z = 29 · subkulit 3d penuh lebih stabil`,
+`Konfigurasi elektron`,
+`Cu = 1s^2 2s^2 2p^6 3s^2 3p^6 4s^1 3d^{10} = [[[Ar] 4s^1 3d^{10}]]
+Cu^+ = [[[Ar] 3d^{10}]] (elektron 4s dilepas)
+Cu^2+ = [[[Ar] 3d^9]]`],
+['b',3,`Bandingkan energi ionisasi pertama dan kedua Cu; mana yang lebih besar? Jelaskan.`,
+`EI_1: Cu -> Cu^+ · EI_2: Cu^+ -> Cu^2+`,
+`EI lebih besar`,
+`[[EI_2 > EI_1]] — muatan inti tetap, tetapi elektron dilepas dari ion yang sudah bermuatan positif (dan dari subkulit 3d^{10} yang penuh) sehingga butuh energi lebih besar. Energi ionisasi selalu meningkat.`],
+['c',2,`Ion Cu^2+ memiliki elektron di orbital 3d_{xy} dan 3d_{x²−y²}. Gambarkan bentuk orbital tersebut pada sumbu xyz.`,
+`Keduanya orbital d empat cuping di bidang xy`,
+`Bentuk orbital`,
+`3d_{xy}: empat cuping di bidang xy, terletak [[di antara sumbu x dan y]] (pada sudut 45°).
+3d_{x²−y²}: empat cuping di bidang xy, terletak [[tepat pada sumbu x dan sumbu y]].`],
+['d',4,`Tuliskan empat bilangan kuantum yang mungkin untuk elektron terluar ion S^2- pada keadaan dasar.`,
+`S^2-: [Ne] 3s^2 3p^6 (18 e) · elektron terluar di n = 3`,
+`n, l, m_l, m_s`,
+`3p: [[n = 3, l = 1, m_l = −1/0/+1, m_s = +½ atau −½]]
+atau 3s: n = 3, l = 0, m_l = 0, m_s = ±½`],
+['e',3,`K^+, Cl^-, dan S^2- isoelektronik. Urutkan ukuran jari-jarinya dari terbesar.`,
+`Ketiganya 18 elektron · Z: S = 16, Cl = 17, K = 19`,
+`Urutan jari-jari`,
+`Elektron sama; makin kecil muatan inti, makin lemah tarikannya → makin besar.
+[[S^2- > Cl^- > K^+]]`],
+['f',3,`Bandingkan energi kisi CuS dan Cu_2S; mana yang lebih besar? Jelaskan.`,
+`CuS: Cu^2+ dan S^2- · Cu_2S: Cu^+ dan S^2-`,
+`Energi kisi lebih besar`,
+`Energi kisi ∝ q^+q^-/r. Muatan Cu^2+ > Cu^+ dan jari-jarinya lebih kecil → tarikan dengan S^2- lebih kuat.
+[[Energi kisi CuS > Cu_2S]]`]]},
+{no:2,p:15,s:`Tiokarbamid (tiourea, SC(NH_2)_2) adalah bahan aktif dalam hidrometalurgi emas dan perak. Tiokarbamid memiliki tiga struktur resonansi. Kerangka: C pusat terikat S, dan dua N; tiap N mengikat 2 H.`,sub:[
+['a',3,`Gambarkan tiga struktur resonansi tiokarbamid.`,
+`e valensi = 6 + 4 + 2(5) + 4(1) = 24`,
+`Tiga struktur resonansi`,
+`I: [[S=C(NH_2)_2]] — ikatan rangkap C=S, semua MF = 0
+II: [[^-S–C(=N^+H_2)–NH_2]] — rangkap pindah ke C=N kanan
+III: [[^-S–C(NH_2)=N^+H_2]] — rangkap pada C=N kiri`],
+['b',3,`Struktur mana yang paling stabil? Jelaskan dengan konsep muatan formal.`,
+`MF struktur I semuanya 0 · II dan III memiliki S^- dan N^+`,
+`Struktur paling stabil`,
+`[[Struktur I]] — tiokarbamid molekul netral, dan struktur dengan semua muatan formal nol paling stabil.`],
+['c',3,`Berdasarkan jawaban (b), hitung jumlah ikatan σ dan π.`,
+`Struktur I: C=S, 2 C–N, 4 N–H`,
+`Σσ dan Σπ`,
+`σ: C=S (1) + C–N (2) + N–H (4) = [[7]]
+π: C=S = [[1]]`],
+['d',3,`Ikatan CN pada tiokarbamid panjangnya 133 pm, sedangkan ikatan tunggal CN rata-rata 147 pm. Mengapa lebih pendek?`,
+`d(C–N) = 133 pm < 147 pm (tunggal)`,
+`Alasan`,
+`Karena [[resonansi]]: pada struktur II dan III ikatan C–N berupa ikatan rangkap, sehingga ikatan C–N sebenarnya berada di antara ikatan tunggal dan rangkap (orde > 1) → lebih pendek.`],
+['e',3,`Apakah tiokarbamid polar atau nonpolar? Jelaskan.`,
+`Geometri planar tak simetris (C=S vs NH_2)`,
+`Kepolaran`,
+`[[Polar]] — geometri tidak simetris sehingga momen dipol bersih ≠ 0.`]]},
+{no:3,p:20,s:`Propanon (aseton) adalah pelarut organik industri. Pada strukturnya: C nomor 1 = C karbonil (C=O), C nomor 2 = gugus CH_3. Sudut α = O=C–CH_3, sudut β = H–C–H pada C nomor 2.`,sub:[
+['a',4,`Tentukan orbital pada atom C nomor 1 yang membentuk ikatan σ dan ikatan π dengan atom O.`,
+`C1: 3 domain (2 CH_3 + O) → sp^2`,
+`Orbital pembentuk σ dan π`,
+`Ikatan σ: [[orbital hibrida sp^2]] C
+Ikatan π: [[orbital p yang tidak terhibridisasi]] (p_x, p_y, atau p_z)`],
+['b',3,`Tentukan geometri pada atom C nomor 2.`,
+`C2: 4 domain ikatan (3 H + C1), tanpa PEB`,
+`Geometri C2`,
+`[[Tetrahedral]]`],
+['c',4,`Perkirakan besar sudut ikatan α dan β.`,
+`C1: trigonal planar · C2: tetrahedral`,
+`Sudut α dan β`,
+`α ≈ [[120°]] · β ≈ [[109,5°]]`],
+['d',5,`Pembakaran tidak sempurna aseton menghasilkan CO. Gambarkan diagram orbital molekul CO.`,
+`C: 2s^2 2p^2 · O: 2s^2 2p^4 (orbital O lebih rendah) · 10 e valensi`,
+`Diagram OM CO`,
+`Dari bawah: σ2s ↑↓ · σ*2s ↑↓ · π2p_x ↑↓, π2p_y ↑↓ · σ2p_z ↑↓ · π*2p_x, π*2p_y (kosong) · σ*2p_z (kosong)
+[[KK(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2]]`],
+['e',4,`Tentukan orde ikatan dan sifat kemagnetan CO.`,
+`8 e ikatan, 2 e antiikatan (valensi)`,
+`OI dan sifat magnet`,
+`OI = (8 − 2)/2 = [[3]]
+Semua elektron berpasangan → [[diamagnetik]]`]]},
+{no:4,p:22,s:`Zat-zat: etilen glikol (HO–CH_2–CH_2–OH), etanol (CH_3–CH_2–OH), kloroform (CHCl_3).`,sub:[
+['a',3,`Tentukan gaya antarmolekul dominan pada masing-masing zat (dipol–dipol, ikatan hidrogen, ion–dipol, London).`,
+`Gugus –OH → ikatan H · CHCl_3 polar tanpa O–H`,
+`Gaya dominan`,
+`Etilen glikol: [[ikatan hidrogen]] · Etanol: [[ikatan hidrogen]] · Kloroform: [[dipol–dipol]]`],
+['b',3,`Manakah yang viskositasnya paling tinggi? Jelaskan.`,
+`Etilen glikol memiliki 2 gugus –OH`,
+`Viskositas tertinggi`,
+`[[Etilen glikol]] — dua gugus hidroksil membentuk jaringan ikatan hidrogen kuat dan meluas, gaya tarik antarmolekul terbesar.`],
+['c',3,`Tabung 1 berisi etilen glikol dan tabung 2 berisi etanol (jumlah dan suhu sama). Mana yang tekanan uapnya lebih tinggi? Jelaskan.`,
+`Etanol: 1 OH · etilen glikol: 2 OH`,
+`Tekanan uap lebih tinggi`,
+`[[Etanol]] — ikatan hidrogennya lebih lemah sehingga lebih mudah menguap.`],
+['d',3,`Tentukan kalor penguapan kloroform (kJ/mol), jika pada 3 atm kloroform mendidih pada 100 °C dan pada 1 atm mendidih pada 61 °C.`,
+`P_1 = 1 atm, T_1 = 334 K · P_2 = 3 atm, T_2 = 373 K · R = 8,314 J/mol K`,
+`ΔH_vap`,
+`ln(P_2/P_1) = (ΔH_vap/R)(1/T_1 − 1/T_2)
+ln 3 = 1,0986
+1/334 − 1/373 = 3,130 × 10^-4 K^-1
+ΔH_vap = 8,314 × 1,0986/3,130 × 10^-4 = 29 180 J/mol
+[[ΔH_vap ≈ 29,2 kJ/mol]]`],
+['e',5,`Gambarkan diagram fasa air (lengkap dengan fasa) jika: titik didih 1 atm = 100 °C; titik sublimasi 0,001 atm = −20 °C; titik tripel 0,006 atm dan 0,01 °C; titik beku 1 atm = 0 °C; titik kritis 217,75 atm dan 373,9 °C.`,
+`Data lima titik di atas`,
+`Sketsa diagram fasa air`,
+`• Kurva sublimasi: dari (−20 °C; 0,001 atm) naik ke titik tripel (0,01 °C; 0,006 atm).
+• Garis leleh: dari titik tripel naik ke (0 °C; 1 atm) — <b>miring ke kiri</b> (khas air, karena es kurang rapat daripada air).
+• Kurva penguapan: dari titik tripel melewati (100 °C; 1 atm) hingga titik kritis (373,9 °C; 217,75 atm).
+• Daerah: [[padat (kiri), cair (atas-tengah), gas (bawah-kanan)]].`],
+['f',3,`Perubahan apa yang diamati ketika air pada −20 °C dan 0,2 atm dinaikkan suhunya perlahan?`,
+`0,2 atm > P tripel (0,006 atm)`,
+`Urutan perubahan`,
+`[[Padat → cair → gas]] (meleleh lalu menguap)`],
+['g',2,`Fasa apa saja yang ditemukan pada 1 atm dan 100 °C?`,
+`(100 °C; 1 atm) terletak di kurva penguapan`,
+`Fasa`,
+`[[Cair dan gas]] (setimbang — titik didih normal)`]]},
+{no:5,p:14,s:`Kapur tohor (CaO) bereaksi eksoterm dengan air dan dipakai sebagai bahan perekat konstruksi. Kristal CaO berstruktur kubus: O^2- di 8 sudut dan 6 pusat muka; Ca^2+ di 12 tengah rusuk dan 1 pusat badan.`,sub:[
+['a',3,`Tentukan jumlah ion Ca^2+ dan O^2- dalam 1 unit sel.`,
+`Ca^2+: 12 rusuk + 1 pusat · O^2-: 8 sudut + 6 muka`,
+`Jumlah ion`,
+`Ca^2+ = 12 × ¼ + 1 = [[4]]
+O^2- = 6 × ½ + 8 × ⅛ = [[4]]`],
+['b',2,`Pilih geometri yang dibentuk ion-ion terdekat di sekitar Ca^2+: segitiga planar, segiempat planar, tetrahedral, oktahedral.`,
+`Struktur tipe NaCl · BK = 6`,
+`Geometri koordinasi`,
+`[[Oktahedral]]`],
+['c',5,`Jika ρ = 3,41 g/cm^3, tentukan panjang rusuk sel satuan (pm).`,
+`4 CaO per sel · M Ca = 40,08 · O = 16 · N_A = 6,023 × 10^23`,
+`a`,
+`m = 4(40,08 + 16)/6,023 × 10^23 = 3,724 × 10^-22 g
+V = m/ρ = 3,724 × 10^-22/3,41 = 1,092 × 10^-22 cm^3
+a = ∛V = 4,78 × 10^-8 cm
+[[a = 478 pm]]`],
+['d',4,`Jika Ca^2+ dan O^2- bersinggungan, hitung jari-jari Ca^2+ (r O^2- = 140 pm).`,
+`a = 478 pm · sepanjang rusuk: O–Ca–O`,
+`r Ca^2+`,
+`a = 2r_{Ca2+} + 2r_{O2-}
+478 = 2r_{Ca2+} + 2(140)
+[[r Ca^2+ = 99 pm]]`]]},
+{no:6,p:11,s:`Ion Co^3+ membentuk kompleks oktahedral [CoF_6]^3- yang bersifat paramagnetik dan berwarna.`,sub:[
+['a',3,`Lengkapi diagram pengisian elektron pada orbital 3d dan pemisahannya sesuai sifat [CoF_6]^3-.`,
+`Co^3+: d^6 · F^- ligan medan lemah · paramagnetik → spin tinggi`,
+`Diagram pembelahan`,
+`3d (ion bebas): ↑↓ ↑ ↑ ↑ ↑
+e_g (d_{x²−y²}, d_{z²}): ↑ ↑
+t_2g (d_{xy}, d_{xz}, d_{yz}): ↑↓ ↑ ↑
+[[t_2g^4 e_g^2 — 4 elektron tak berpasangan]]`],
+['b',3,`Hitung momen magnet μ = √(n(n+2)) BM.`,
+`n = 4`,
+`μ`,
+`μ = √(4 × 6) = √24
+[[μ ≈ 4,9 BM]]`],
+['c',5,`[CoF_6]^3- menyerap sinar dengan panjang gelombang lebih besar daripada [Co(NH_3)_6]^3+. Ligan mana yang lebih kuat? Jelaskan.`,
+`λ serapan [CoF_6]^3- > λ [Co(NH_3)_6]^3+ · E = hc/λ = Δ_o`,
+`Ligan lebih kuat`,
+`[Co(NH_3)_6]^3+ menyerap λ lebih kecil → energi lebih besar → Δ_o lebih besar.
+[[NH_3 adalah ligan yang lebih kuat]]`]]}
+]});
+UAS.push({id:'u2025a',th:'2025/2026 · Sesi 1',info:'UAS KI1101 · 15 Desember 2025 · Sesi Pagi · 6 soal (100 poin)',src:'Soal + pembahasan',note:'Kunci resmi tidak tersedia; pembahasan disusun lengkap dan dicek silang dengan lembar jawaban "UAS Kimia 2526 Sesi 1".',q:[
+{no:1,p:19,s:`Spektrum emisi spesi berelektron tunggal (mirip atom hidrogen) fase gas. Semua garis merupakan transisi dari keadaan tereksitasi ke keadaan eksitasi pertama (n = 2). Dari kanan (λ terbesar): garis pertama, garis kedua (X), garis ketiga (Y), lalu garis-garis lain yang makin rapat. (R_H = 109 678 cm^-1)`,sub:[
+['A',4,`Tentukan n_2 (kulit tertinggi) dan n_1 (kulit terendah) yang menghasilkan garis kedua (X) dan ketiga (Y).`,
+`Semua transisi berakhir di n_1 = 2 · λ terbesar ↔ ΔE terkecil (3 → 2)`,
+`n_2 dan n_1 garis X dan Y`,
+`Garis 1 (λ terbesar): 3 → 2
+Garis X: [[n_2 = 4 → n_1 = 2]]
+Garis Y: [[n_2 = 5 → n_1 = 2]]`],
+['B',4,`Panjang gelombang garis Y adalah 6,78 nm. Tentukan spesi ion tersebut.`,
+`λ = 6,78 nm = 6,78 × 10^-7 cm · transisi 5 → 2 · 1/λ = R_H Z^2 (1/n_1^2 − 1/n_2^2)`,
+`Z dan spesi`,
+`1/λ = 1/(6,78 × 10^-7 cm) = 1,475 × 10^6 cm^-1
+R_H (1/4 − 1/25) = 109 678 × 0,21 = 23 032 cm^-1
+Z^2 = 1,475 × 10^6/23 032 = 64 → Z = 8 (oksigen)
+Spesi berelektron tunggal: [[O^7+]]`],
+['C',3,`Rh membentuk Rh_2X_3 atau RhX dengan unsur pada soal B. Tuliskan konfigurasi elektron ion Rh^3+.`,
+`Rh: Z = 45 · Rh: [Kr] 4d^8 5s^1`,
+`Konfigurasi Rh^3+`,
+`Elektron dilepas dari 5s lalu 4d:
+[[Rh^3+: [Kr] 4d^6]] (= 1s^2 2s^2 2p^6 3s^2 3p^6 3d^{10} 4s^2 4p^6 4d^6)`],
+['D',3,`Tentukan sifat kemagnetan ion Rh^3+. Jelaskan.`,
+`4d^6 (ion bebas, aturan Hund)`,
+`Sifat magnet`,
+`4d: ↑↓ ↑ ↑ ↑ ↑ → 4 elektron tidak berpasangan
+[[Paramagnetik]]`],
+['E',3,`Hitung muatan inti efektif ion Rh^3+.`,
+`Z = 45 · elektron inti (bagian dalam) = 36 ([Kr])`,
+`Z_eff`,
+`Pendekatan sederhana: Z_eff = Z − jumlah elektron dalam = 45 − 36 = [[9]]
+(Dengan aturan Slater untuk elektron 4d: S = 36(1,00) + 5(0,35) = 37,75 → Z_eff = 7,25)`],
+['F',2,`Lingkari satu orbital yang ditempati elektron pada tingkat energi tertinggi Rh^3+: (1) bola s, (2) p_z, (3) dua cuping + cincin, (4) dua cuping + dua cincin.`,
+`Elektron tertinggi di subkulit 4d · (3) = d_{z²} · (4) = orbital f`,
+`Orbital yang dipilih`,
+`[[Orbital nomor 3 (d_{z²})]] — satu-satunya orbital d di antara pilihan.`]]},
+{no:2,p:14,s:`Metilamina (CH_3NH_2) dan dimetil eter (CH_3OCH_3) adalah bahan dasar obat, pestisida, dan produk kimia industri. Reaksi pembentukan: ½N_2(g) + C(s) + 5/2 H_2(g) -> CH_3NH_2(g).
+Data: H_2(g) -> 2H(g) ΔH° = +218 kJ/mol; C(s) -> C(g) ΔH° = +716 kJ/mol; N_2(g) -> 2N(g) ΔH° = +946 kJ/mol; energi ikatan C–H = 413, N–H = 391, C–N = 305 kJ/mol.`,sub:[
+['A',3,`Gambarkan struktur Lewis CH_3NH_2.`,
+`e valensi = 4 + 5 + 5(1) = 14`,
+`Struktur Lewis`,
+`[[H_3C–N̈H_2]]: C terikat 3 H dan N; N terikat 2 H dan memiliki 1 PEB.`],
+['B',3,`Di antara ikatan C–N dan C–O, mana yang lebih polar? Jelaskan.`,
+`χ: C = 2,5 · N = 3,0 · O = 3,5`,
+`Ikatan lebih polar`,
+`Δχ(C–O) = 1,0 > Δχ(C–N) = 0,5 → [[C–O lebih polar]]; O lebih elektronegatif sehingga menarik elektron ikatan lebih kuat.`],
+['C',4,`Hitung ΔH°_f CH_3NH_2(g) dari data yang diberikan.`,
+`ΔH°_f = Σ energi atomisasi unsur − Σ energi ikatan dalam CH_3NH_2`,
+`ΔH°_f`,
+`Atomisasi (data dipakai apa adanya):
+5/2 H_2 -> 5H: 5/2 × 218 = 545 kJ
+C(s) -> C(g): 716 kJ
+½N_2 -> N: ½ × 946 = 473 kJ
+Total = 1734 kJ
+Ikatan terbentuk: 3(C–H) + 2(N–H) + (C–N) = 1239 + 782 + 305 = 2326 kJ
+ΔH°_f = 1734 − 2326 = [[−592 kJ/mol]]
+<i>Catatan: 218 kJ/mol sebenarnya adalah ΔH°_f H(g) per mol atom H (energi ikatan H–H = 436). Jika dipakai 5 × 218 = 1090 kJ, hasilnya −47 kJ/mol, yang lebih dekat dengan nilai eksperimen.</i>`],
+['D',4,`Metilamina bereaksi dengan formil klorida (HCOCl) menghasilkan N-metilformamida (HCONHCH_3). Gambarkan semua struktur resonansinya.`,
+`Kerangka H–C(=O)–N(H)–CH_3 · N memiliki 1 PEB yang terkonjugasi dengan C=O`,
+`Struktur resonansi`,
+`(1) [[H–C(=O)–N̈H–CH_3]] (semua MF = 0)
+(2) [[H–C(–O^-)=N^+H–CH_3]] (PEB N membentuk ikatan π C=N, elektron π C=O pindah ke O)`]]},
+{no:3,p:16,s:`Heksakarbonilkromium, Cr(CO)_6, adalah kompleks kromium(0) dengan enam ligan karbonil.`,sub:[
+['A',4,`Lengkapi diagram orbital molekul CO dengan label atom dan elektron.`,
+`C: 2s^2 2p^2 · O: 2s^2 2p^4 (orbital O lebih rendah) · 10 e valensi`,
+`Diagram OM CO`,
+`Kiri: AO C (2s, 2p) · kanan: AO O (lebih rendah) · tengah dari bawah:
+σ2s ↑↓ · σ*2s ↑↓ · π2p ↑↓ ↑↓ · σ2p ↑↓ · π*2p (kosong) · σ*2p (kosong)
+[[KK(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^2]]`],
+['B',2,`Tuliskan sifat kemagnetan CO.`,
+`Semua elektron OM berpasangan`,
+`Sifat magnet`,
+`[[Diamagnetik]]`],
+['C',3,`Berdasarkan orde ikatannya, antara CO dan CO^+, mana yang ikatannya lebih kuat?`,
+`CO^+: elektron dilepas dari σ2p (HOMO, ikatan)`,
+`Ikatan lebih kuat`,
+`OI CO = (8 − 2)/2 = 3 · OI CO^+ = (7 − 2)/2 = 2,5
+[[CO lebih kuat]]`],
+['D',3,`Gambarkan struktur Lewis Cr(CO)_6 (atom donor ligan CO adalah C).`,
+`Oktahedral · CO: :C≡O: · C mendonorkan PEB ke Cr`,
+`Struktur Lewis`,
+`Cr di pusat, enam ligan [[Cr–C≡O:]] pada posisi oktahedral (atas, bawah, dan empat ekuator); tiap ikatan Cr–C adalah ikatan kovalen koordinasi dari PEB atom C.`],
+['E',4,`Cr(CO)_6 tidak berwarna dan menyerap UV, sedangkan [Cr(H_2O)_6]Cl_3 berwarna ungu. Senyawa mana yang Δ-nya lebih besar? Jelaskan.`,
+`Menyerap UV = λ pendek = energi tinggi · ungu = menyerap cahaya tampak (kuning-hijau)`,
+`Δ lebih besar`,
+`ΔE = hc/λ; serapan UV berarti energi transisi d–d lebih besar.
+[[Cr(CO)_6 memiliki Δ lebih besar]] — CO adalah ligan medan kuat (akseptor π).`]]},
+{no:4,p:24,s:`Etanol dan senyawa sejenis: etanol (CH_3CH_2OH), dimetil eter (CH_3OCH_3), propana (CH_3CH_2CH_3), tert-butanol ((CH_3)_3COH), etilen glikol (HOCH_2CH_2OH).`,sub:[
+['A',5,`Tuliskan jenis interaksi antarmolekul dominan masing-masing senyawa.`,
+`Gugus –OH → ikatan H`,
+`Interaksi dominan`,
+`Etanol: [[ikatan hidrogen]] · Dimetil eter: [[dipol–dipol]] · Propana: [[gaya London]] · tert-Butanol: [[ikatan hidrogen]] · Etilen glikol: [[ikatan hidrogen]]`],
+['B',3,`Urutkan kelarutan etanol, dimetil eter, dan propana di dalam air (dari paling larut) dan jelaskan.`,
+`Air polar dan berikatan hidrogen`,
+`Urutan kelarutan`,
+`[[Etanol > dimetil eter > propana]]
+Etanol donor & akseptor ikatan H; dimetil eter hanya akseptor ikatan H (polar); propana nonpolar.`],
+['C',3,`Pasangkan viskositas 1,1; 6,4; dan 16,1 mPa·s (25 °C) dengan etanol, tert-butanol, dan etilen glikol.`,
+`Viskositas naik dengan kekuatan ikatan H dan ukuran/bentuk molekul`,
+`Pasangan viskositas`,
+`1,1 → [[etanol]] · 6,4 → [[tert-butanol]] (lebih besar, bercabang) · 16,1 → [[etilen glikol]] (2 gugus OH)`],
+['D',11,`Sketsa diagram fasa etanol: titik kritis 240,8 °C, 61,5 atm; titik tripel −123 °C, 4,3 × 10^-7 atm; titik leleh normal −114 °C; titik didih normal 78,4 °C. (i) Tandai wujud (padat, cair, gas, fluida superkritis), titik kritis (A), titik tripel (B). (ii) Perubahan fasa etanol pada 20 atm dari −150 °C hingga 250 °C. (iii) Dengan ΔH°_v = 38,6 kJ/mol, tentukan titik didih etanol pada 0,1 atm (°C).`,
+`T_b = 78,4 °C = 351,55 K pada 1 atm · P_2 = 0,1 atm · ΔH_v = 38 600 J/mol · R = 8,314`,
+`(i) sketsa, (ii) urutan fasa, (iii) T_b pada 0,1 atm`,
+`(i) B (−123 °C; 4,3 × 10^-7 atm) → garis leleh naik miring ke kanan melalui (−114 °C; 1 atm); kurva uap dari B melalui (78,4 °C; 1 atm) ke A (240,8 °C; 61,5 atm). Padat kiri, cair tengah-atas, gas bawah-kanan, fluida superkritis di atas-kanan A.
+(ii) 20 atm < P kritis: [[padat → cair → gas]]
+(iii) ln(P_2/P_1) = (ΔH_v/R)(1/T_1 − 1/T_2)
+ln 0,1 = −2,3026 = (38 600/8,314)(1/351,55 − 1/T_2)
+1/T_2 = 2,8446 × 10^-3 + 4,960 × 10^-4 = 3,3405 × 10^-3 → T_2 = 299,4 K
+[[T_b ≈ 26,2 °C]]`],
+['E',2,`Bensin (2,2,4-trimetilpentana) yang ditambah etanol terpisah menjadi dua fase jika terkontaminasi air. Jelaskan berdasarkan prinsip kelarutan.`,
+`Isooktana nonpolar · etanol polar sekaligus memiliki bagian nonpolar · air sangat polar`,
+`Penjelasan`,
+`Etanol lebih kuat berinteraksi (ikatan H) dengan air daripada dengan isooktana yang nonpolar ("like dissolves like"). Saat air masuk, etanol tertarik ke air membentuk [[fase polar (air–etanol) terpisah dari fase nonpolar (bensin)]].`]]},
+{no:5,p:17,s:`Cuplikan logam berstruktur kubus dengan bilangan koordinasi 8. Difraksi sinar-X orde pertama (λ = 0,15406 nm) memberi puncak pada 2θ = 64,60°. Jari-jari logam 124,9 pm. (N_A = 6,022 × 10^23)`,sub:[
+['A',3,`Hitung jarak antarbidang d (pm).`,
+`n = 1 · λ = 0,15406 nm · θ = 32,30°`,
+`d`,
+`nλ = 2d sin θ → d = 0,15406/(2 × sin 32,30°) = 0,15406/(2 × 0,5344)
+[[d = 0,1441 nm = 144,1 pm]]`],
+['B',4,`Pilih tipe sel satuan yang sesuai dan namanya.`,
+`Bilangan koordinasi 8`,
+`Tipe sel satuan`,
+`BK 8 → [[kubus berpusat badan (bcc)]] (sc: BK 6; fcc: BK 12)`],
+['C',3,`Hitung panjang rusuk sel satuan (pm).`,
+`bcc: atom bersentuhan di diagonal ruang · r = 124,9 pm`,
+`a`,
+`a√3 = 4r → a = 4(124,9)/√3 = [[288,4 pm]]`],
+['D',3,`Tentukan persentase volume yang terisi atom (packing efficiency).`,
+`bcc: 2 atom per sel · a = 4r/√3`,
+`% packing`,
+`PE = 2 × (4/3)πr^3 / a^3 = (8/3)πr^3 / (4r/√3)^3 = π√3/8 = 0,680
+[[≈ 68%]]`],
+['E',4,`ρ = 7,19 g/cm^3. Tentukan massa molar logam dan simbol unsurnya.`,
+`Z = 2 · a = 288,4 pm = 2,884 × 10^-8 cm`,
+`M dan unsur`,
+`a^3 = 2,400 × 10^-23 cm^3
+M = ρ a^3 N_A / Z = 7,19 × 2,400 × 10^-23 × 6,022 × 10^23 / 2 = 51,96 g/mol
+[[M ≈ 52,0 g/mol → Cr (kromium)]]`]]},
+{no:6,p:10,s:`Padatan biner M_{a}X_{b} berstruktur kubus: X di semua titik sudut dan pusat muka, M di semua tengah rusuk dan pusat badan. X pada keadaan standar berupa gas diatom. EI M (kJ/mol): 737,7; 1450,7; 7732,7; 10 542,5; 13 630; 18 020; 21 711; 25 661. AE X: AE_1 = −141; AE_2 = +844 kJ/mol. ΔH°_sub M = +148; ΔH°_atomisasi X = +249,8; ΔH°_f M_{a}X_{b}(s) = −601 kJ/mol. Tentukan energi kisi.`,sub:[
+['',10,`Tentukan rumus, identitas M dan X, lalu energi kisi.`,
+`X: 8 sudut + 6 muka = 4 · M: 12 rusuk + 1 pusat = 4 · lonjakan EI setelah EI_2 · X menerima 2 elektron`,
+`Energi kisi`,
+`M : X = 4 : 4 → MX. Lonjakan EI_2 → EI_3 → M bervalensi 2 (Mg); X diatom dengan AE_2 → X^2- (O). Senyawa: MgO.
+Siklus Born–Haber:
+ΔH_f = ΔH_sub + EI_1 + EI_2 + ΔH_atom + AE_1 + AE_2 + U
+−601 = 148 + 737,7 + 1450,7 + 249,8 − 141 + 844 + U
+−601 = 3289,2 + U
+U = −3890,2 kJ/mol
+[[Energi kisi MgO ≈ 3890 kJ/mol]] (U pembentukan kisi = −3890 kJ/mol)`]]}
+]});
+UAS.push({id:'u2025b',th:'2025/2026 · Sesi 2',info:'UAS KI1101 · 15 Desember 2025 · Sesi Siang · 6 soal (100 poin)',src:'Soal + pembahasan',note:'Kunci resmi tidak tersedia; pembahasan disusun lengkap dan dicek silang dengan lembar jawaban "UAS Kimia Sesi 2 2526".',q:[
+{no:1,p:19,s:`Spektrum emisi spesi berelektron tunggal fase gas; semua transisi menuju n = 2. Garis X = garis kedua, Y = garis ketiga dari sisi λ terbesar. (R_H = 109 678 cm^-1)`,sub:[
+['A',4,`Tentukan n_2 dan n_1 untuk garis X dan Y.`,
+`n_1 = 2 · garis pertama = 3 → 2`,
+`Transisi X dan Y`,
+`Garis X: [[n_2 = 4 → n_1 = 2]] · Garis Y: [[n_2 = 5 → n_1 = 2]]`],
+['B',4,`Panjang gelombang garis Y = 5,36 nm. Tentukan spesi ion tersebut.`,
+`λ = 5,36 × 10^-7 cm · transisi 5 → 2`,
+`Z dan spesi`,
+`1/λ = 1,866 × 10^6 cm^-1
+Z^2 = 1,866 × 10^6/(109 678 × 0,21) = 1,866 × 10^6/23 032 = 81 → Z = 9 (fluor)
+[[F^8+]]`],
+['C',3,`Ir membentuk IrX_3 atau IrX_4. Tuliskan konfigurasi elektron Ir^3+.`,
+`Ir: Z = 77 · [Xe] 4f^{14} 5d^7 6s^2`,
+`Konfigurasi Ir^3+`,
+`[[Ir^3+: [Xe] 4f^{14} 5d^6]]`],
+['D',3,`Tentukan sifat kemagnetan Ir^3+. Jelaskan.`,
+`5d^6 (ion bebas, aturan Hund)`,
+`Sifat magnet`,
+`5d: ↑↓ ↑ ↑ ↑ ↑ → 4 elektron tak berpasangan → [[paramagnetik]]`],
+['E',3,`Hitung muatan inti efektif Ir^3+.`,
+`Z = 77 · elektron dalam = 54 ([Xe]) + 14 (4f) = 68`,
+`Z_eff`,
+`Z_eff = 77 − 68 = [[9]] (pendekatan sederhana)
+(Aturan Slater untuk 5d: S = 68 + 5(0,35) = 69,75 → Z_eff = 7,25)`],
+['F',2,`Lingkari orbital yang ditempati elektron pada tingkat energi tertinggi Ir^3+.`,
+`Elektron tertinggi di 5d`,
+`Orbital`,
+`[[Orbital nomor 3 (d_{z²})]]`]]},
+{no:2,p:14,s:`Metantiol (CH_3SH) adalah senyawa organosulfur. Reaksi pembentukan: C(s) + 2H_2(g) + ½S_2(g) -> CH_3SH(g).
+Data: H_2(g) -> 2H(g) ΔH° = +218 kJ/mol; C(s) -> C(g) ΔH° = +716 kJ/mol; S_2(g) -> 2S(g) ΔH° = +425 kJ/mol; energi ikatan C–H = 413, S–H = 347, C–S = 272 kJ/mol.`,sub:[
+['A',3,`Gambarkan struktur Lewis CH_3SH.`,
+`e valensi = 4 + 6 + 4(1) = 14`,
+`Struktur Lewis`,
+`[[H_3C–S̈–H]]: C terikat 3 H dan S; S terikat C dan H serta memiliki 2 PEB.`],
+['B',3,`Di antara ikatan C–O dan C–S, mana yang lebih polar? Jelaskan.`,
+`χ: C = 2,5 · O = 3,5 · S = 2,5`,
+`Ikatan lebih polar`,
+`Δχ(C–O) = 1,0 > Δχ(C–S) ≈ 0 → [[C–O lebih polar]]`],
+['C',4,`Hitung ΔH°_f CH_3SH(g) dari data.`,
+`ΔH°_f = Σ atomisasi − Σ energi ikatan`,
+`ΔH°_f`,
+`Atomisasi (data dipakai apa adanya):
+C(s) -> C(g): 716 · 2H_2 -> 4H: 2 × 218 = 436 · ½S_2 -> S: 212,5 → total 1364,5 kJ
+Ikatan: 3(C–H) + S–H + C–S = 1239 + 347 + 272 = 1858 kJ
+ΔH°_f = 1364,5 − 1858 = [[−493,5 kJ/mol]]
+<i>Catatan: bila 218 kJ/mol dianggap per mol atom H (4 × 218 = 872), hasilnya −57,5 kJ/mol.</i>`],
+['D',4,`CH_3SH dioksidasi menjadi asam metanasulfonat (CH_3SO_3H). Gambarkan semua struktur resonansi ion metanasulfonat (CH_3SO_3^-).`,
+`S pusat terikat CH_3 dan 3 O · muatan −1 · S dapat melebihi oktet`,
+`Struktur resonansi`,
+`Struktur dengan MF minimum: CH_3–S(=O)_2–O^- (S = 0).
+O^- dapat berada pada salah satu dari 3 atom O → [[3 struktur resonansi setara]].`]]},
+{no:3,p:16,s:`Heksasianoferrat(II), [Fe(CN)_6]^4-, adalah kompleks besi(II) dengan enam ligan CN^-.`,sub:[
+['A',4,`Lengkapi diagram orbital molekul CN dengan label atom dan elektron.`,
+`C: 4 e valensi · N: 5 e valensi · CN = 9 e valensi`,
+`Diagram OM CN`,
+`σ2s ↑↓ · σ*2s ↑↓ · π2p ↑↓ ↑↓ · σ2p ↑ · π* (kosong) · σ* (kosong)
+[[KK(σ2s)^2(σ*2s)^2(π2p)^4(σ2p)^1]]`],
+['B',2,`Tuliskan sifat kemagnetan CN.`,
+`σ2p^1`,
+`Sifat magnet`,
+`1 elektron tak berpasangan → [[paramagnetik]]`],
+['C',3,`Antara CN^- dan CN, mana yang ikatannya lebih kuat?`,
+`CN: 9 e → OI = (7 − 2)/2 · CN^-: 10 e → OI = (8 − 2)/2`,
+`Ikatan lebih kuat`,
+`OI CN = 2,5 · OI CN^- = 3 → [[CN^- lebih kuat]]`],
+['D',3,`Gambarkan struktur Lewis [Fe(CN)_6]^4- (atom donor ligan CN^- adalah C).`,
+`Oktahedral · CN^-: [:C≡N:]^-`,
+`Struktur Lewis`,
+`Fe di pusat dengan enam ligan [[Fe←:C≡N:]] pada posisi oktahedral, seluruhnya dalam kurung [ ]^4-.`],
+['E',4,`[Fe(CN)_6]^4- diamagnetik, sedangkan [Fe(H_2O)_6]^2+ paramagnetik. Mana yang Δ-nya lebih besar? Jelaskan.`,
+`Fe^2+: d^6`,
+`Δ lebih besar`,
+`Diamagnetik → t_2g^6 e_g^0 (spin rendah): elektron lebih memilih berpasangan karena Δ > energi pemasangan.
+Paramagnetik → t_2g^4 e_g^2 (spin tinggi): Δ < energi pemasangan.
+[[[Fe(CN)_6]^4- memiliki Δ lebih besar]] (CN^- ligan medan kuat).`]]},
+{no:4,p:24,s:`Propana dan senyawa bermassa molar setara: propana (CH_3CH_2CH_3), asetaldehida (CH_3CHO), asam format (HCOOH), karbon dioksida (CO_2), isopropanol ((CH_3)_2CHOH).`,sub:[
+['A',5,`Tuliskan interaksi antarmolekul dominan masing-masing.`,
+`Kepolaran dan gugus –OH`,
+`Interaksi dominan`,
+`Propana: [[London]] · Asetaldehida: [[dipol–dipol]] · Asam format: [[ikatan hidrogen]] · CO_2: [[London]] (nonpolar) · Isopropanol: [[ikatan hidrogen]]`],
+['B',3,`Urutkan kelarutan propana, asetaldehida, dan isopropanol dalam air (dari paling larut).`,
+`Air polar dan berikatan hidrogen`,
+`Urutan kelarutan`,
+`[[Isopropanol > asetaldehida > propana]] — isopropanol donor & akseptor ikatan H, asetaldehida polar (akseptor ikatan H), propana nonpolar.`],
+['C',3,`Pasangkan viskositas 0,008; 0,295; 1,784 mPa·s dengan asam format, asetaldehida, dan propana.`,
+`Propana gas pada 25 °C, 1 atm`,
+`Pasangan`,
+`0,008 → [[propana]] (gas) · 0,295 → [[asetaldehida]] · 1,784 → [[asam format]] (ikatan H)`],
+['D',11,`Diagram fasa propana: titik kritis 96,8 °C, 42,5 atm; titik tripel −187,7 °C, 1,7 × 10^-9 atm; titik didih normal −42,1 °C; titik leleh normal −187,7 °C. (i) Tandai wujud, titik kritis (A), titik tripel (B). (ii) Perubahan fasa pada 30 atm dari −200 °C hingga 100 °C. (iii) Dengan ΔH°_v = 19,1 kJ/mol, tentukan titik didih propana pada 3 atm (°C).`,
+`T_b = −42,1 °C = 231,05 K pada 1 atm · P_2 = 3 atm · ΔH_v = 19 100 J/mol`,
+`(i) sketsa, (ii) urutan fasa, (iii) T_b pada 3 atm`,
+`(i) Garis leleh hampir tegak dari B (−187,7 °C); kurva uap dari B melalui (−42,1 °C; 1 atm) hingga A (96,8 °C; 42,5 atm).
+(ii) 30 atm < P kritis: [[padat → cair → gas]]
+(iii) ln 3 = 1,0986 = (19 100/8,314)(1/231,05 − 1/T_2)
+1/T_2 = 4,3281 × 10^-3 − 4,782 × 10^-4 = 3,8499 × 10^-3 → T_2 = 259,8 K
+[[T_b ≈ −13,4 °C]]`],
+['E',2,`Dalam tabung LPG, propana cair; jika terkontaminasi air, campuran terpisah menjadi dua fase. Jelaskan.`,
+`Propana nonpolar · air polar (ikatan H)`,
+`Penjelasan`,
+`Interaksi air–air (ikatan H) jauh lebih kuat daripada interaksi air–propana (London lemah), sehingga keduanya [[tidak saling larut dan membentuk dua fase]] ("like dissolves like").`]]},
+{no:5,p:17,s:`Cuplikan logam kubus dengan bilangan koordinasi 12. Difraksi orde pertama (λ = 0,15406 nm) memberi puncak pada 2θ = 44,39°. Panjang rusuk sel satuan 407,86 pm. (N_A = 6,022 × 10^23)`,sub:[
+['A',3,`Hitung jarak antarbidang d (pm).`,
+`θ = 22,195° · n = 1`,
+`d`,
+`d = λ/(2 sin θ) = 0,15406/(2 × 0,3778) = 0,2039 nm
+[[d = 203,9 pm]]`],
+['B',4,`Pilih tipe sel satuan dan namanya.`,
+`BK = 12, kubus`,
+`Tipe sel`,
+`[[Kubus berpusat muka (fcc)]]`],
+['C',3,`Hitung jari-jari atom (pm).`,
+`fcc: atom bersentuhan di diagonal muka · a = 407,86 pm`,
+`r`,
+`a√2 = 4r → r = 407,86 × √2/4 = [[144,2 pm]]`],
+['D',3,`Tentukan packing efficiency.`,
+`fcc: 4 atom per sel`,
+`% packing`,
+`PE = 4 × (4/3)πr^3/a^3 = π/(3√2) = 0,740 → [[74%]]`],
+['E',4,`ρ = 19,28 g/cm^3. Tentukan massa molar dan simbol unsur.`,
+`Z = 4 · a = 4,0786 × 10^-8 cm`,
+`M dan unsur`,
+`a^3 = 6,785 × 10^-23 cm^3
+M = ρ a^3 N_A/Z = 19,28 × 6,785 × 10^-23 × 6,022 × 10^23/4 = 196,9 g/mol
+[[M ≈ 196,9 g/mol → Au (emas)]]`]]},
+{no:6,p:10,s:`Padatan biner M_{a}X_{b} kubus: M di semua tengah rusuk, X di semua pojok. X gas diatom pada keadaan standar. EI M (kJ/mol): 495,8; 4562; 6910,3; 9543; 13 354; 16 613; 20 117; 25 496. AE X: AE_1 = +6,8; AE_2 = +673; AE_3 = +1070 kJ/mol. ΔH°_sub M = +108; ΔH°_atomisasi X = +472,7; ΔH°_f M_{a}X_{b}(s) = −0,151 kJ/mol. Tentukan energi kisi.`,sub:[
+['',10,`Tentukan rumus, identitas M dan X, lalu energi kisi.`,
+`M: 12 × ¼ = 3 · X: 8 × ⅛ = 1 · EI melonjak setelah EI_1 · X menerima 3 elektron`,
+`Energi kisi`,
+`Rumus M_3X; M bervalensi 1 (Na), X^3- dari gas diatom (N) → Na_3N.
+ΔH_f = 3ΔH_sub + 3EI_1 + ΔH_atom + (AE_1 + AE_2 + AE_3) + U
+−0,151 = 3(108) + 3(495,8) + 472,7 + (6,8 + 673 + 1070) + U
+−0,151 = 324 + 1487,4 + 472,7 + 1749,8 + U = 4033,9 + U
+U = −4034,1 kJ/mol
+[[Energi kisi Na_3N ≈ 4034 kJ/mol]]`]]}
+]});
+</script>
 <script>
 (function(){
 'use strict';
@@ -1573,7 +4402,7 @@ function countUp(el){var to=+el.dataset.count,s=null,d=1400;function st(t){if(!s
 var chapters=$$('section.chapter[data-title]');
 var toc=$('#toc'),map=$('#map');
 var icons={m:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/></svg>',s:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg>'};
-var descs={bab1:'Kalor, kerja, Hukum I, entalpi, Hukum Hess, ΔH°f',bab2:'17 soal termokimia & termodinamika',bab3:'Foton, spektrum, Bohr, kuantum, konfigurasi, periodik',bab4:'18 soal struktur atom & molekul',bab5:'Ion, Lewis, kovalen, muatan formal, resonansi',bab6:'10 soal ikatan kimia',bab7:'VSEPR, kepolaran, hibridisasi, MO, teori pita',bab8:'Gaya antarmolekul, fasa, sel satuan, kristal',bab9:'32 soal gas, cairan, padatan & fasa'};
+var descs={bab1:'Kalor, kerja, Hukum I, entalpi, Hukum Hess, ΔH°f',bab2:'17 soal termokimia & termodinamika',bab3:'Foton, spektrum, Bohr, kuantum, konfigurasi, periodik',bab4:'18 soal struktur atom & molekul',bab5:'Ion, Lewis, kovalen, muatan formal, resonansi',bab6:'10 soal ikatan kimia',bab7:'VSEPR, kepolaran, hibridisasi, MO, teori pita',bab8:'Gaya antarmolekul, fasa, sel satuan, kristal',bab9:'32 soal gas, cairan, padatan & fasa',uas:'Soal UAS 2010–2025 + pembahasan Diketahui · Ditanya · Jawab'};
 chapters.forEach(function(ch,i){
   var soal=ch.querySelector('.soal-head');
   var li=document.createElement('li');
@@ -1725,16 +4554,90 @@ renderSoal('soal9',[
 (function(){var s=$$('#soal2 .soal')[12];if(s){var tx=s.querySelector('.tx');tx.insertAdjacentHTML('beforeend','<div class="hint"><button>Petunjuk</button><div>Per mol (18 g): ΔV ≈ 18(1/0,968 − 1/0,997) = 0,54 cm³ → w = −PΔV ≈ −0,055 J/mol; q = ΔH = 18 × 4,20 × 50 = 3780 J/mol; ΔU ≈ ΔH; ΔS = 18 × 4,20 × ln(348/298) ≈ 11,7 J/mol K.</div></div>')}})();
 
 /* =====================================================
+   6b) Bank Soal UAS
+   ===================================================== */
+var uasIdx=[];
+(function(){
+  if(typeof UAS==='undefined'||!UAS.length)return;
+  function ss(s){
+    return s.replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/_(\d+)/g,'<sub>$1</sub>').replace(/_([A-Za-zα-ωΑ-Ω]+)/g,'<sub>$1</sub>')
+      .replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^\(([^)]*)\)/g,'<sup>($1)</sup>')
+      .replace(/\^([+\-−]?\d+[+\-−]?|\d*[a-z]?[+\-−])/g,'<sup>$1</sup>');
+  }
+  function fx(s){
+    s=String(s==null?'':s);var pres=[];
+    s=s.replace(/<pre[\s\S]*?<\/pre>/g,function(m){pres.push(m);return '\u0001'+(pres.length-1)+'\u0001'});
+    s=s.replace(/<=>/g,'⇌').replace(/->/g,'→').replace(/<(?![a-zA-Z\/])/g,'&lt;');
+    s=ss(s).replace(/\[\[([\s\S]+?)\]\](?!\])/g,'<mark class="ans">$1</mark>').replace(/\n/g,'<br>');
+    return s.replace(/\u0001(\d+)\u0001/g,function(m,i){return ss(pres[+i])});
+  }
+  function plain(s){var d=document.createElement('div');d.innerHTML=fx(s);return (d.textContent||'').replace(/\s+/g,' ').trim()}
+  function cut(s,n){return s.length>n?s.slice(0,n).replace(/\s\S*$/,'')+'…':s}
+  var chev='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var arr='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+  var years=$('#uasYears'),paper=$('#uasPaper'),cnt=$('#uasCnt'),bOQ=$('#uasOpenQ'),bOA=$('#uasOpenA');
+  var nQ=0,nS=0;UAS.forEach(function(p){nQ+=p.q.length;p.q.forEach(function(q){nS+=q.sub.length})});
+  $('#uasGoals').innerHTML='<span>'+UAS.length+' paket ujian</span><span>'+nQ+' soal</span><span>'+nS+' bagian berpembahasan</span><span>2010 – 2025</span>';
+  function lbl(p){var a=p.th.split(' · ');return a[0]+(a[1]?'<small>'+a[1]+'</small>':'<small>UAS</small>')}
+  years.innerHTML=UAS.map(function(p,i){return '<button type="button" role="tab" data-i="'+i+'">'+lbl(p)+'</button>'}).join('');
+  var cur=-1;
+  function render(i,opt){
+    opt=opt||{};var p=UAS[i];if(!p)return;cur=i;
+    $$('button',years).forEach(function(b,j){var on=j===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    var on=$('button.on',years);if(on){var L=on.offsetLeft-years.clientWidth/2+on.offsetWidth/2;years.scrollTo({left:L,behavior:reduce?'auto':'smooth'})}
+    var tot=0,subs=0;p.q.forEach(function(q){tot+=q.p||0;subs+=q.sub.length});
+    var h='<div class="uas-paper"><div class="uas-head"><small>UJIAN AKHIR SEMESTER · KI1101</small><h3>UAS '+p.th+'</h3><p>'+p.info+'</p><div class="bd"><span>'+p.q.length+' soal</span><span>'+subs+' bagian</span>'+(tot?'<span>Total '+tot+' poin</span>':'')+'<span>Sumber: '+p.src+'</span></div></div>';
+    if(p.note)h+='<div class="note info"><span>ℹ️</span><span>'+p.note+'</span></div>';
+    h+=p.q.map(function(q,qi){
+      var many=q.sub.length>1||(q.sub[0]&&q.sub[0][0]);
+      var s='<details class="uq" id="uq-'+p.id+'-'+q.no+'" style="animation-delay:'+Math.min(qi*40,600)+'ms"><summary><span class="uq-no"><span><small>NO</small>'+q.no+'</span></span><div class="uq-mid"><div class="uq-meta">'+(q.p?'<span class="pt">'+q.p+' poin</span>':'')+(many?'<span class="ns">'+q.sub.length+' bagian</span>':'')+'</div><div class="uq-prev">'+cut(plain(q.s),180)+'</div></div>'+chev+'</summary><div class="uq-body"><div class="uq-stem">'+fx(q.s)+'</div>';
+      s+=q.sub.map(function(u){
+        return '<div class="us"><div class="us-q">'+(u[0]?'<span class="l">'+u[0]+'</span>':'')+'<div class="tx">'+fx(u[2])+'</div>'+(u[1]?'<span class="pp">'+u[1]+' poin</span>':'')+'</div>'+
+          '<details class="ua"><summary>'+arr+'<span class="t1">Lihat pembahasan</span><span class="t2">Sembunyikan pembahasan</span></summary><div class="dd">'+
+          '<div class="blk k"><h6><i>K</i>Diketahui</h6><div>'+fx(u[3])+'</div></div>'+
+          '<div class="blk t"><h6><i>?</i>Ditanya</h6><div>'+fx(u[4])+'</div></div>'+
+          '<div class="blk j"><h6><i>✓</i>Jawab</h6><div>'+fx(u[5])+'</div></div></div></details></div>';
+      }).join('');
+      return s+'</div></details>';
+    }).join('');
+    var pv=UAS[i-1],nx=UAS[i+1];
+    h+='<div class="uas-pn"><button type="button" data-go="'+(i-1)+'"'+(pv?'':' disabled')+'>← '+(pv?'UAS '+pv.th:'Awal')+'</button><button type="button" data-go="'+(i+1)+'"'+(nx?'':' disabled')+'>'+(nx?'UAS '+nx.th:'Akhir')+' →</button></div></div>';
+    paper.innerHTML=h;
+    cnt.textContent='UAS '+p.th+' · '+p.q.length+' soal · '+subs+' bagian';
+    bOQ.classList.remove('on');bOQ.textContent='Buka semua soal';bOA.classList.remove('on');bOA.textContent='Tampilkan semua pembahasan';
+    store.set('kimlab-uas',p.id);
+    if(opt.scroll)$('#uasBar').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+  years.addEventListener('click',function(e){var b=e.target.closest('button');if(b)render(+b.dataset.i)});
+  paper.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)render(+b.dataset.go,{scroll:true})});
+  bOQ.addEventListener('click',function(){var o=!bOQ.classList.contains('on');bOQ.classList.toggle('on',o);bOQ.textContent=o?'Tutup semua soal':'Buka semua soal';$$('details.uq',paper).forEach(function(d){d.open=o})});
+  bOA.addEventListener('click',function(){var o=!bOA.classList.contains('on');bOA.classList.toggle('on',o);bOA.textContent=o?'Sembunyikan semua pembahasan':'Tampilkan semua pembahasan';
+    if(o){bOQ.classList.add('on');bOQ.textContent='Tutup semua soal';$$('details.uq',paper).forEach(function(d){d.open=true})}
+    $$('details.ua',paper).forEach(function(d){d.open=o})});
+  var saved=store.get('kimlab-uas'),si=0;UAS.forEach(function(p,i){if(p.id===saved)si=i});
+  render(si);
+  // indeks pencarian global
+  UAS.forEach(function(p,i){p.q.forEach(function(q){
+    var txt=plain(q.s)+' '+q.sub.map(function(u){return plain(u[2])+' '+plain(u[5])}).join(' ');
+    uasIdx.push({t:'UAS '+p.th+' · Soal '+q.no+' — '+cut(plain(q.s),60),ch:'Bank Soal UAS',txt:txt.toLowerCase(),act:function(){
+      if(cur!==i)render(i);var d=$('#uq-'+p.id+'-'+q.no);if(!d)return;d.open=true;
+      setTimeout(function(){d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});d.classList.remove('uas-flash');void d.offsetWidth;d.classList.add('uas-flash')},60)}});
+  })});
+})();
+
+/* =====================================================
    7) Search
    ===================================================== */
 (function(){
   var idx=[];$$('h3.sub, h4.t, .ch-head h2').forEach(function(h){var sec=h.closest('section');var p=h.nextElementSibling;idx.push({el:h,t:h.textContent.trim(),ch:sec&&sec.dataset.title||'',txt:(h.parentElement.textContent||'').slice(0,4000).toLowerCase()})});
+  idx=idx.concat(uasIdx);
   var inp=$('#q'),res=$('#qres'),sel=-1,cur=[];
   function show(v){v=v.trim().toLowerCase();if(v.length<2){res.classList.remove('show');return}
-    cur=idx.filter(function(i){return i.t.toLowerCase().indexOf(v)>-1}).concat(idx.filter(function(i){return i.t.toLowerCase().indexOf(v)<0&&i.txt.indexOf(v)>-1})).slice(0,10);
+    var mt=function(L){return L.filter(function(i){return i.t.toLowerCase().indexOf(v)>-1}).concat(L.filter(function(i){return i.t.toLowerCase().indexOf(v)<0&&i.txt.indexOf(v)>-1}))};
+    cur=mt(idx.filter(function(i){return !i.act})).slice(0,8).concat(mt(idx.filter(function(i){return i.act})).slice(0,6));
     sel=-1;res.innerHTML=cur.length?cur.map(function(c,i){var re=new RegExp('('+v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');return '<button data-i="'+i+'">'+c.t.replace(re,'<b>$1</b>')+'<small>'+c.ch+'</small></button>'}).join(''):'<div style="padding:12px;color:#55707a;font-size:.85rem">Tidak ditemukan untuk "'+v+'"</div>';
     res.classList.add('show')}
-  function go(i){var c=cur[i];if(!c)return;res.classList.remove('show');inp.blur();c.el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});c.el.classList.remove('highlight-flash');void c.el.offsetWidth;c.el.classList.add('highlight-flash')}
+  function go(i){var c=cur[i];if(!c)return;res.classList.remove('show');inp.blur();if(c.act){c.act();return}c.el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});c.el.classList.remove('highlight-flash');void c.el.offsetWidth;c.el.classList.add('highlight-flash')}
   inp.addEventListener('input',function(){show(inp.value)});
   inp.addEventListener('keydown',function(e){var b=$$('button',res);if(e.key==='ArrowDown'){sel=Math.min(sel+1,b.length-1);e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);e.preventDefault()}else if(e.key==='Enter'){go(sel<0?0:sel)}else if(e.key==='Escape'){res.classList.remove('show');inp.blur()}b.forEach(function(x,i){x.classList.toggle('sel',i===sel)})});
   res.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
